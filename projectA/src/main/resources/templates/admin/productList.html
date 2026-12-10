@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>商品一覧</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body class="productPage">
+
+    <header>
+        <h1>管理者画面</h1>
+        <span>管理者用アカウント</span>
+    </header>
+
+    <nav>
+        <a th:href="@{/admin/memberList}">会員一覧</a>
+        <a th:href="@{/admin/productList}" class="active">商品一覧</a>
+        <a th:href="@{/admin/register}">管理者登録</a>
+        <a th:href="@{/admin/orderList}">直近の注文履歴</a>
+        <a th:href="@{/admin/login}">ログアウト</a>
+    </nav>
+
+    <main>
+
+        <div class="pageTitle">
+            <h2>商品一覧ページ</h2>
+
+            <a th:href="@{/admin/productAdd}"
+               class="actionButton">新商品追加</a>
+        </div>
+
+        <!-- スープ -->
+        <section class="category">
+
+            <h3>スープ</h3>
+
+            <table class="productTable">
+                <thead>
+                    <tr>
+                        <th>商品ID</th>
+                        <th>商品名</th>
+                        <th>単価</th>
+                        <th>在庫数</th>
+                        <th>アレルギー</th>
+                        <th>編集</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>01</td>
+                        <td>麻辣</td>
+                        <td>1000</td>
+                        <td>30</td>
+                        <td>小麦・大豆・ごま・えび</td>
+                        <td>
+                            <a th:href="@{/admin/productEdit}"
+                               class="editButton">編集</a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>02</td>
+                        <td>白湯</td>
+                        <td>1000</td>
+                        <td>30</td>
+                        <td>小麦・大豆</td>
+                        <td>
+                            <a th:href="@{/admin/productEdit}"
+                               class="editButton">編集</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+        <!-- 麺 -->
+        <section class="category">
+
+            <h3>麺</h3>
+
+            <table class="productTable">
+                <thead>
+                    <tr>
+                        <th>商品ID</th>
+                        <th>商品名</th>
+                        <th>単価</th>
+                        <th>在庫数</th>
+                        <th>アレルギー</th>
+                        <th>編集</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>03</td>
+                        <td>中華麺</td>
+                        <td>1000</td>
+                        <td>30</td>
+                        <td>小麦・卵</td>
+                        <td>
+                            <a th:href="@{/admin/productEdit}"
+                               class="editButton">編集</a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>04</td>
+                        <td>こんにゃく麺</td>
+                        <td>1000</td>
+                        <td>30</td>
+                        <td>なし</td>
+                        <td>
+                            <a th:href="@{/admin/productEdit}"
+                               class="editButton">編集</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+        <!-- 具材 -->
+        <section class="category">
+
+            <h3>具材</h3>
+
+            <table class="productTable">
+                <thead>
+                    <tr>
+                        <th>商品ID</th>
+                        <th>商品名</th>
+                        <th>単価</th>
+                        <th>在庫数</th>
+                        <th>アレルギー</th>
+                        <th>編集</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>05</td>
+                        <td>牛骨</td>
+                        <td>1000</td>
+                        <td>30</td>
+                        <td>小麦</td>
+                        <td>
+                            <a th:href="@{/admin/productEdit}"
+                               class="editButton">編集</a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>06</td>
+                        <td>えび</td>
+                        <td>1000</td>
+                        <td>30</td>
+                        <td>えび</td>
+                        <td>
+                            <a th:href="@{/admin/productEdit}"
+                               class="editButton">編集</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+        <div class="listBottom">
+            <a th:href="@{/admin/home}"
+               class="backButton">戻る</a>
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>注文詳細</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body class="orderPage">
+
+    <header>
+        <h1>管理者画面</h1>
+        <span>管理者用アカウント</span>
+    </header>
+
+    <nav>
+        <a th:href="@{/admin/memberList}">会員一覧</a>
+        <a th:href="@{/admin/productList}">商品一覧</a>
+        <a th:href="@{/admin/register}">管理者登録</a>
+        <a th:href="@{/admin/orderList}" class="active">直近の注文履歴</a>
+        <a th:href="@{/admin/login}">ログアウト</a>
+    </nav>
+
+    <main>
+
+        <h2>注文詳細</h2>
+
+        <form th:action="@{/admin/orderDetail}"
+              method="post">
+
+            <input type="hidden" name="orderId" value="11">
+
+            <table class="detailTable">
+
+                <tr>
+                    <th>氏名</th>
+                    <td>田中太郎</td>
+                </tr>
+
+                <tr>
+                    <th>電話番号</th>
+                    <td>090-1234-5678</td>
+                </tr>
+
+                <tr>
+                    <th>郵便番号</th>
+                    <td>810-0001</td>
+                </tr>
+
+                <tr>
+                    <th>配送先</th>
+                    <td>福岡県福岡市中央区天神</td>
+                </tr>
+
+                <tr>
+                    <th>注文日時</th>
+                    <td>2026/12/10 14:00</td>
+                </tr>
+
+                <tr>
+                    <th>注文金額</th>
+                    <td>1500円</td>
+                </tr>
+
+                <tr>
+                    <th>注文内容</th>
+                    <td>
+                        麻辣スープ<br>
+                        中華麺<br>
+                        えび<br>
+                        牛骨
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>配送ステータス</th>
+
+                    <td>
+
+                        <div class="statusBox">
+
+                            <label>
+                                <input type="radio"
+                                       name="status"
+                                       value="1" checked>
+                                準備中
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                       name="status"
+                                       value="2">
+                                配送中
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                       name="status"
+                                       value="3">
+                                配達完了
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                       name="status"
+                                       value="4">
+                                キャンセル
+                            </label>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            </table>
+
+            <div class="buttonArea">
+
+                <a th:href="@{/admin/orderList}"
+                   class="backButton">戻る</a>
+
+                <button type="submit" class="actionButton">
+                    更新
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

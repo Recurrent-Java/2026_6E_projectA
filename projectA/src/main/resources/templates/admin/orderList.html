@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>直近の注文履歴</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body class="orderPage">
+
+    <header>
+        <h1>管理者画面</h1>
+        <span>管理者用アカウント</span>
+    </header>
+
+    <nav>
+        <a th:href="@{/admin/memberList}">会員一覧</a>
+        <a th:href="@{/admin/productList}">商品一覧</a>
+        <a th:href="@{/admin/register}">管理者登録</a>
+        <a th:href="@{/admin/orderList}" class="active">直近の注文履歴</a>
+        <a th:href="@{/admin/login}">ログアウト</a>
+    </nav>
+
+    <main>
+
+        <h2>直近の注文履歴</h2>
+
+        <table class="orderTable">
+
+            <thead>
+                <tr>
+                    <th>注文番号</th>
+                    <th>注文日時</th>
+                    <th>注文者</th>
+                    <th>合計金額</th>
+                    <th>配送ステータス</th>
+                    <th>編集</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>11</td>
+                    <td>2026/12/10 14:00</td>
+                    <td>田中太郎</td>
+                    <td>1500円</td>
+                    <td>準備中</td>
+                    <td>
+                        <a th:href="@{/admin/orderDetail}"
+                           class="editButton">編集</a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>10</td>
+                    <td>2026/12/10 13:50</td>
+                    <td>山田花子</td>
+                    <td>1200円</td>
+                    <td>配送中</td>
+                    <td>
+                        <a th:href="@{/admin/orderDetail}"
+                           class="editButton">編集</a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>09</td>
+                    <td>2026/12/10 13:30</td>
+                    <td>佐藤次郎</td>
+                    <td>1800円</td>
+                    <td>配送中</td>
+                    <td>
+                        <a th:href="@{/admin/orderDetail}"
+                           class="editButton">編集</a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>08</td>
+                    <td>2026/12/10 13:10</td>
+                    <td>鈴木一郎</td>
+                    <td>1300円</td>
+                    <td>配達完了</td>
+                    <td>
+                        <a th:href="@{/admin/orderDetail}"
+                           class="editButton">編集</a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>07</td>
+                    <td>2026/12/10 12:50</td>
+                    <td>高橋太郎</td>
+                    <td>1500円</td>
+                    <td>配達完了</td>
+                    <td>
+                        <a th:href="@{/admin/orderDetail}"
+                           class="editButton">編集</a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>06</td>
+                    <td>2026/12/10 12:30</td>
+                    <td>伊藤花子</td>
+                    <td>2200円</td>
+                    <td>配達完了</td>
+                    <td>
+                        <a th:href="@{/admin/orderDetail}"
+                           class="editButton">編集</a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>05</td>
+                    <td>2026/12/10 12:10</td>
+                    <td>渡辺太郎</td>
+                    <td>1300円</td>
+                    <td>配達完了</td>
+                    <td>
+                        <a th:href="@{/admin/orderDetail}"
+                           class="editButton">編集</a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>04</td>
+                    <td>2026/12/10 11:50</td>
+                    <td>中村花子</td>
+                    <td>1500円</td>
+                    <td>配達完了</td>
+                    <td>
+                        <a th:href="@{/admin/orderDetail}"
+                           class="editButton">編集</a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>03</td>
+                    <td>2026/12/10 11:30</td>
+                    <td>小林一郎</td>
+                    <td>1800円</td>
+                    <td>配達完了</td>
+                    <td>
+                        <a th:href="@{/admin/orderDetail}"
+                           class="editButton">編集</a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>02</td>
+                    <td>2026/12/10 11:00</td>
+                    <td>加藤太郎</td>
+                    <td>1500円</td>
+                    <td>配達完了</td>
+                    <td>
+                        <a th:href="@{/admin/orderDetail}"
+                           class="editButton">編集</a>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <div class="listBottom">
+            <a th:href="@{/admin/home}"
+               class="backButton">戻る</a>
+        </div>
+
+    </main>
+
+</body>
+</html>
