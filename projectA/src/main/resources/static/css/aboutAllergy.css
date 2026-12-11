@@ -1,0 +1,302 @@
+
+/* ========================================
+   アレルギーへの配慮ページ
+   aboutAllergy.css
+======================================== */
+
+/* ページ全体 */
+
+body.aboutAllergy-body {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* ========================================
+   メインコンテンツ
+======================================== */
+
+/* メインコンテンツのみ横幅を制限 */
+
+.aboutAllergy-page {
+    width: 90%;
+    max-width: 1100px;
+    margin: 24px auto 56px;
+    font-family: "Noto Sans JP", sans-serif;
+    color: #3A0705;
+}
+
+.aboutAllergy-page,
+.aboutAllergy-page * {
+    box-sizing: border-box;
+}
+
+/* ページタイトル */
+
+.aboutAllergy-title {
+    width: 50%;
+    margin: 0;
+    padding: 14px 20px;
+    background-color: #B4413D;
+    color: #FFFFFF;
+    border-radius: 20px 20px 0 0;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* メインコンテンツの背景 */
+
+.aboutAllergy-container {
+    width: 100%;
+    background-color: #FAF5F0;
+    border-radius: 0 20px 20px 20px;
+    padding: 28px 30px 36px;
+}
+
+/* 各セクション */
+
+.aboutAllergy-section,
+.aboutAllergy-notice {
+    max-width: 720px;
+    margin: 0 auto 16px;
+}
+
+/* 大見出し */
+
+.aboutAllergy-page h2 {
+    margin: 0 0 10px;
+    color: #570B08;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* 小見出し */
+
+.aboutAllergy-page h3 {
+    margin: 0 0 6px;
+    color: #B4413D;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* 本文 */
+
+.aboutAllergy-page p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   アレルギーへの配慮
+======================================== */
+
+.aboutAllergy-intro {
+    padding: 12px 20px;
+    background-color: #FFFFFF;
+    border: 1px solid #DCC9B8;
+    border-radius: 20px;
+    text-align: center;
+}
+
+/* ========================================
+   当店の取り組み
+======================================== */
+
+.aboutAllergy-page .aboutAllergy-description {
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* アレルギー表示対象品目の枠 */
+
+.aboutAllergy-allergenBox {
+    padding: 14px 16px 20px;
+    background-color: #FFFFFF;
+    border: 1px solid #DCC9B8;
+    border-radius: 20px;
+    text-align: center;
+}
+
+/* 9品目のアレルギー画像 */
+
+.aboutAllergy-allergenImage {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    margin: 12px auto 0;
+}
+
+/* ========================================
+   アレルギーに配慮した取り組み
+======================================== */
+
+/* 3つのカードを横並び */
+
+.aboutAllergy-cardList {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+/* 取り組みカード */
+
+.aboutAllergy-card {
+    padding: 12px 16px;
+    background-color: #FFFFFF;
+    border: 1px solid #DCC9B8;
+    border-radius: 18px;
+    text-align: center;
+}
+
+/* カードの見出し */
+
+.aboutAllergy-card h3 {
+    color: #570B08;
+    font-size: 16px;
+}
+
+/* カードのアイコン */
+
+.aboutAllergy-card img {
+    display: block;
+    width: 60px;
+    height: 60px;
+    margin: 8px auto;
+    object-fit: contain;
+}
+
+/* カードの説明文 */
+
+.aboutAllergy-card p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   ご注文前の注意事項
+======================================== */
+
+.aboutAllergy-notice {
+    margin-top: 30px;
+}
+
+/* 注意事項の見出し */
+
+.aboutAllergy-notice h2 {
+    padding-bottom: 14px;
+    border-bottom: 1px solid #DCC9B8;
+    text-align: left;
+}
+
+/* 注意事項の見出し画像 */
+
+.aboutAllergy-noticeImage {
+    display: block;
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+}
+
+/* 注意事項の背景 */
+
+.aboutAllergy-noticeBox {
+    padding: 16px;
+    background-color: #F6E8DA;
+    border: 1px solid #DCC9B8;
+    border-radius: 6px;
+}
+
+/* 注意事項の一覧 */
+
+.aboutAllergy-noticeBox ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+/* 注意事項の文章 */
+
+.aboutAllergy-noticeBox li {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   最後のメッセージ
+======================================== */
+
+.aboutAllergy-page .aboutAllergy-message {
+    margin-top: 20px;
+    color: #6B5B53;
+    text-align: center;
+}
+
+/* ========================================
+   スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 767px) {
+
+    /* メインコンテンツ */
+
+    .aboutAllergy-page {
+        width: 94%;
+        margin: 16px auto 32px;
+    }
+
+    /* ページタイトル */
+
+    .aboutAllergy-title {
+        width: 100%;
+        font-size: 20px;
+    }
+
+    /* メインコンテンツの背景 */
+
+    .aboutAllergy-container {
+        padding: 20px 14px;
+        border-radius: 0 0 16px 16px;
+    }
+
+    /* 見出し */
+
+    .aboutAllergy-page h2 {
+        font-size: 18px;
+    }
+
+    /* アレルギー画像 */
+
+    .aboutAllergy-allergenImage {
+        width: 100%;
+        height: auto;
+    }
+
+    /* カードを縦並びに変更 */
+
+    .aboutAllergy-cardList {
+        grid-template-columns: 1fr;
+    }
+
+    .aboutAllergy-card {
+        padding: 20px;
+    }
+
+    /* 改行位置の調整 */
+
+    .aboutAllergy-intro br,
+    .aboutAllergy-card br {
+        display: none;
+    }
+
+    /* 注意事項の見出し画像 */
+
+    .aboutAllergy-noticeImage {
+        width: 180px;
+    }
+
+}

@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <!-- META要素 -->
+    <th:block th:replace="~{fragment :: meta}"></th:block>
+
+    <title>ご利用ガイド | いただき麻辣湯</title>
+
+    <!-- 共通CSS -->
+    <th:block th:replace="~{fragment :: styles}"></th:block>
+
+    <!-- ご利用ガイド専用CSS -->
+    <link rel="stylesheet" th:href="@{/css/guide.css}">
+</head>
+
+<body>
+
+    <!-- ヘッダー -->
+    <div th:replace="~{fragment :: header}"></div>
+
+    <!-- ナビゲーション -->
+    <div th:replace="~{fragment :: nav}"></div>
+
+    <!-- メインコンテンツ -->
+    <main class="guide-page">
+
+        <!-- タブ -->
+        <div class="guide-tab">ご利用ガイド</div>
+
+        <div class="guide-container">
+
+            <h1 class="guide-title">ご利用ガイド</h1>
+
+            <div class="guide-content">
+
+                <!-- 会員登録 -->
+                <section>
+                    <h2>
+                        1. 会員登録
+                        <span class="guide-caution">
+                            ※会員登録いただけないとご注文ができません
+                        </span>
+                    </h2>
+
+                    <ol>
+                        <li>新規会員登録ボタンを押します。</li>
+                        <li>
+                            お名前、住所、電話番号、メールアドレス等<br>
+                            必要事項を入力ください。
+                        </li>
+                        <li>
+                            会員登録ボタンを押す。登録完了となります。
+                        </li>
+                    </ol>
+                </section>
+
+                <!-- ご注文の流れ -->
+                <section>
+                    <h2>2. ご注文の流れ</h2>
+
+                    <ol>
+                        <li>ログインします。</li>
+                        <li>
+                            商品ページにてご注文の商品を選び、
+                            「カートに入れる」を押します。<br>
+                            カスタムオーダーの場合は必要項目を選択し、
+                            注文するを押してください。
+                        </li>
+                        <li>
+                            カート画面で内容を確認し、
+                            「ご購入手続きへ」進みます。
+                        </li>
+                        <li>注文を確定します。</li>
+                    </ol>
+                </section>
+
+                <!-- お支払い方法 -->
+                <section>
+                    <h2>3. お支払い方法</h2>
+
+                    <ul>
+                        <li>
+                            クレジットカード
+                            （VISA / Mastercard / JCB /
+                            American Express / Diners）
+                        </li>
+                        <li>
+                            手数料：無料
+                            （お支払い回数は一括払いのみ）
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- 送料・配送について -->
+                <section>
+                    <h2>4. 送料・配送について</h2>
+
+                    <ul>
+                        <li>送料は無料です。</li>
+                    </ul>
+
+                    <div class="guide-delivery-area">
+
+                        <p><strong>【配達可能エリア】</strong></p>
+
+                        <p>
+                            福岡市中央区全域、博多区（一部地域を除く）
+                        </p>
+
+                        <p>
+                            ※詳細な配達対象町名は以下の通りです。
+                        </p>
+
+                        <p>
+                            中央区：天神、大名、今泉、薬院、赤坂、
+                            警固、六本松、大濠公園周辺
+                        </p>
+
+                        <p>
+                            博多区：博多駅前、中洲、祇園町、住吉
+                        </p>
+
+                    </div>
+                </section>
+
+                <!-- 返品・交換・キャンセルについて -->
+                <section>
+                    <h2>5. 返品・交換・キャンセルについて</h2>
+
+                    <p>
+                        返品、交換、キャンセルは原則不可となりますので、
+                        ご注意ください。
+                    </p>
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- フッター -->
+    <div th:replace="~{fragment :: footer}"></div>
+
+    <!-- JavaScript -->
+    <div th:replace="~{fragment :: scripts}"></div>
+
+</body>
+
+</html>

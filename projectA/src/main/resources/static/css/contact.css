@@ -1,0 +1,120 @@
+
+/* お問い合わせ画面 */
+.contact-page {
+    width: 95%;
+    max-width: 1150px;
+    margin: 30px auto 15px;
+    background-color: var(--bg-base2);
+    border: 1px solid var(--border-gold);
+    border-radius: 20px;
+    padding: 15px 30px 25px;
+}
+
+/* 見出し */
+.contact-title {
+    color: var(--text-heading);
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 25px;
+}
+
+/* お問い合わせ内容 */
+.contact-content {
+    position: relative;
+    min-height: 430px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 25px;
+}
+
+/* 吹き出し */
+.contact-bubble {
+    position: relative;
+    background-color: var(--bg-base1);
+    color: var(--text-heading);
+    width: 380px;
+    min-height: 250px;
+    border-radius: 50%;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+/* 吹き出しのしっぽ */
+.contact-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -15px;
+    left: 35px;
+    width: 65px;
+    height: 65px;
+    background-color: var(--bg-base1);
+    clip-path: polygon(0 100%, 45% 0, 100% 0);
+}
+
+/* お問い合わせ文字 */
+.contact-bubble h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* 電話番号 */
+.contact-tel {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* 受付時間 */
+.contact-hours {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 40px 0 0;
+}
+
+/* まーたん */
+.contact-mascot {
+    position: absolute;
+    width: 240px;
+    bottom: 0;
+    left: 17%;
+    transform: scaleX(-1);
+}
+
+/* スマートフォン対応 */
+@media (max-width: 575px) {
+    .contact-page {
+        padding: 20px 10px;
+    }
+
+    .contact-title {
+        font-size: 26px;
+    }
+
+    .contact-content {
+        min-height: 350px;
+    }
+
+    .contact-bubble {
+        width: 95%;
+        min-height: 200px;
+        padding: 40px 10px;
+    }
+
+    .contact-bubble h2,
+    .contact-tel {
+        font-size: 22px;
+    }
+
+    .contact-hours {
+        font-size: 16px;
+        margin-top: 25px;
+    }
+
+    .contact-mascot {
+        width: 160px;
+        left: 5%;
+    }
+}

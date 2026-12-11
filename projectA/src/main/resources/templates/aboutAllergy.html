@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+
+    <!-- 共通META -->
+    <div th:replace="~{fragment :: meta}"></div>
+
+    <title>アレルギーへの配慮｜いただき麻辣湯</title>
+
+    <!-- 共通CSS -->
+    <div th:replace="~{fragment :: styles}"></div>
+
+    <!-- ページ専用CSS -->
+    <link rel="stylesheet" th:href="@{/css/aboutAllergy.css}">
+
+</head>
+
+<body class="aboutAllergy-body">
+
+    <!-- 共通ヘッダー -->
+    <div th:replace="~{fragment :: header}"></div>
+
+	<!-- 共通ナビゲーション -->
+	<div th:replace="~{fragment :: nav}"></div>
+
+    <!-- メインコンテンツ -->
+    <main class="aboutAllergy-page">
+
+        <!-- ページタイトル -->
+        <h1 class="aboutAllergy-title">
+            アレルギーへの配慮
+        </h1>
+
+        <div class="aboutAllergy-container">
+
+            <!-- アレルギーへの配慮 -->
+            <section class="aboutAllergy-section">
+
+                <h2>アレルギーへの配慮</h2>
+
+                <div class="aboutAllergy-intro">
+
+                    <p>
+                        当店では、食物アレルギーをお持ちのお客様にも、
+                        ご自身に合った食材を<br>
+                        お選びいただけるよう、アレルギー情報の提供や
+                        調理方法に配慮しております。
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- 当店の取り組み -->
+            <section class="aboutAllergy-section">
+
+                <h2>当店の取り組み</h2>
+
+                <p class="aboutAllergy-description">
+                    お客様に安心して商品をお選びいただくために、
+                    食材ごとのアレルギー情報を掲載しています。
+                </p>
+
+                <!-- アレルギー表示対象品目 -->
+                <div class="aboutAllergy-allergenBox">
+
+                    <h3>当店のアレルギー表示対象品目</h3>
+
+                    <p>
+                        当店では、以下の9品目のアレルギー情報を掲載しています。
+                    </p>
+
+                    <img class="aboutAllergy-allergenImage"
+                         th:src="@{'/images/9種のアレルゲンアイコン一覧 1.png'}"
+                         alt="カシューナッツ、くるみ、落花生、乳、卵、そば、小麦、かに、えび">
+
+                </div>
+
+            </section>
+
+            <!-- アレルギーに配慮した取り組み -->
+            <section class="aboutAllergy-section">
+
+                <h2>アレルギーに配慮した取り組み</h2>
+
+                <div class="aboutAllergy-cardList">
+
+                    <!-- アレルギー情報の表示 -->
+                    <div class="aboutAllergy-card">
+
+                        <h3>アレルギー情報の表示</h3>
+
+                        <img th:src="@{'/images/clipboard-list 1.png'}"
+                             alt="">
+
+                        <p>
+                            スープ・麺・具材ごとの<br>
+                            アレルギー情報を商品詳細に<br>
+                            掲載しています。
+                        </p>
+
+                    </div>
+
+                    <!-- アレルギーフィルター -->
+                    <div class="aboutAllergy-card">
+
+                        <h3>アレルギーフィルター</h3>
+
+                        <img th:src="@{'/images/filter 1.png'}"
+                             alt="">
+
+                        <p>
+                            指定したアレルギー物質を<br>
+                            含む商品を除外し、<br>
+                            食材選びをサポートします。
+                        </p>
+
+                    </div>
+
+                    <!-- 一人前ずつ個別調理 -->
+                    <div class="aboutAllergy-card">
+
+                        <h3>一人前ずつ個別調理</h3>
+
+                        <img th:src="@{'/images/cooking-pot 1.png'}"
+                             alt="">
+
+                        <p>
+                            お客様が選択された食材を<br>
+                            個別の鍋で一人前ずつ<br>
+                            丁寧に調理しています。
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ご注文前の注意事項 -->
+            <section class="aboutAllergy-notice">
+
+                <h2>
+                    <img class="aboutAllergy-noticeImage"
+                         th:src="@{'/images/⚠ ご注文前の注意事項.png'}"
+                         alt="ご注文前の注意事項">
+                </h2>
+
+                <div class="aboutAllergy-noticeBox">
+
+                    <ul>
+
+                        <li>
+                            個別の鍋で調理しておりますが、
+                            同一の厨房内でさまざまな食材を取り扱っています。
+                        </li>
+
+                        <li>
+                            調理工程におけるアレルギー物質の
+                            意図しない混入を完全に防ぐことはできません。
+                        </li>
+
+                        <li>
+                            アレルギーフィルターは食材選びをサポートする機能であり、
+                            アレルギー物質の混入がないことを保証するものではありません。
+                        </li>
+
+                        <li>
+                            ご注文前に必ず商品のアレルギー情報をご確認ください。
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </section>
+
+            <!-- 最後のメッセージ -->
+            <p class="aboutAllergy-message">
+                お客様一人ひとりの食材選びをサポートし、
+                お食事を楽しんでいただけるお店づくりを目指しています。
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- 共通フッター -->
+    <div th:replace="~{fragment :: footer}"></div>
+
+    <!-- 共通JavaScript -->
+    <div th:replace="~{fragment :: scripts}"></div>
+
+</body>
+
+</html>
