@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja"
       xmlns:th="http://www.thymeleaf.org"
@@ -7,12 +6,12 @@
 <head>
 
     <!-- 共通META -->
-    <div th:replace="~{fragment :: meta}"></div>
+    <th:block th:replace="~{fragment :: meta}"></th:block>
 
     <title>アレルギーへの配慮｜いただき麻辣湯</title>
 
     <!-- 共通CSS -->
-    <div th:replace="~{fragment :: styles}"></div>
+    <th:block th:replace="~{fragment :: styles}"></th:block>
 
     <!-- ページ専用CSS -->
     <link rel="stylesheet" th:href="@{/css/aboutAllergy.css}">
@@ -24,8 +23,8 @@
     <!-- 共通ヘッダー -->
     <div th:replace="~{fragment :: header}"></div>
 
-	<!-- 共通ナビゲーション -->
-	<div th:replace="~{fragment :: nav}"></div>
+    <!-- 共通ナビゲーション -->
+    <div th:replace="~{fragment :: nav}"></div>
 
     <!-- メインコンテンツ -->
     <main class="aboutAllergy-page">
@@ -74,9 +73,10 @@
                         当店では、以下の9品目のアレルギー情報を掲載しています。
                     </p>
 
-                    <img class="aboutAllergy-allergenImage"
-                         th:src="@{'/images/9種のアレルゲンアイコン一覧 1.png'}"
-                         alt="カシューナッツ、くるみ、落花生、乳、卵、そば、小麦、かに、えび">
+                    <!-- アレルギー9品目の画像 -->
+                    <img th:src="@{/images/allergy9.png}"
+                         alt="カシューナッツ、くるみ、落花生、乳、卵、そば、小麦、かに、えび"
+                         class="aboutAllergy-allergenImage">
 
                 </div>
 
@@ -145,9 +145,8 @@
             <section class="aboutAllergy-notice">
 
                 <h2>
-                    <img class="aboutAllergy-noticeImage"
-                         th:src="@{'/images/⚠ ご注文前の注意事項.png'}"
-                         alt="ご注文前の注意事項">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    ご注文前の注意事項
                 </h2>
 
                 <div class="aboutAllergy-noticeBox">
