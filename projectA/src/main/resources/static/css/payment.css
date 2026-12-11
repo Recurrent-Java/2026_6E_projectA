@@ -1,0 +1,192 @@
+/* ========================================
+   支払い方法の選択ページ
+   payment.css
+======================================== */
+
+/* メインコンテンツ */
+.payment-page {
+    width: 90%;
+    max-width: 1100px;
+    margin: 20px auto 30px;
+    color: var(--text-base);
+}
+
+/* ページタイトル */
+.payment-title {
+    width: 50%;
+    margin: 0;
+    padding: 14px 20px;
+    background-color: var(--bg-tab);
+    color: var(--bg-base1);
+    border-radius: 20px 20px 0 0;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* メインコンテンツの背景 */
+.payment-container {
+    position: relative;
+    background-color: var(--bg-base2);
+    border-radius: 0 20px 20px 20px;
+    padding: 50px 40px 65px;
+}
+
+/* 白いコンテンツ枠 */
+.payment-content {
+    width: 85%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 20px 30px 16px;
+    background-color: var(--bg-base1);
+    border: 2px solid #CDA65C;
+    border-radius: 20px;
+}
+
+/* ========================================
+   見出し
+======================================== */
+
+.payment-heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+}
+
+/* 見出しの文字 */
+.payment-heading h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-heading);
+}
+
+/* 雲の画像 */
+.payment-cloud {
+    width: 55px;
+    height: auto;
+}
+
+/* 説明文 */
+.payment-description {
+    margin: 15px 0 24px;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* ========================================
+   支払い方法
+======================================== */
+
+/* 支払い方法の一覧 */
+.payment-list {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* 支払い方法の選択枠 */
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 80px;
+    padding: 12px 14px;
+    background-color: var(--bg-base2);
+    border: 2px solid #CDA65C;
+    border-radius: 20px;
+}
+
+/* ラジオボタン */
+.payment-option input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--bg-header-tab);
+}
+
+/* 支払い方法の画像 */
+.payment-icon {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* 支払い方法の名前 */
+.payment-name {
+    width: 130px;
+    flex-shrink: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* 支払い方法の説明 */
+.payment-detail {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-height: 50px;
+    padding-left: 16px;
+    border-left: 1px solid #CDA65C;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   ボタン
+======================================== */
+
+.payment-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    width: 100%;
+    max-width: 500px;
+    margin: 24px auto 0;
+}
+
+/* 共通ボタン設定 */
+.payment-buttons button {
+    width: 45%;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: default;
+}
+
+/* 戻るボタン */
+.payment-back {
+    background-color: var(--bg-base1);
+    color: var(--text-caution);
+    border: 1px solid var(--bg-header-tab);
+}
+
+/* 支払方法を確定するボタン */
+.payment-confirm {
+    background-color: var(--bg-header-tab);
+    color: var(--bg-base1);
+    border: 1px solid var(--bg-header-tab);
+}
+
+/* ========================================
+   まーたん
+======================================== */
+
+.payment-mascot {
+    position: absolute;
+    right: 35px;
+    bottom: 8px;
+    width: 140px;
+    height: auto;
+    pointer-events: none;
+}

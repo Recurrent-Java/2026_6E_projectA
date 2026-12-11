@@ -42,4 +42,10 @@ public class PageController {
         public String shippingAddress() {
             return "shippingAddress";
         }
+        
+     // 支払い方法の選択
+        @GetMapping("/payment")
+        public String payment() {
+            return "payment";
+        }
 }
