@@ -1,0 +1,284 @@
+
+/* ========================================
+   配送先住所ページ
+   shippingAddress.css
+======================================== */
+
+/* ページ全体 */
+
+body.shippingAddress-body {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* メインコンテンツ */
+
+.shippingAddress-page {
+    width: 90%;
+    max-width: 1100px;
+    margin: 20px auto 40px;
+    color: #3A0705;
+    font-family: "Noto Sans JP", sans-serif;
+    flex: 1;
+}
+
+.shippingAddress-page,
+.shippingAddress-page * {
+    box-sizing: border-box;
+}
+
+/* ページタイトル */
+
+.shippingAddress-title {
+    width: 50%;
+    margin: 0;
+    padding: 14px 20px;
+    background-color: #B4413D;
+    color: #FFFFFF;
+    border-radius: 20px 20px 0 0;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* メイン背景 */
+
+.shippingAddress-container {
+    width: 100%;
+    padding: 60px 40px 20px;
+    background-color: #FAF5F0;
+    border-radius: 0 20px 20px 20px;
+}
+
+/* お届け先情報 */
+
+.shippingAddress-heading {
+    margin: 0 0 40px;
+    color: #570B08;
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* 説明文 */
+
+.shippingAddress-description {
+    margin: 0 0 20px;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* ========================================
+   入力フォーム
+======================================== */
+
+.shippingAddress-form {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: #FFFFFF;
+    border: 2px solid #DCC9B8;
+    border-radius: 10px;
+}
+
+/* 入力欄を2列にする */
+
+.shippingAddress-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 12px;
+}
+
+/* 入力項目 */
+
+.shippingAddress-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* 項目名 */
+
+.shippingAddress-field label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #570B08;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* 必須マーク */
+
+.shippingAddress-required {
+    display: inline-block;
+    min-width: 68px;
+    padding: 2px 12px;
+    background-color: #FAECE7;
+    color: #B4413D;
+    border: 1px solid #B4413D;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 400;
+    text-align: center;
+}
+
+/* 入力欄 */
+
+.shippingAddress-field input {
+    width: 100%;
+    height: 38px;
+    padding: 6px 12px;
+    background-color: #FFFFFF;
+    color: #3A0705;
+    border: 1px solid #DCC9B8;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* 入力欄を選択したとき */
+
+.shippingAddress-field input:focus {
+    outline: none;
+    border-color: #B4413D;
+    box-shadow: 0 0 0 2px rgba(180, 65, 61, 0.15);
+}
+
+/* ========================================
+   ボタン
+======================================== */
+
+.shippingAddress-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 36px;
+}
+
+/* ボタン共通 */
+
+.shippingAddress-cancel,
+.shippingAddress-save {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 240px;
+    min-height: 38px;
+    padding: 8px 16px;
+    border: 1px solid #7D1613;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+/* キャンセルボタン */
+
+.shippingAddress-cancel {
+    background-color: #FFFFFF;
+    color: #7D1613;
+}
+
+/* 保存ボタン */
+
+.shippingAddress-save {
+    background-color: #7D1613;
+    color: #FFFFFF;
+}
+
+/* マウスを重ねたとき */
+
+.shippingAddress-cancel:hover,
+.shippingAddress-save:hover {
+    opacity: 0.75;
+}
+
+.shippingAddress-cancel:hover {
+    color: #7D1613;
+}
+
+/* ========================================
+   装飾
+======================================== */
+
+.shippingAddress-decoration {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    max-width: 860px;
+    margin: 24px auto 0;
+}
+
+/* まーたん */
+
+.shippingAddress-mascot {
+    width: 100px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* ========================================
+   スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 767px) {
+
+    .shippingAddress-page {
+        width: 94%;
+        margin: 16px auto 30px;
+    }
+
+    .shippingAddress-title {
+        width: 100%;
+        font-size: 20px;
+    }
+
+    .shippingAddress-container {
+        padding: 30px 14px 20px;
+        border-radius: 0 0 16px 16px;
+    }
+
+    .shippingAddress-heading {
+        margin-bottom: 20px;
+        font-size: 22px;
+    }
+
+    .shippingAddress-description {
+        font-size: 14px;
+    }
+
+    .shippingAddress-form {
+        padding: 20px 16px;
+    }
+
+    .shippingAddress-grid {
+        grid-template-columns: 1fr;
+        row-gap: 16px;
+    }
+
+    .shippingAddress-buttons {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 24px;
+    }
+
+    .shippingAddress-cancel,
+    .shippingAddress-save {
+        width: 100%;
+    }
+
+    .shippingAddress-mascot {
+        width: 80px;
+    }
+
+}

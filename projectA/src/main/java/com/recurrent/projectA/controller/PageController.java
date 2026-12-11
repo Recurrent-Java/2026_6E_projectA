@@ -37,9 +37,9 @@ public class PageController {
             return "aboutAllergy";
         }
         
-     // 特定商取引法に基づく表記
-        @GetMapping("/legal")
-        public String legal() {
-            return "legal";
+     // 配送先住所画面
+        @GetMapping("/shippingAddress")
+        public String shippingAddress() {
+            return "shippingAddress";
         }
 }
