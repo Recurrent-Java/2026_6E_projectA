@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <!-- META要素 -->
+    <th:block th:replace="~{fragment :: meta}"></th:block>
+
+    <title>いただき麻辣湯</title>
+
+    <!-- CSS -->
+    <th:block th:replace="~{fragment :: styles}"></th:block>
+
+</head>
+
+<body>
+
+    <!-- ヘッダー -->
+    <div th:replace="~{fragment :: header}"></div>
+
+    <!-- ナビゲーション -->
+    <div th:replace="~{fragment :: nav}"></div>
+
+	<main>
+
+	            <!-- メインビジュアル -->
+	            <section class="main-visual">
+
+	                <a th:href="@{/productList}">
+	                    <img th:src="@{/images/topberner.png}"
+	                         alt="おうちで楽しむ、本格麻辣湯"
+	                         class="main-visual-img">
+	                </a>
+
+	            </section>
+
+
+	            <!-- サイトの特徴 -->
+	            <section class="feature-area">
+
+	                <div class="container feature-inner">
+
+	                    <div class="feature-item">
+	                        <h2>オンライン限定販売</h2>
+	                        <p>実店舗のない通販専門店</p>
+	                    </div>
+
+	                    <div class="feature-item">
+	                        <h2>アレルギーに配慮</h2>
+	                        <p>小鍋での個別調理・別茹で対応</p>
+	                    </div>
+
+	                    <div class="feature-item">
+	                        <h2><span>送料無料</span>でご自宅へお届け</h2>
+	                        <p>※エリアに限りがございます</p>
+	                    </div>
+
+	                    <div class="feature-item">
+	                        <h2>選べる辛さ</h2>
+	                        <p>お好みの辛さで注文可能</p>
+	                    </div>
+
+	                </div>
+
+	            </section>
+
+
+	            <!-- おすすめ商品・アレルギー案内 -->
+	            <section class="container home-content">
+
+	                <div class="row g-4">
+
+	                    <!-- 左側：おすすめ商品 -->
+	                    <div class="col-lg-9">
+
+	                        <!-- カスタムオーダー -->
+	                        <div class="custom-order">
+
+	                            <div class="custom-order-text">
+	                                <h2>あなた好みの麻辣湯を。</h2>
+	                                <p>選べる楽しさ、できたてのおいしさ。</p>
+	                            </div>
+
+	                            <a th:href="@{/productList}"
+	                               class="custom-order-button">
+	                                カスタムでオーダーする
+	                            </a>
+
+	                        </div>
+
+
+	                        <!-- おすすめ商品 -->
+	                        <section class="recommend-section">
+
+	                            <h2 class="section-title">
+	                                初めての方はこちらがおススメ
+	                            </h2>
+
+	                            <div class="row g-4">
+
+	                                <!-- 商品1 -->
+	                                <div class="col-md-4">
+	                                    <a th:href="@{/productList}"
+	                                       class="product-card">
+
+	                                        <div class="product-image">
+	                                            <img th:src="@{/images/topberner.png}"
+	                                                 alt="定番麻辣湯セット">
+	                                        </div>
+
+	                                        <h3>定番！麻辣湯セット</h3>
+
+	                                        <p>
+	                                            初めての方におすすめの、定番の味。
+	                                        </p>
+
+	                                    </a>
+	                                </div>
+
+
+	                                <!-- 商品2 -->
+	                                <div class="col-md-4">
+	                                    <a th:href="@{/productList}"
+	                                       class="product-card">
+
+	                                        <div class="product-image">
+	                                            <img th:src="@{/images/topberner.png}"
+	                                                 alt="海老麻辣湯セット">
+	                                        </div>
+
+	                                        <h3>海老！麻辣湯セット</h3>
+
+	                                        <p>
+	                                            海老、イカの旨味が広がる贅沢な一杯。
+	                                        </p>
+
+	                                    </a>
+	                                </div>
+
+
+	                                <!-- 商品3 -->
+	                                <div class="col-md-4">
+	                                    <a th:href="@{/productList}"
+	                                       class="product-card">
+
+	                                        <div class="product-image">
+	                                            <img th:src="@{/images/topberner.png}"
+	                                                 alt="野菜たっぷり麻辣湯セット">
+	                                        </div>
+
+	                                        <h3>野菜たっぷり！麻辣湯セット</h3>
+
+	                                        <p>
+	                                            ヘルシーで満足感のある一杯。
+	                                        </p>
+
+	                                    </a>
+	                                </div>
+
+	                            </div>
+
+	                        </section>
+
+	                    </div>
+
+
+	                    <!-- 右側：アレルギー案内 -->
+	                    <div class="col-lg-3">
+
+	                        <aside class="allergy-card">
+
+	                            <div class="allergy-card-header">
+
+	                                <img th:src="@{/images/warning.png}"
+	                                     alt="注意">
+
+	                                <h2>アレルギーへの<br>配慮について</h2>
+
+	                            </div>
+
+	                            <div class="allergy-card-body">
+
+	                                <h3>
+	                                    アレルギーに配慮し、小鍋での個別調理・別茹でに対応しています。
+	                                </h3>
+
+	                                <p>
+	                                    ※アレルゲンの完全な除去を保証するものではありません。
+	                                    詳しくは「アレルギーへの配慮」ページをご確認ください。
+	                                </p>
+
+	                            </div>
+
+	                        </aside>
+
+	                    </div>
+
+	                </div>
+
+	            </section>
+
+	        </main>
+			
+    <!-- フッター -->
+    <div th:replace="~{fragment :: footer}"></div>
+
+    <!-- JavaScript -->
+    <div th:replace="~{fragment :: scripts}"></div>
+
+</body>
+</html>
