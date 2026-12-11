@@ -500,3 +500,19 @@ dialog p {
     width: 140px;
     font-size: 14px;
 }
+
+/* エラーメッセージ */
+.errorMessage {
+    color: #D32F2F;
+    font-weight: bold;
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* 処理確認メッセージ */
+.successMessage {
+    color: #27816D;
+    font-weight: bold;
+    text-align: center;
+    margin: 20px 0;
+}
