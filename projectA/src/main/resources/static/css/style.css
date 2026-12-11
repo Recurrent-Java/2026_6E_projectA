@@ -367,8 +367,8 @@ img {
 ============================== */
 
 .site-footer {
-    background-color: #871c19;
-    color: #fff;
+    background-color: var(--bg-header-tab);
+    color: var(--bg-base1);
     text-align: center;
     padding: 30px 10px;
 }
