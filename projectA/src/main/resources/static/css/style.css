@@ -104,6 +104,12 @@ img {
     border-bottom: 3px solid var(--border-gold);
 }
 
+.sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
 .site-nav .navbar-nav {
     gap: 30px;
 }
@@ -145,6 +151,10 @@ img {
 /* ==============================
    メインビジュアル
 ============================== */
+
+.main h1 {
+	font-size: 28pt;
+}
 
 .main-visual {
     width: 100%;
@@ -493,4 +503,14 @@ a {
 	    font-weight: 700;
 	    white-space: nowrap;
 	}
+}
+
+/* 各ページ共通の見出し */
+.page-title {
+    color: var(--text-heading);
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 40px;
+    padding-top: 20px;
 }

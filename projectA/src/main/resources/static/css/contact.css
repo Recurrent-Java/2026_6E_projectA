@@ -1,22 +1,21 @@
 
 /* お問い合わせ画面 */
 .contact-page {
-    width: 95%;
-    max-width: 1150px;
-    margin: 30px auto 15px;
+	width: 100%;
+	max-width: 1120px;
     background-color: var(--bg-base2);
-    border: 1px solid var(--border-gold);
     border-radius: 20px;
-    padding: 15px 30px 25px;
+	margin: 20px auto 60px;
 }
 
 /* 見出し */
 .contact-title {
     color: var(--text-heading);
-    font-size: 36px;
+    font-size: 28px;
     font-weight: 700;
-    text-align: center;
-    margin: 0 0 25px;
+    text-align: center;	
+	margin-bottom: 40px;
+
 }
 
 /* お問い合わせ内容 */
@@ -26,7 +25,6 @@
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    padding-top: 25px;
 }
 
 /* 吹き出し */
@@ -55,21 +53,21 @@
 
 /* お問い合わせ文字 */
 .contact-bubble h2 {
-    font-size: 26px;
+    font-size: 20px;
     font-weight: 700;
     margin: 0;
 }
 
 /* 電話番号 */
 .contact-tel {
-    font-size: 26px;
+    font-size: 20px;
     font-weight: 700;
     margin: 0;
 }
 
 /* 受付時間 */
 .contact-hours {
-    font-size: 20px;
+    font-size: 16px;
     font-weight: 700;
     margin: 40px 0 0;
 }

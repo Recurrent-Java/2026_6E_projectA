@@ -9,12 +9,14 @@
 </head>
 <body>
 
-    <div th:replace="~{fragment :: header}"></div>
-    <div th:replace="~{fragment :: nav}"></div>
-
+	<div class="sticky-header">
+	    <div th:replace="~{fragment :: header}"></div>
+	    <div th:replace="~{fragment :: nav}"></div>
+	</div>
+	
     <main class="contact-page">
 
-        <h1 class="contact-title">お問い合わせ</h1>
+        <h1 class="page-title">お問い合わせ</h1>
 
         <div class="contact-content">
 

@@ -16,11 +16,11 @@
 
 <body>
 
-    <!-- ヘッダー -->
-    <div th:replace="~{fragment :: header}"></div>
-
-    <!-- ナビゲーション -->
-    <div th:replace="~{fragment :: nav}"></div>
+    <!-- ヘッダー・ナビゲーション -->
+	<div class="sticky-header">
+	    <div th:replace="~{fragment :: header}"></div>
+	    <div th:replace="~{fragment :: nav}"></div>
+	</div>
 
 	<main>
 

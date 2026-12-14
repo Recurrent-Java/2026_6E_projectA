@@ -20,12 +20,12 @@
 
 <body class="aboutAllergy-body">
 
-    <!-- 共通ヘッダー -->
-    <div th:replace="~{fragment :: header}"></div>
-
-    <!-- 共通ナビゲーション -->
-    <div th:replace="~{fragment :: nav}"></div>
-
+	<!-- ヘッダー・ナビゲーション -->    
+	<div class="sticky-header">
+	    <div th:replace="~{fragment :: header}"></div>
+	    <div th:replace="~{fragment :: nav}"></div>
+	</div>
+	
     <!-- メインコンテンツ -->
     <main class="aboutAllergy-page">
 
@@ -34,7 +34,7 @@
             <!-- アレルギーへの配慮 -->
             <section class="aboutAllergy-section">
 
-                <h1 class="aboutAllergy-mainTitle">
+                <h1 class="page-title">
                     アレルギーへの配慮
                 </h1>
 

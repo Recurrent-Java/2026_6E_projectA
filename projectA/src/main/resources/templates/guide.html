@@ -16,19 +16,19 @@
 </head>
 
 <body>
-
-    <!-- ヘッダー -->
-    <div th:replace="~{fragment :: header}"></div>
-
-    <!-- ナビゲーション -->
-    <div th:replace="~{fragment :: nav}"></div>
+	<!-- ヘッダー -->
+	<!-- ナビゲーション -->
+	<div class="sticky-header">
+	    <div th:replace="~{fragment :: header}"></div>
+	    <div th:replace="~{fragment :: nav}"></div>
+	</div>
 
     <!-- メインコンテンツ -->
     <main class="guide-page">
 
         <div class="guide-container">
 
-            <h1 class="guide-title">ご利用ガイド</h1>
+            <h1 class="page-title">ご利用ガイド</h1>
 
             <div class="guide-content">
 
