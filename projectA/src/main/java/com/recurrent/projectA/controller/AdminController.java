@@ -5,165 +5,339 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.recurrent.projectA.dto.AdminRegisterDto;
+import com.recurrent.projectA.dto.MemberListDto;
+import com.recurrent.projectA.dto.OrderListDto;
 import com.recurrent.projectA.dto.OrderStatusDto;
 import com.recurrent.projectA.dto.ProductFormDto;
-
+import com.recurrent.projectA.dto.ProductListDto;
+import com.recurrent.projectA.service.AdminService;
 
 @Controller
 @RequestMapping("/admin")
-public class AdminController{   // 管理者ログイン
+public class AdminController {
+
+    private final AdminService adminService;
+
+    public AdminController(AdminService adminService) {
+        this.adminService = adminService;
+    }
+
+    // ログイン画面
     @GetMapping("/login")
     public String login() {
         return "admin/login";
     }
 
-    // 管理者ホーム
+    // 管理者ホーム画面
     @GetMapping("/home")
     public String home() {
         return "admin/home";
     }
 
-    // 会員一覧
+    // 会員一覧画面
     @GetMapping("/memberList")
-    public String memberList() {
+    public String memberList(Model model) {
+
+        model.addAttribute(
+                "memberList",
+                adminService.getMemberList()
+        );
+
         return "admin/memberList";
     }
 
-    // 会員詳細
-    @GetMapping("/memberDetail")
-    public String memberDetail() {
+    // 会員詳細画面
+    @GetMapping("/memberDetail/{id}")
+    public String memberDetail(
+            @PathVariable("id") Integer id,
+            Model model) {
+
+        MemberListDto member = adminService.getMemberById(id);
+
+        if (member == null) {
+            return "redirect:/admin/memberList";
+        }
+
+        model.addAttribute("member", member);
+
         return "admin/memberDetail";
     }
 
-    // 会員削除完了
+    // 会員削除完了画面
     @GetMapping("/memberDeleteComplete")
     public String memberDeleteComplete() {
         return "admin/memberDeleteComplete";
     }
 
-    // 商品一覧
+    // 商品一覧画面
     @GetMapping("/productList")
-    public String productList() {
+    public String productList(Model model) {
+
+        model.addAttribute(
+                "productList",
+                adminService.getProductList()
+        );
+
         return "admin/productList";
     }
 
-    // 商品追加
+    // 商品追加画面
     @GetMapping("/productAdd")
-    public String productAdd() {
+    public String productAdd(Model model) {
+
+        model.addAttribute(
+                "productFormDto",
+                new ProductFormDto()
+        );
+
         return "admin/productAdd";
     }
- // 商品追加データの受け取り
+
+    // 商品追加処理
     @PostMapping("/productAdd")
     public String productAdd(
             @ModelAttribute ProductFormDto productFormDto,
             BindingResult bindingResult,
             Model model) {
 
-        // データ型のチェック
         if (bindingResult.hasErrors()) {
             model.addAttribute("error", "入力内容を確認してください");
             return "admin/productAdd";
         }
 
-        // カテゴリのチェック
-        if (productFormDto.getCategory() == null
-                || productFormDto.getCategory() < 1
-                || productFormDto.getCategory() > 3) {
+        String error = adminService.validateProduct(productFormDto);
 
-            model.addAttribute("error", "カテゴリを正しく選択してください");
+        if (error != null) {
+            model.addAttribute("error", error);
             return "admin/productAdd";
         }
 
-        // 商品名のチェック
-        if (productFormDto.getName() == null
-                || productFormDto.getName().isBlank()) {
-
-            model.addAttribute("error", "商品名を入力してください");
-            return "admin/productAdd";
-        }
-
-        // 単価のチェック
-        if (productFormDto.getPrice() == null
-                || productFormDto.getPrice() < 0) {
-
-            model.addAttribute("error", "単価を正しく入力してください");
-            return "admin/productAdd";
-        }
-
-        // 在庫数のチェック
-        if (productFormDto.getStock() == null
-                || productFormDto.getStock() < 0) {
-
-            model.addAttribute("error", "在庫数を正しく入力してください");
-            return "admin/productAdd";
-        }
-
-        // DB連携前の動作確認
-        model.addAttribute("message",
-                "入力チェックが完了しました（未保存）");
+        model.addAttribute(
+                "message",
+                "入力チェックが完了しました（未保存）"
+        );
 
         return "admin/productAdd";
     }
 
-    // 商品編集
-    @GetMapping("/productEdit")
-    public String productEdit() {
+    // 商品編集画面
+    @GetMapping("/productEdit/{id}")
+    public String productEdit(
+            @PathVariable("id") Integer id,
+            Model model) {
+
+        ProductListDto product = adminService.getProductById(id);
+
+        if (product == null) {
+            return "redirect:/admin/productList";
+        }
+
+        ProductFormDto productFormDto = new ProductFormDto();
+
+        productFormDto.setProductId(product.getProductId());
+        productFormDto.setCategory(product.getCategory());
+        productFormDto.setName(product.getName());
+        productFormDto.setPrice(product.getPrice());
+        productFormDto.setStock(product.getStock());
+        productFormDto.setAllergy(product.getAllergy());
+        productFormDto.setComment(product.getComment());
+
+        model.addAttribute("productFormDto", productFormDto);
+
         return "admin/productEdit";
     }
- // 商品編集データの受け取り
+
+    // 商品編集処理
     @PostMapping("/productEdit")
     public String productEdit(
             @ModelAttribute ProductFormDto productFormDto,
+            BindingResult bindingResult,
             Model model) {
 
-        model.addAttribute("message", "商品情報を受け取りました");
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("error", "入力内容を確認してください");
+            return "admin/productEdit";
+        }
+
+        if (productFormDto.getProductId() == null
+                || productFormDto.getProductId() <= 0) {
+
+            model.addAttribute("error", "商品IDが正しくありません");
+            return "admin/productEdit";
+        }
+
+        String error = adminService.validateProduct(productFormDto);
+
+        if (error != null) {
+            model.addAttribute("error", error);
+            return "admin/productEdit";
+        }
+
+        model.addAttribute(
+                "message",
+                "入力チェックが完了しました（未更新）"
+        );
 
         return "admin/productEdit";
     }
-    // 管理者登録
+
+    // 管理者登録画面
     @GetMapping("/register")
-    public String register() {
+    public String register(Model model) {
+
+        model.addAttribute(
+                "adminRegisterDto",
+                new AdminRegisterDto()
+        );
+
         return "admin/adminRegister";
     }
- // 管理者登録データの受け取り
+
+    // 管理者登録処理
     @PostMapping("/register")
     public String register(
             @ModelAttribute AdminRegisterDto adminRegisterDto,
+            BindingResult bindingResult,
             Model model) {
 
-        model.addAttribute("message", "管理者情報を受け取りました");
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("error", "入力内容を確認してください");
+            return "admin/adminRegister";
+        }
 
-        return "admin/adminRegister";
+        String error = adminService.registerAdmin(adminRegisterDto);
+
+        if (error != null) {
+            model.addAttribute("error", error);
+            return "admin/adminRegister";
+        }
+
+        return "redirect:/admin/registerComplete";
     }
-    // 管理者登録完了
+
+    // 管理者登録完了画面
     @GetMapping("/registerComplete")
     public String registerComplete() {
         return "admin/adminRegisterComplete";
     }
 
-    // 注文一覧
+    // 注文一覧画面
     @GetMapping("/orderList")
-    public String orderList() {
+    public String orderList(Model model) {
+
+        model.addAttribute(
+                "orderList",
+                adminService.getOrderList()
+        );
+
         return "admin/orderList";
     }
 
-    // 注文詳細
-    @GetMapping("/orderDetail")
-    public String orderDetail() {
+    // 注文詳細画面
+    @GetMapping("/orderDetail/{id}")
+    public String orderDetail(
+            @PathVariable("id") Integer id,
+            Model model) {
+
+        OrderListDto order = adminService.getOrderById(id);
+
+        if (order == null) {
+            return "redirect:/admin/orderList";
+        }
+
+        OrderStatusDto orderStatusDto = new OrderStatusDto();
+
+        orderStatusDto.setOrderId(order.getOrderId());
+        orderStatusDto.setStatus(order.getStatus());
+
+        model.addAttribute("order", order);
+        model.addAttribute("orderStatusDto", orderStatusDto);
+
         return "admin/orderDetail";
     }
- // 配送ステータスの受け取り
+
+    // 注文ステータス更新処理
     @PostMapping("/orderDetail")
     public String orderDetail(
             @ModelAttribute OrderStatusDto orderStatusDto,
+            BindingResult bindingResult,
             Model model) {
 
-        model.addAttribute("message", "配送情報を受け取りました");
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("error", "入力内容を確認してください");
+            return "admin/orderDetail";
+        }
+
+        String error = adminService.validateOrderStatus(orderStatusDto);
+
+        if (error != null) {
+            model.addAttribute("error", error);
+            return "admin/orderDetail";
+        }
+
+        model.addAttribute(
+                "message",
+                "入力チェックが完了しました（未更新）"
+        );
 
         return "admin/orderDetail";
+    }
+
+    // 商品削除処理
+    @PostMapping("/productDelete")
+    public String productDelete(
+            @RequestParam(name = "productId", required = false)
+            Integer productId,
+            Model model) {
+
+        model.addAttribute(
+                "productList",
+                adminService.getProductList()
+        );
+
+        if (productId == null || productId <= 0) {
+            model.addAttribute("error", "商品IDが正しくありません");
+            return "admin/productList";
+        }
+
+        model.addAttribute(
+                "message",
+                "削除対象の確認が完了しました（未削除）"
+        );
+
+        return "admin/productList";
+    }
+
+    // 会員削除処理
+    @PostMapping("/memberDelete")
+    public String memberDelete(
+            @RequestParam(name = "memberId", required = false)
+            Integer memberId,
+            Model model) {
+
+        if (memberId == null || memberId <= 0) {
+            return "redirect:/admin/memberList";
+        }
+
+        MemberListDto member = adminService.getMemberById(memberId);
+
+        if (member == null) {
+            return "redirect:/admin/memberList";
+        }
+
+        model.addAttribute("member", member);
+
+        model.addAttribute(
+                "message",
+                "削除対象の確認が完了しました（未削除）"
+        );
+
+        return "admin/memberDetail";
     }
 }

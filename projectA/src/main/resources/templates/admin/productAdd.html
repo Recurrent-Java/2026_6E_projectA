@@ -2,132 +2,182 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-	<meta charset="UTF-8">
-	<title>商品の追加</title>
-	<link rel="stylesheet" th:href="@{/css/admin.css}">
+    <meta charset="UTF-8">
+    <title>商品の追加</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
 </head>
 
 <body class="productPage">
 
-	<header>
-		<h1>管理者画面</h1>
-		<span>管理者用アカウント</span>
-	</header>
+    <header>
+        <h1>管理者画面</h1>
+        <span>管理者用アカウント</span>
+    </header>
 
-	<nav>
-		<a th:href="@{/admin/memberList}">会員一覧</a>
-		<a th:href="@{/admin/productList}" class="active">商品一覧</a>
-		<a th:href="@{/admin/register}">管理者登録</a>
-		<a th:href="@{/admin/orderList}">直近の注文履歴</a>
-		<a th:href="@{/admin/login}">ログアウト</a>
-	</nav>
+    <nav>
 
-	<main>
+        <a th:href="@{/admin/memberList}">会員一覧</a>
 
-		<h2>商品の追加</h2>
-		<p th:if="${error != null}" th:text="${error}" class="errorMessage">
-		</p>
+        <a th:href="@{/admin/productList}" class="active">商品一覧</a>
 
-		<p th:if="${message != null}" th:text="${message}" class="successMessage">
-		</p>
+        <a th:href="@{/admin/register}">管理者登録</a>
 
-		<form class="productForm" th:action="@{/admin/productAdd}" method="post" enctype="multipart/form-data">
+        <a th:href="@{/admin/orderList}">直近の注文履歴</a>
 
-			<div class="formRow">
-				<label for="category">カテゴリ</label>
+        <form th:action="@{/logout}" method="post" class="logoutForm">
+            <button type="submit" class="logoutButton">ログアウト</button>
+        </form>
 
-				<select id="category" name="category">
-					<option value="1">スープ</option>
-					<option value="2">麺</option>
-					<option value="3">具材</option>
-				</select>
-			</div>
+    </nav>
 
-			<div class="formRow">
-				<label for="name">商品名</label>
-				<input type="text" id="name" name="name" required>
-			</div>
+    <main>
 
-			<div class="formRow">
-				<label for="price">単価</label>
-				<input type="text" id="price"
-				       name="price" inputmode="numeric" required>
-			</div>
+        <h2>商品の追加</h2>
 
-			<div class="formRow">
-				<label for="stock">在庫数</label>
-				<input type="number" id="price" name="price" min="0" required>
-			</div>
+        <p th:if="${error != null}"
+           th:text="${error}"
+           class="errorMessage">
+        </p>
 
-			<div class="formRow">
-				<label for="image">商品画像</label>
-				<input type="file" id="image" name="image" accept="image/*">
-			</div>
+        <p th:if="${message != null}"
+           th:text="${message}"
+           class="successMessage">
+        </p>
 
-			<div class="formRow">
-				<label for="comment">コメント</label>
-				<textarea id="comment" name="comment" placeholder="コメントを入力してください"></textarea>
-			</div>
+        <form class="productForm"
+              th:action="@{/admin/productAdd}"
+              th:object="${productFormDto}"
+              method="post"
+              enctype="multipart/form-data">
 
-			<div class="formRow">
+            <div class="formRow">
 
-				<div class="fieldLabel">アレルゲン</div>
+                <label for="category">カテゴリ</label>
 
-				<div class="allergyBox">
+                <select id="category" th:field="*{category}">
+                    <option value="1">スープ</option>
+                    <option value="2">麺</option>
+                    <option value="3">具材</option>
+                </select>
 
-					<label>
-						<input type="checkbox" name="allergy" value="えび">えび
-					</label>
+            </div>
 
-					<label>
-						<input type="checkbox" name="allergy" value="かに">かに
-					</label>
+            <div class="formRow">
 
-					<label>
-						<input type="checkbox" name="allergy" value="くるみ">くるみ
-					</label>
+                <label for="name">商品名</label>
 
-					<label>
-						<input type="checkbox" name="allergy" value="小麦">小麦
-					</label>
+                <input type="text"
+                       id="name"
+                       th:field="*{name}"
+                       required>
 
-					<label>
-						<input type="checkbox" name="allergy" value="そば">そば
-					</label>
+            </div>
 
-					<label>
-						<input type="checkbox" name="allergy" value="卵">卵
-					</label>
+            <div class="formRow">
 
-					<label>
-						<input type="checkbox" name="allergy" value="乳">乳
-					</label>
+                <label for="price">単価</label>
 
-					<label>
-						<input type="checkbox" name="allergy" value="落花生">落花生
-					</label>
+                <input type="text"
+                       id="price"
+                       th:field="*{price}"
+                       inputmode="numeric"
+                       required>
 
-					<label>
-						<input type="checkbox" name="allergy" value="カシューナッツ">カシューナッツ
-					</label>
+            </div>
 
-				</div>
+            <div class="formRow">
 
-			</div>
+                <label for="stock">在庫数</label>
 
-			<div class="buttonArea">
+                <input type="number"
+                       id="stock"
+                       th:field="*{stock}"
+                       min="0"
+                       required>
 
-				<a th:href="@{/admin/productList}" class="backButton">戻る</a>
+            </div>
 
-				<button type="submit" class="actionButton">
-					登録
-				</button>
+            <div class="formRow">
 
-			</div>
+                <label for="image">商品画像</label>
 
-		</form>
+                <input type="file"
+                       id="image"
+                       name="image"
+                       accept="image/jpeg,image/png,image/webp">
 
-	</main>
+            </div>
+
+            <div class="formRow">
+
+                <label for="comment">コメント</label>
+
+                <textarea id="comment"
+                          th:field="*{comment}"
+                          placeholder="コメントを入力してください"></textarea>
+
+            </div>
+
+            <div class="formRow">
+
+                <div class="fieldLabel">アレルゲン</div>
+
+                <div class="allergyBox">
+
+                    <label>
+                        <input type="checkbox" th:field="*{allergy}" value="えび">えび
+                    </label>
+
+                    <label>
+                        <input type="checkbox" th:field="*{allergy}" value="かに">かに
+                    </label>
+
+                    <label>
+                        <input type="checkbox" th:field="*{allergy}" value="くるみ">くるみ
+                    </label>
+
+                    <label>
+                        <input type="checkbox" th:field="*{allergy}" value="小麦">小麦
+                    </label>
+
+                    <label>
+                        <input type="checkbox" th:field="*{allergy}" value="そば">そば
+                    </label>
+
+                    <label>
+                        <input type="checkbox" th:field="*{allergy}" value="卵">卵
+                    </label>
+
+                    <label>
+                        <input type="checkbox" th:field="*{allergy}" value="乳">乳
+                    </label>
+
+                    <label>
+                        <input type="checkbox" th:field="*{allergy}" value="落花生">落花生
+                    </label>
+
+                    <label>
+                        <input type="checkbox" th:field="*{allergy}" value="カシューナッツ">カシューナッツ
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div class="buttonArea">
+
+                <a th:href="@{/admin/productList}"
+                   class="backButton">戻る</a>
+
+                <button type="submit" class="actionButton">
+                    登録
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
 
 </body>
 

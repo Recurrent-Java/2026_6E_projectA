@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title>会員詳細</title>
@@ -14,84 +15,142 @@
     </header>
 
     <nav>
+
         <a th:href="@{/admin/memberList}" class="active">会員一覧</a>
+
         <a th:href="@{/admin/productList}">商品一覧</a>
+
         <a th:href="@{/admin/register}">管理者登録</a>
+
         <a th:href="@{/admin/orderList}">直近の注文履歴</a>
-        <a th:href="@{/admin/login}">ログアウト</a>
+
+        <form th:action="@{/logout}" method="post" class="logoutForm">
+            <button type="submit" class="logoutButton">ログアウト</button>
+        </form>
+
     </nav>
 
     <main>
 
         <h2>会員詳細</h2>
 
-        <table class="detailTable">
-            <tr>
-                <th>会員ID</th>
-                <td>01</td>
-            </tr>
-            <tr>
-                <th>氏名</th>
-                <td>田中太郎</td>
-            </tr>
-            <tr>
-                <th>メールアドレス</th>
-                <td>tanaka@example.com</td>
-            </tr>
-            <tr>
-                <th>電話番号</th>
-                <td>090-1234-5678</td>
-            </tr>
-            <tr>
-                <th>住所</th>
-                <td>福岡県福岡市中央区</td>
-            </tr>
-            <tr>
-                <th>アレルギー情報</th>
-                <td>小麦・えび</td>
-            </tr>
-            <tr>
-                <th>登録日</th>
-                <td>2026/06/01</td>
-            </tr>
-        </table>
+        <p th:if="${error != null}"
+           th:text="${error}"
+           class="errorMessage">
+        </p>
 
-        <div class="buttonArea">
+        <p th:if="${message != null}"
+           th:text="${message}"
+           class="successMessage">
+        </p>
 
-            <a th:href="@{/admin/memberList}"
-               class="backButton">戻る</a>
+        <div th:if="${member != null}">
 
-            <button type="button" class="actionButton"
-                    onclick="openModal()">
-                削除
-            </button>
+            <table class="detailTable">
 
-        </div>
+                <tr>
+                    <th>会員ID</th>
+                    <td th:text="${member.memberId}"></td>
+                </tr>
 
-        <!-- 削除確認モーダル -->
-        <dialog id="deleteModal">
+                <tr>
+                    <th>氏名</th>
+                    <td th:text="${member.name}"></td>
+                </tr>
 
-            <p>本当に削除してもよろしいですか？</p>
+                <tr>
+                    <th>メールアドレス</th>
+                    <td th:text="${member.email}"></td>
+                </tr>
 
-            <div class="modalButtons">
+                <tr>
+                    <th>電話番号</th>
+                    <td th:text="${member.phone}"></td>
+                </tr>
 
-                <button type="button" class="actionButton"
-                        onclick="closeModal()">
-                    キャンセル
+                <tr>
+                    <th>住所</th>
+                    <td th:text="${member.address}"></td>
+                </tr>
+
+                <tr>
+                    <th>アレルギー情報</th>
+                    <td th:text="${member.allergy == null
+                        ? '未設定'
+                        : (#lists.isEmpty(member.allergy)
+                        ? 'なし'
+                        : #strings.listJoin(member.allergy, '・'))}">
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>登録日</th>
+                    <td th:text="${member.registeredDate != null
+                        ? #temporals.format(member.registeredDate, 'yyyy/MM/dd')
+                        : '未設定'}">
+                    </td>
+                </tr>
+
+            </table>
+
+            <div class="buttonArea">
+
+                <a th:href="@{/admin/memberList}"
+                   class="backButton">戻る</a>
+
+                <button type="button"
+                        class="actionButton"
+                        onclick="openModal()">
+                    削除
                 </button>
-
-                <a th:href="@{/admin/memberDeleteComplete}"
-                   class="actionButton">
-                    削除する
-                </a>
 
             </div>
 
-        </dialog>
+            <!-- 削除確認モーダル -->
+
+            <dialog id="deleteModal">
+
+                <p>本当に削除してもよろしいですか？</p>
+
+                <form th:action="@{/admin/memberDelete}"
+                      method="post">
+
+                    <input type="hidden"
+                           name="memberId"
+                           th:value="${member.memberId}">
+
+                    <div class="modalButtons">
+
+                        <button type="button"
+                                class="actionButton"
+                                onclick="closeModal()">
+                            キャンセル
+                        </button>
+
+                        <button type="submit"
+                                class="actionButton">
+                            削除する
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </dialog>
+
+        </div>
+
+        <div th:if="${member == null}" class="buttonArea">
+
+            <a th:href="@{/admin/memberList}"
+               class="backButton">会員一覧に戻る</a>
+
+        </div>
 
     </main>
 
     <script>
+
         function openModal() {
             document.getElementById("deleteModal").showModal();
         }
@@ -99,7 +158,9 @@
         function closeModal() {
             document.getElementById("deleteModal").close();
         }
+
     </script>
 
 </body>
+
 </html>

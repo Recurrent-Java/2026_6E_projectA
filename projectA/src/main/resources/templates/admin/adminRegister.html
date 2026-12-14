@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title>管理者登録</title>
@@ -18,43 +19,57 @@
         <a th:href="@{/admin/productList}">商品一覧</a>
         <a th:href="@{/admin/register}" class="active">管理者登録</a>
         <a th:href="@{/admin/orderList}">直近の注文履歴</a>
-        <a th:href="@{/admin/login}">ログアウト</a>
+		<form th:action="@{/logout}" method="post" class="logoutForm">
+		    <button type="submit" class="logoutButton">ログアウト</button>
+		</form>
     </nav>
 
     <main>
 
         <h2>管理者登録</h2>
 
+        <p th:if="${error != null}"
+           th:text="${error}"
+           class="errorMessage">
+        </p>
+
+        <p th:if="${message != null}"
+           th:text="${message}"
+           class="successMessage">
+        </p>
+
         <form class="registerForm"
               th:action="@{/admin/register}"
+              th:object="${adminRegisterDto}"
               method="post"
               id="registerForm">
 
             <div class="formGroup">
                 <label for="name">氏名</label>
                 <input type="text" id="name"
-                       name="name" required>
+                       th:field="*{name}" required>
             </div>
 
             <div class="formGroup">
                 <label for="email">メールアドレス</label>
                 <input type="email" id="email"
-                       name="email" required>
+                       th:field="*{email}" required>
             </div>
 
             <div class="formGroup">
                 <label for="password">パスワード</label>
                 <input type="password" id="password"
-                       name="password" required>
+                       name="password"
+                       autocomplete="new-password" required>
             </div>
 
             <div class="formGroup">
                 <label for="confirmPassword">
                     パスワード（確認用）
                 </label>
-
                 <input type="password" id="confirmPassword"
-                       name="confirmPassword" required>
+                       name="confirmPassword"
+                       autocomplete="new-password" required>
             </div>
 
             <div class="buttonArea">
@@ -86,8 +101,10 @@
                     event.preventDefault();
                     alert("パスワードが一致していません。");
                 }
+
             });
     </script>
 
 </body>
+
 </html>
