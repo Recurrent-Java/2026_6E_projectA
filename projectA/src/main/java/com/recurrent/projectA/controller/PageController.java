@@ -55,4 +55,11 @@ public class PageController {
         public String notation() {
             return "notation";
         }
-}
+
+        // アレルギー変更画面
+        @GetMapping("/changeAllergy")
+        public String changeAllergy() {
+            return "changeAllergy";
+        }
+
+ }
