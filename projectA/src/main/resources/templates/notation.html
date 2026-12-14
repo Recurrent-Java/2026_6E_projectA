@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+	<!-- META要素 -->
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+
+	<title>特定商取引法に基づく表記</title>
+
+	<!-- CSS -->
+	<th:block th:replace="~{fragment :: styles}"></th:block>
+	<link rel="stylesheet" th:href="@{/css/guide.css}">
+
+</head>
+
+<body>
+	<!-- ヘッダー -->
+	<div th:replace="~{fragment :: header}"></div>
+
+	<!-- ナビゲーション -->
+	<div th:replace="~{fragment :: nav}"></div>
+
+
+	<!-- メイン -->
+	<!-- メインコンテンツ -->
+	<main class="guide-page">
+
+		<div class="guide-container">
+
+			<h1 class="guide-title">特定商取引法に基づく表記</h1>
+
+			<div class="guide-content">
+
+				<!-- 販売事業者 -->
+				<section>
+					<h6>■販売事業者</h6>
+
+					<p>有限会社リカレントスクール <br>
+						いただき麻辣湯</p>
+				</section>
+
+				<!-- 運営責任者 -->
+				<section>
+					<h6>■運営責任者</h6>
+
+					<p>糸島 太郎</p>
+				</section>
+
+				<!-- 所在地 -->
+				<section>
+					<h6>■所在地</h6>
+
+					<p>〒810-0075<br>
+						福岡県福岡市中央区長浜〇丁目〇−〇</p>
+				</section>
+
+				<!-- 連絡先 -->
+				<section>
+					<h6>■連絡先</h6>
+
+					<p>電話番号：092-xxx-xxxx<br>
+						メールアドレス：support@example.com<br>
+						受付時間：10:00〜20:00 </p>
+				</section>
+
+				<!-- 販売価格 -->
+				<section>
+					<h6>■販売価格</h6>
+
+					<p>商品ページに税込価格を表示しています。<br>
+						送料は無料。</p>
+				</section>
+
+				<!-- 商品代金以外の必要料金 -->
+				<section>
+					<h6>■商品代金以外の必要料金</h6>
+
+					<p>商品代金以外の必要料金 送料・決済手数料は無料です。</p>
+				</section>
+
+				<!-- 支払い方法 -->
+				<section>
+					<h6>■支払い方法</h6>
+
+					<p>・現金<br>
+						・クレジットカード決済（一括払いのみ）<br>
+						・オンライン決済（PayPay）</p>
+				</section>
+
+				<!-- 支払い時期 -->
+				<section>
+					<h6>■支払い時期</h6>
+
+					<p>クレジットカード：注文時に決済</p>
+				</section>
+
+				<!-- 商品の引渡し時期 -->
+				<section>
+					<h6>■商品の引渡し時期</h6>
+
+					<p>ご注文確定後、調理を行い、順次配送いたします。</p>
+				</section>
+
+				<!-- 返品・交換・キャンセルについて -->
+				<section>
+					<h6>■返品・交換・キャンセルについて</h6>
+
+					<p>商品に不備がある場合や、ご注文内容と異なる商品が届いた場合は、商品到着後速やかにお問い合わせください。<br>
+						・商品に欠陥がある場合を除き、返品・交換はお受けできません。<br>
+						・お客様都合によるキャンセルはできません。</p>
+				</section>
+
+				<!-- その他注意事項 -->
+				<section>
+					<h6>■その他注意事項</h6>
+
+					<p>福岡市中央区・博多区の一部地域。詳細はご利用ガイドをご確認ください。<br>
+						オンライン販売限定となります。実店舗での販売は行っておりません。<br>
+						配送日時の指定・変更および事前予約はお受けできません。</p>
+				</section>
+
+
+			</div>
+
+		</div>
+
+	</main>
+
+
+	<!-- フッター -->
+	<div th:replace="~{fragment :: footer}"></div>
+
+	<!-- JavaScript -->
+	<div th:replace="~{fragment :: scripts}"></div>
+
+</body>
+
+</html>

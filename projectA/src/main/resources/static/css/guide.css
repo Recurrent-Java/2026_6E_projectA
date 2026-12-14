@@ -14,6 +14,7 @@
 .guide-container {
     background-color: var(--bg-base2);
     padding: 40px 7% 55px;
+	border-radius: 20px;
 }
 
 /* ご利用ガイドの見出し */

@@ -48,4 +48,11 @@ public class PageController {
         public String payment() {
             return "payment";
         }
+        
+        
+        // 特定商取引法に基づく表記
+        @GetMapping("/notation")
+        public String notation() {
+            return "notation";
+        }
 }
