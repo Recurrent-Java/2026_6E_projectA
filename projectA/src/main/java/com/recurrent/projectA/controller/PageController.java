@@ -72,4 +72,10 @@ public class PageController {
         public String changeMember() {
             return "changeMember";
         }
+        
+        // パスワード変更画面
+        @GetMapping("/changePassword")
+        public String changePassword() {
+            return "changePassword";
+        }
  }
