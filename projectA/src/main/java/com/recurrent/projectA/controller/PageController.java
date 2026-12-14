@@ -61,5 +61,10 @@ public class PageController {
         public String changeAllergy() {
             return "changeAllergy";
         }
-
+        
+        // 退会画面
+        @GetMapping("/cancelMembership")
+        public String cancelMembership() {
+            return "cancelMembership";
+        }
  }
