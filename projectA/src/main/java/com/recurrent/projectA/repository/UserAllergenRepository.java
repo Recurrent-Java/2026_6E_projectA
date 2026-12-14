@@ -5,11 +5,10 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.recurrent.projectA.entity.UserAllergen;
-import com.recurrent.projectA.entity.UserAllergenId;
 
 public interface UserAllergenRepository
-        extends JpaRepository<UserAllergen, UserAllergenId> {
+        extends JpaRepository<UserAllergen, Integer> {
 
-    List<UserAllergen> findById_UserId(Integer userId);
+	List<UserAllergen> findByUser_UserId(Integer userId);
 
 }
