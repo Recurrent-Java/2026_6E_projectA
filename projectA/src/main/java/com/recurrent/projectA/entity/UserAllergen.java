@@ -1,27 +1,49 @@
 package com.recurrent.projectA.entity;
 
-import java.time.LocalDateTime;
+import java.sql.Timestamp;
 
 import jakarta.persistence.Column;
-import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * ユーザーアレルゲン
+ */
 @Entity
 @Table(name = "user_allergens")
 @Getter
 @Setter
 public class UserAllergen {
+	
+	// ユーザーアレルゲンID
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "user_allergen_id")
+	private Integer userAllergenId;
 
-    @EmbeddedId
-    private UserAllergenId id;
+	// ユーザーID
+	@ManyToOne
+	@JoinColumn(name = "user_id")
+	private User user;
 
-    @Column(name = "created_at", insertable = false, updatable = false)
-    private LocalDateTime createdAt;
+	// アレルゲンID
+	@ManyToOne
+	@JoinColumn(name = "allergen_id")
+	private AllergenMaster allergen;
 
-    @Column(name = "updated_at", insertable = false, updatable = false)
-    private LocalDateTime updatedAt;
+	// 作成日時
+	@Column(name = "created_at", insertable = false, updatable = false)
+	private Timestamp createdAt;
+
+	// 更新日時
+	@Column(name = "updated_at", insertable = false, updatable = false)
+	private Timestamp updatedAt;
 }

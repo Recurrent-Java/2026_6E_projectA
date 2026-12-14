@@ -12,11 +12,15 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * ユーザー
+ */
 @Entity
 @Table(name = "users")
 @Getter
 @Setter
 public class User {
+
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

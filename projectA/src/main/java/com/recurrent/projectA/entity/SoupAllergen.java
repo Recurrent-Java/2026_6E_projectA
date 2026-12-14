@@ -1,0 +1,49 @@
+package com.recurrent.projectA.entity;
+
+import java.sql.Timestamp;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+import lombok.Getter;
+import lombok.Setter;
+
+/**
+ * スープアレルゲン
+ */
+@Entity
+@Table(name = "soup_allergens")
+@Getter
+@Setter
+public class SoupAllergen {
+	
+	// スープアレルゲンID
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "soup_allergen_id")
+	private Integer soupAllergenId;
+
+	// スープID
+	@ManyToOne
+	@JoinColumn(name = "soup_id")
+	private Soup soup;
+
+	// アレルゲンID
+	@ManyToOne
+	@JoinColumn(name = "allergen_id")
+	private AllergenMaster allergen;
+
+	// 作成日時
+	@Column(name = "created_at", insertable = false, updatable = false)
+	private Timestamp createdAt;
+
+	// 更新日時
+	@Column(name = "updated_at", insertable = false, updatable = false)
+	private Timestamp updatedAt;
+}
