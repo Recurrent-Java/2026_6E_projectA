@@ -20,7 +20,6 @@ import lombok.Setter;
 @Getter
 @Setter
 public class IngredientUnitSetting {
-	
 	// 設定ID
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

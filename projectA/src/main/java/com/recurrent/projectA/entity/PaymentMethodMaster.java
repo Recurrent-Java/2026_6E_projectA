@@ -1,5 +1,7 @@
 package com.recurrent.projectA.entity;
 
+import java.sql.Timestamp;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -10,20 +12,29 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
-// 支払いステータスマスタ
-
+/**
+ * 支払方法マスタ
+ */
 @Entity
 @Table(name = "payment_method_master")
 @Getter
 @Setter
 public class PaymentMethodMaster {
+	// 支払方法ID
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "payment_method_id")
+	private Integer paymentMethodId;
 
-    @Id // 主キー
-    @GeneratedValue(strategy = GenerationType.IDENTITY)// A_I
-    @Column(name = "delivery_status_id")
-    private Integer deliveryStatusId;  // 支払いステータスID
-    
-    @Column(name = "delivery_status_name")
-    private String deliveryStatusName;  // 支払いステータス名
-    
+	// 支払方法名
+	@Column(name = "payment_method_name")
+	private String paymentMethodName;
+
+	// 作成日時
+	@Column(name = "created_at", insertable = false, updatable = false)
+	private Timestamp createdAt;
+
+	// 更新日時
+	@Column(name = "updated_at", insertable = false, updatable = false)
+	private Timestamp updatedAt;
 }

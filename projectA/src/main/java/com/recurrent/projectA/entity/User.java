@@ -1,6 +1,6 @@
 package com.recurrent.projectA.entity;
 
-import java.time.LocalDateTime;
+import java.sql.Timestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -51,9 +51,11 @@ public class User {
     @Column(name = "phone")
     private String phone;
 
+    // 作成日時
     @Column(name = "created_at", insertable = false, updatable = false)
-    private LocalDateTime createdAt;
+    private Timestamp createdAt;
 
+    // 更新日時
     @Column(name = "updated_at", insertable = false, updatable = false)
-    private LocalDateTime updatedAt;
+    private Timestamp updatedAt;
 }

@@ -19,7 +19,6 @@ import lombok.Setter;
 @Getter
 @Setter
 public class OrderNumberSequence {
-	
 	// 採番日
 	@Id
 	@Column(name = "sequence_date")

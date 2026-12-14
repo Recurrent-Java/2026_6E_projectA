@@ -1,6 +1,7 @@
 package com.recurrent.projectA.entity;
 
 import java.io.Serializable;
+import java.sql.Timestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
@@ -22,4 +23,12 @@ public class UserAllergenId implements Serializable {
 
     @Column(name = "allergen_id")
     private Integer allergenId;
+
+    // 作成日時
+    @Column(name = "created_at", insertable = false, updatable = false)
+    private Timestamp createdAt;
+
+    // 更新日時
+    @Column(name = "updated_at", insertable = false, updatable = false)
+    private Timestamp updatedAt;
 }

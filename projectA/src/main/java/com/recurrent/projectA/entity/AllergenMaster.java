@@ -1,6 +1,6 @@
 package com.recurrent.projectA.entity;
 
-import java.time.LocalDateTime;
+import java.sql.Timestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -12,23 +12,29 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * アレルゲンマスタ
+ */
 @Entity
 @Table(name = "allergen_master")
 @Getter
 @Setter
 public class AllergenMaster {
-
+	// アレルゲンID
 	@Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "allergen_id")
-    private Integer allergenId;
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "allergen_id")
+	private Integer allergenId;
 
-    @Column(name = "allergen_name")
-    private String allergenName;
+	// アレルゲン名
+	@Column(name = "allergen_name")
+	private String allergenName;
 
-    @Column(name = "created_at", insertable = false, updatable = false)
-    private LocalDateTime createdAt;
+	// 作成日時
+	@Column(name = "created_at", insertable = false, updatable = false)
+	private Timestamp createdAt;
 
-    @Column(name = "updated_at", insertable = false, updatable = false)
-    private LocalDateTime updatedAt;
+	// 更新日時
+	@Column(name = "updated_at", insertable = false, updatable = false)
+	private Timestamp updatedAt;
 }

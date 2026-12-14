@@ -1,5 +1,7 @@
 package com.recurrent.projectA.entity;
 
+import java.sql.Timestamp;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -10,19 +12,29 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
-//配送ステータスマスタ
-
+/**
+ * 配達ステータスマスタ
+ */
 @Entity
 @Table(name = "delivery_status_master")
 @Getter
 @Setter
 public class DeliveryStatusMaster {
+	// 配達ステータスID
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "delivery_status_id")
+	private Integer deliveryStatusId;
 
-    @Id // 主キー
-    @GeneratedValue(strategy = GenerationType.IDENTITY)// A_I
-    @Column(name = "delivery_status_id")
-    private Integer deliveryStatusId;  // 配送ステータスID
-    
-    @Column(name = "delivery_status_name")
-    private String deliveryStatusName;  // 配送ステータス名
+	// 配達ステータス名
+	@Column(name = "delivery_status_name")
+	private String deliveryStatusName;
+
+	// 作成日時
+	@Column(name = "created_at", insertable = false, updatable = false)
+	private Timestamp createdAt;
+
+	// 更新日時
+	@Column(name = "updated_at", insertable = false, updatable = false)
+	private Timestamp updatedAt;
 }

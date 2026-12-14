@@ -20,7 +20,6 @@ import lombok.Setter;
 @Getter
 @Setter
 public class Administrator {
-	
 	// 管理者ID
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
