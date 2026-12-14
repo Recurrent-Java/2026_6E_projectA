@@ -103,19 +103,84 @@
         </div>
 
     </main>
+	<!-- 退会確認モーダル -->
+	<div id="cancelMembership-modal"
+	     class="cancelMembership-modal"
+	     hidden>
 
+	    <div class="cancelMembership-modalContent"
+	         role="dialog"
+	         aria-modal="true"
+	         aria-labelledby="cancelMembership-modalTitle">
+
+	        <h2 id="cancelMembership-modalTitle">
+	            本当に退会しますか？
+	        </h2>
+
+	        <h3>アカウントを削除しますか？</h3>
+
+	        <p>この操作は取り消しできません。</p>
+
+	        <div class="cancelMembership-modalButtons">
+
+	            <button type="button"
+	                    id="cancelMembership-modalClose"
+	                    class="cancelMembership-modalBack">
+	                キャンセル
+	            </button>
+
+	            <button type="button"
+	                    id="cancelMembership-modalConfirm"
+	                    class="cancelMembership-modalSubmit">
+	                退会する
+	            </button>
+
+	        </div>
+
+	    </div>
+
+	</div>
     <!-- 共通フッター -->
     <div th:replace="~{fragment :: footer}"></div>
 
     <div th:replace="~{fragment :: scripts}"></div>
 
-    <script>
-        document.getElementById("cancelMembership-form")
-            .addEventListener("submit", function(event) {
-                event.preventDefault();
-                alert("退会処理は現在準備中です。");
-            });
-    </script>
+	<script>
+	    const form = document.getElementById("cancelMembership-form");
+	    const modal = document.getElementById("cancelMembership-modal");
+	    const closeButton = document.getElementById("cancelMembership-modalClose");
+	    const confirmButton = document.getElementById("cancelMembership-modalConfirm");
 
+	    // モーダルを閉じる
+	    function closeModal() {
+	        modal.hidden = true;
+	        document.querySelector(".cancelMembership-submit").focus();
+	    }
+
+	    // 退会確認モーダルを表示
+	    form.addEventListener("submit", function(event) {
+	        event.preventDefault();
+	        modal.hidden = false;
+	        closeButton.focus();
+	    });
+
+	    // キャンセル
+	    closeButton.addEventListener("click", function() {
+	        closeModal();
+	    });
+
+	    // 退会確定
+	    confirmButton.addEventListener("click", function() {
+	        closeModal();
+	        alert("退会処理は現在準備中です。");
+	    });
+
+	    // Escキーで閉じる
+	    document.addEventListener("keydown", function(event) {
+	        if (event.key === "Escape" && !modal.hidden) {
+	            closeModal();
+	        }
+	    });
+	</script>
 </body>
 </html>
