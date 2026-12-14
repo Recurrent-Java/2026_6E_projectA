@@ -1,0 +1,111 @@
+/* ==============================
+   エラー画面
+============================== */
+
+/* メインエリア */
+.error-page {
+    padding: 24px;
+}
+
+/* エラー画面の背景 */
+.error-area {
+    max-width: 1160px;
+    margin: 0 auto;
+    background-color: var(--bg-base2);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* エラー画面の内容 */
+.error-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 4px 20px 24px;
+}
+
+/* 警告アイコン */
+.error-warning {
+    width: 255px;
+    height: auto;
+    display: block;
+    margin-bottom: 12px;
+}
+
+/* 見出し */
+.error-content h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-heading);
+    margin: 0 0 12px;
+}
+
+/* エラーメッセージ */
+.error-content p {
+    font-size: 20px;
+    color: var(--text-base);
+    margin: 0;
+}
+
+/* キャラクター */
+.error-mascot {
+    width: 320px;
+    height: auto;
+    max-height: 210px;
+    object-fit: contain;
+    display: block;
+    margin-bottom: 12px;
+}
+
+/* ホームに戻るボタン */
+.error-button {
+    display: block;
+    width: 324px;
+    max-width: 100%;
+    padding: 10px 20px;
+    background-color: var(--bg-header-tab);
+    color: var(--bg-base1);
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+/* ボタンのホバー時 */
+.error-button:hover {
+    background-color: var(--bg-tab);
+    color: var(--bg-base1);
+}
+
+/* 青海波の装飾 */
+.error-wave {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* スマートフォン表示 */
+@media (max-width: 576px) {
+
+    .error-page {
+        padding: 16px;
+    }
+
+    .error-warning {
+        width: 180px;
+    }
+
+    .error-content h1 {
+        font-size: 24px;
+    }
+
+    .error-content p {
+        font-size: 16px;
+    }
+
+    .error-mascot {
+        width: 260px;
+    }
+}
