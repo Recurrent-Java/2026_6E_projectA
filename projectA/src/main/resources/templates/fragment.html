@@ -1,174 +1,234 @@
 <!DOCTYPE html>
-<html lang="ja" xmlns:th="https://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
 
-	 <!-- META要素 -->
-	    <div th:fragment="meta" th:remove="tag">
-	        <meta charset="UTF-8">
-	        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-	        <meta name="format-detection" content="telephone=no">
-	    </div>
+	<!-- META要素 -->
+	<div th:fragment="meta" th:remove="tag">
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="format-detection" content="telephone=no">
+	</div>
 
-	    <!-- CSS・外部ライブラリ -->
-	    <div th:fragment="styles" th:remove="tag">
+	<!-- CSS・外部ライブラリ -->
+	<div th:fragment="styles" th:remove="tag">
 
-	        <!-- Web Font -->
-	        <link rel="preconnect" href="https://fonts.googleapis.com">
-	        <link rel="preconnect"
-					href="https://fonts.gstatic.com" crossorigin>
-	        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap"
-					rel="stylesheet">
-			<link rel="stylesheet"
-					href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+		<!-- Web Font -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
 
-	        <!-- Bootstrap CSS -->
-	        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-	              rel="stylesheet">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-	        <!-- 自作CSS -->
-	        <link rel="stylesheet" th:href="@{/css/style.css}">
-	    </div>
+		<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
 
-	</head>
+		<!-- Bootstrap Icons -->
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-	<body>
+		<!-- Bootstrap CSS -->
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-		
-	    <!-- ヘッダー -->
-	    <div th:fragment="header" th:remove="tag">
+		<!-- 自作CSS -->
+		<link rel="stylesheet" th:href="@{/css/style.css}">
 
-	        <header class="site-header">
+	</div>
 
-	            <div class="container header-inner">
+</head>
 
-	                <!-- ロゴ -->
-	                <a th:href="@{/home}" class="site-logo">
-	                    <img th:src="@{/images/logo.png}"
-	                         alt="いただき麻辣湯"
-	                         class="logo-img">
-	                </a>
+<body>
 
-	                <!-- 会員メニュー -->
-	                <div class="header-menu">
+	<!-- ヘッダー -->
+	<div th:fragment="header" th:remove="tag">
 
-	                    <a th:href="@{/login}" class="header-menu-item">
-	                        <img th:src="@{/images/login.png}" alt="ログイン">
-	                    </a>
+		<header class="site-header">
 
+			<div class="container header-inner">
+
+				<!-- ロゴ -->
+				<a th:href="@{/home}" class="site-logo">
+
+					<img th:src="@{/images/logo.png}" alt="いただき麻辣湯" class="logo-img">
+
+				</a>
+
+				<!-- 会員メニュー -->
+				<div class="header-menu">
+
+					<!-- ログイン時 -->
+					<th:block sec:authorize="isAuthenticated()">
+
+						<!-- ログインした会員の氏名 -->
+						<div class="header-user">
+
+							<p class="header-welcome">
+								ようこそ
+							</p>
+
+							<p class="header-user-name">
+								<span th:text="${memberName}"></span> 様
+							</p>
+
+						</div>
+
+						<!-- マイページ -->
 						<a th:href="@{/mypage}" class="header-menu-item">
-						    <img th:src="@{/images/mypage.png}" alt="マイぺージ">
+
+							<img th:src="@{/images/mypage.png}" alt="マイページ">
+
 						</a>
 
-	                    <a th:href="@{/register}" class="header-menu-item">
-	                        <img th:src="@{/images/register.png}" alt="新規会員登録">
-	                    </a>
+						<!-- カート -->
+						<a th:href="@{/cart}" class="header-menu-item">
 
-	                    <a th:href="@{/cart}" class="header-menu-item">
-	                        <img th:src="@{/images/cart.png}" alt="カート">
-	                    </a>
+							<img th:src="@{/images/cart.png}" alt="カート">
 
-	                </div>
+						</a>
 
-	            </div>
-	        </header>
+					</th:block>
 
-	    </div>
+					<!-- 未ログイン時 -->
+					<th:block sec:authorize="isAnonymous()">
+
+						<!-- ログイン -->
+						<a th:href="@{/login}" class="header-menu-item">
+
+							<img th:src="@{/images/login.png}" alt="ログイン">
+
+						</a>
+
+						<!-- 新規会員登録 -->
+						<a th:href="@{/register}" class="header-menu-item">
+
+							<img th:src="@{/images/register.png}" alt="新規会員登録">
+
+						</a>
+
+					</th:block>
+
+				</div>
+
+			</div>
+
+		</header>
+
+	</div>
 
 
-	    <!-- ナビゲーション -->
-	    <div th:fragment="nav" th:remove="tag">
+	<!-- ナビゲーション -->
+	<div th:fragment="nav" th:remove="tag">
 
-	        <nav class="navbar navbar-expand-lg site-nav">
+		<nav class="navbar navbar-expand-lg site-nav">
 
-	            <div class="container">
+			<div class="container">
 
-	                <!-- スマホ用メニューボタン -->
-	                <button class="navbar-toggler"
-	                        type="button"
-	                        data-bs-toggle="collapse"
-	                        data-bs-target="#globalNav"
-	                        aria-controls="globalNav"
-	                        aria-expanded="false"
-	                        aria-label="メニューを開く">
+				<!-- スマホ用メニューボタン -->
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#globalNav"
+					aria-controls="globalNav" aria-expanded="false" aria-label="メニューを開く">
 
-	                    <span class="navbar-toggler-icon"></span>
+					<span class="navbar-toggler-icon"></span>
 
-	                </button>
+				</button>
 
-	                <!-- ナビゲーションメニュー -->
-	                <div class="collapse navbar-collapse justify-content-center"
-	                     id="globalNav">
+				<!-- ナビゲーションメニュー -->
+				<div class="collapse navbar-collapse justify-content-center" id="globalNav">
 
-	                    <ul class="navbar-nav">
+					<ul class="navbar-nav">
 
-	                        <li class="nav-item">
-	                            <a class="nav-link" th:href="@{/home}">
-	                                <img th:src="@{/images/home-icon.png}" alt="">
-	                                ホーム
-	                            </a>
-	                        </li>
+						<!-- ホーム -->
+						<li class="nav-item">
 
-	                        <li class="nav-item">
-	                            <a class="nav-link" th:href="@{/productList}">
-	                                <img th:src="@{/images/donburi-icon.png}" alt="">
-	                                商品一覧
-	                            </a>
-	                        </li>
+							<a class="nav-link" th:href="@{/home}">
 
-	                        <li class="nav-item">
-	                            <a class="nav-link" th:href="@{/aboutAllergy}">
-	                                <img th:src="@{/images/arerugi-icon.png}" alt="">
-	                                アレルギーへの配慮
-	                            </a>
-	                        </li>
+								<img th:src="@{/images/home-icon.png}" alt="">
 
-	                        <li class="nav-item">
-	                            <a class="nav-link" th:href="@{/guide}">
-	                                <img th:src="@{/images/guide-icon.png}" alt="">
-	                                ご利用ガイド
-	                            </a>
-	                        </li>
+								ホーム
 
-	                        <li class="nav-item">
-	                            <a class="nav-link" th:href="@{/contact}">
-	                                <i class="bi bi-envelope"></i>
-	                                お問い合わせ
-	                            </a>
-	                        </li>
+							</a>
 
-	                    </ul>
-	                </div>
+						</li>
 
-	            </div>
-	        </nav>
+						<!-- 商品一覧 -->
+						<li class="nav-item">
 
-	    </div>
+							<a class="nav-link" th:href="@{/productList}">
+
+								<img th:src="@{/images/donburi-icon.png}" alt="">
+
+								商品一覧
+
+							</a>
+
+						</li>
+
+						<!-- アレルギーへの配慮 -->
+						<li class="nav-item">
+
+							<a class="nav-link" th:href="@{/aboutAllergy}">
+
+								<img th:src="@{/images/arerugi-icon.png}" alt="">
+
+								アレルギーへの配慮
+
+							</a>
+
+						</li>
+
+						<!-- ご利用ガイド -->
+						<li class="nav-item">
+
+							<a class="nav-link" th:href="@{/guide}">
+
+								<img th:src="@{/images/guide-icon.png}" alt="">
+
+								ご利用ガイド
+
+							</a>
+
+						</li>
+
+						<!-- お問い合わせ -->
+						<li class="nav-item">
+
+							<a class="nav-link" th:href="@{/contact}">
+
+								<i class="bi bi-envelope"></i>
+
+								お問い合わせ
+
+							</a>
+
+						</li>
+
+					</ul>
+
+				</div>
+
+			</div>
+
+		</nav>
+
+	</div>
 
 	<!--　メイン　-->
-		<div th:fragment="main" th:remove="tag" class="main">
-			
-		</div>
+	<div th:fragment="main" th:remove="tag" class="main">
+
+	</div>
 
 
-	    <!-- フッター -->
-	    <div th:fragment="footer" th:remove="tag">
+	<!-- フッター -->
+	<div th:fragment="footer" th:remove="tag">
 
-	        <footer class="site-footer">
-	            <p>&copy; itadaki ma-ra tan 2026</p>
-				<a class="text-decoration-underline" th:href="@{/notation}"> 特定商取引法に基づく表記</a>
-	        </footer>
+		<footer class="site-footer">
+			<p>&copy; itadaki ma-ra tan 2026</p>
+			<a class="text-decoration-underline" th:href="@{/notation}"> 特定商取引法に基づく表記</a>
+		</footer>
 
-	    </div>
+	</div>
 
+	<!-- JavaScript -->
+	<div th:fragment="scripts" th:remove="tag">
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+		</script>
+	</div>
 
-	    <!-- JavaScript -->
-	    <div th:fragment="scripts" th:remove="tag">
+</body>
 
-	        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-	        </script>
-
-	    </div>
-
-	</body>
-	</html>
+</html>

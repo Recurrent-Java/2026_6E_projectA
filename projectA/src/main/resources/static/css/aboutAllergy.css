@@ -29,24 +29,11 @@ body.aboutAllergy-body {
     box-sizing: border-box;
 }
 
-/* ページタイトル */
-.aboutAllergy-title {
-    width: 50%;
-    margin: 0;
-    padding: 14px 20px;
-    background-color: var(--bg-tab);
-    color: var(--bg-base1);
-    border-radius: 20px 20px 0 0;
-    font-size: 24px;
-    font-weight: 700;
-    text-align: center;
-}
-
 /* メインコンテンツの背景 */
 .aboutAllergy-container {
     width: 100%;
     background-color: var(--bg-base2);
-    border-radius: 0 20px 20px 20px;
+    border-radius: 20px;
     padding: 28px 30px 36px;
 }
 
@@ -57,6 +44,15 @@ body.aboutAllergy-body {
     margin: 0 auto 16px;
 }
 
+/* ページタイトル */
+.aboutAllergy-mainTitle {
+    width: 100%;
+    margin: 0 0 20px;
+    color: var(--text-heading);
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+}
 /* 大見出し */
 .aboutAllergy-page h2 {
     margin: 0 0 10px;

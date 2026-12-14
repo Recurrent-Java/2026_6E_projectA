@@ -10,18 +10,6 @@
     margin: 20px auto 60px;
 }
 
-/* ご利用ガイドのタブ */
-.guide-tab {
-    width: 50%;
-    background-color: var(--bg-tab);
-    color: var(--bg-base1);
-    font-size: 22px;
-    font-weight: 700;
-    text-align: center;
-    padding: 10px;
-    border-radius: 20px 20px 0 0;
-}
-
 /* メインコンテンツの背景 */
 .guide-container {
     background-color: var(--bg-base2);
