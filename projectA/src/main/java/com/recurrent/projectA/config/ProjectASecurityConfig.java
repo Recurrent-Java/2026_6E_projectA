@@ -1,23 +1,28 @@
 package com.recurrent.projectA.config;
 
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
 public class ProjectASecurityConfig {
 
-//	 一時的にコメントアウト
-//   多画面を確認したいため
-//    @Bean
-//    public PasswordEncoder passwordEncoder() {
-//        return new BCryptPasswordEncoder();
-//    }
-//
-//    @Bean
-//    public SecurityFilterChain securityFilterChain(
-//            HttpSecurity http) throws Exception {
-//
+	@Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+	
+    @Bean
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http) throws Exception {
+
+//        いったんコメントアウト
+//        パスワードの入力制限と未ログインの制限を解除したいため
 //        http
 //            .authorizeHttpRequests(auth -> auth
 //
@@ -70,7 +75,7 @@ public class ProjectASecurityConfig {
 //                .deleteCookies("JSESSIONID")
 //                .permitAll()
 //            );
-//
-//        return http.build();
-//    }
+
+        return http.build();
+    }
 }
