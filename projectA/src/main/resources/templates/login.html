@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+	<!-- META要素 -->
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+
+	<title>いただき麻辣湯ログイン</title>
+
+	<!-- CSS -->
+	<th:block th:replace="~{fragment :: styles}"></th:block>
+	<link rel="stylesheet" th:href="@{/css/login.css}">
+
+</head>
+
+<body>
+	<!-- ヘッダー -->
+	<div th:replace="~{fragment :: header}"></div>
+
+	<!-- ナビゲーション -->
+	<div th:replace="~{fragment :: nav}"></div>
+
+
+	<!-- メイン -->
+	<div>
+		<!-- ログイン画面 -->
+		<main class="login-page">
+
+			<div class="login-background">
+
+				<!-- ログインフォーム -->
+				<section class="login-form-area">
+
+					<!-- ログインフォームの四隅の装飾 -->
+
+					<!-- 左上 -->
+					<img th:src="@{/images/corner-decorations.png}" class="corner corner-top-left" alt="">
+
+					<!-- 右上 -->
+					<img th:src="@{/images/corner-decorations.png}" class="corner corner-top-right" alt="">
+
+					<!-- 左下 -->
+					<img th:src="@{/images/corner-decorations.png}" class="corner corner-bottom-left" alt="">
+
+					<!-- 右下 -->
+					<img th:src="@{/images/corner-decorations.png}" class="corner corner-bottom-right" alt="">
+
+					<!-- フォーム本体 -->
+					<div class="login-form-content">
+
+						<h1>会員ログイン</h1>
+
+						<form th:action="@{/login}" method="post">
+
+							<!-- メールアドレス -->
+							<div class="mb-2">
+								<label for="email" class="form-label">
+									メールアドレス
+								</label>
+
+								<input type="email" id="email" name="email" class="form-control" required>
+							</div>
+
+							<!-- パスワード -->
+							<div class="mb-3">
+								<label for="password" class="form-label">
+									パスワード
+								</label>
+
+								<input type="password" id="password" name="password" class="form-control" required>
+							</div>
+
+							<!-- ログインボタン -->
+							<div class="text-center">
+								<button type="submit" class="login-button">
+									ログイン
+								</button>
+							</div>
+
+						</form>
+
+
+						<!-- 新規会員登録への案内 -->
+						<div class="register-guide">
+
+							<span>はじめてご利用の方</span>
+
+							<a th:href="@{/register}">
+								 新規会員登録（無料）
+							</a>
+
+						</div>
+
+					</div>
+
+				</section>
+
+			</div>
+
+		</main>
+
+	</div>
+
+
+
+	<!-- フッター -->
+	<div th:replace="~{fragment :: footer}"></div>
+
+	<!-- JavaScript -->
+	<div th:replace="~{fragment :: scripts}"></div>
+
+</body>
+
+</html>

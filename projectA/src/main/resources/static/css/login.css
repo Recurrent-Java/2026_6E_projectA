@@ -1,0 +1,266 @@
+@charset "UTF-8";
+
+/* ==============================
+   共通設定
+============================== */
+:root {
+  /* 文字色 */
+  --text-base: #3A0705;       /* 文字色基本 */
+  --text-heading: #570B08;    /* 見出し文字色 */
+  --text-caution: #B4413D;    /* 注意文 */
+
+  /* 背景色・パーツ色 */
+  --bg-base1: #FFF;     		  /* 白 */
+  --bg-base2: #FAF5F0;         /* 基本背景色 */
+  --bg-header-tab: #7D1613;   /* ヘッダー・タブ */
+  --bg-tab: #A52B25;          /* タブ */
+  --bg-accent-orange: #F6E8DA;/* 注意・見出し背景色(オレンジ) */
+  --bg-accent-pink: #FAECE7;  /* 注意・見出し背景色(ピンク) */
+
+  /* 枠線カラー */
+  --border-gold: #DCC9B8;     /* 枠線カラー（ゴールド寄） */
+  --border-pink: #DA8D8D;     /* 枠線（ピンク寄） */
+}
+
+/* ==============================
+   ログイン画面全体
+============================== */
+
+.login-page {
+    padding: 18px 0 32px;
+}
+
+.login-background {
+    position: relative;
+    width: 90%;
+    max-width: 1300px;
+    min-height: 590px;
+    margin: 0 auto;
+    background-image: url("/images/backgraund.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.login-mascot {
+    width: 190px;
+    left: 2%;
+    bottom: 12%;
+}
+
+/* ==============================
+   ログインフォームの外枠
+============================== */
+
+.login-form-area {
+    position: relative;
+    width: 50%;
+    max-width: 575px;
+    min-height: 470px;
+    margin: 32px auto 0;
+
+    border: 1px solid #d69a31;
+}
+
+
+/* ==============================
+   四隅の装飾画像
+============================== */
+
+.corner {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* 左上 */
+.corner-top-left {
+    top: 15px;
+    left: 15px;
+}
+
+/* 右上 */
+.corner-top-right {
+    top: 15px;
+    right: 15px;
+    transform: scaleX(-1);
+}
+
+/* 左下 */
+.corner-bottom-left {
+    bottom: 15px;
+    left: 15px;
+    transform: scaleY(-1);
+}
+
+/* 右下 */
+.corner-bottom-right {
+    bottom: 15px;
+    right: 15px;
+    transform: rotate(180deg);
+}
+
+/* ==============================
+   ログインフォームの外枠
+============================== */
+
+.login-form-area {
+    position: relative;
+    width: 50%;
+    max-width: 575px;
+    min-height: 470px;
+    margin: 32px auto 0;
+}
+
+
+/* 枠の画像 */
+
+.login-frame {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    object-fit: fill;
+    pointer-events: none;
+}
+
+
+/* ==============================
+   フォーム本体
+============================== */
+
+.login-form-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 42px 20% 35px;
+    color: #641b16;
+}
+
+.login-form-content h1 {
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.login-form-content .form-label {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.login-form-content .form-control {
+    height: 52px;
+    border: 1px solid #d58c48;
+    border-radius: 11px;
+    background-color: #fff;
+}
+
+.login-form-content .form-control:focus {
+    border-color: #871c19;
+    box-shadow: 0 0 0 0.2rem rgba(135, 28, 25, 0.12);
+}
+
+
+/* ==============================
+   ログインボタン
+============================== */
+
+.login-button {
+    width: 75%;
+    height: 34px;
+    background-color: #871c19;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.login-button:hover {
+    background-color: #641310;
+}
+
+
+/* ==============================
+   新規会員登録案内
+============================== */
+
+.register-guide {
+    background-color: #f7e8d8;
+    border-radius: 20px;
+    min-height: 80px;
+    margin-top: 28px;
+    margin-left: -15%;
+    margin-right: -15%;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+.register-guide span {
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.register-guide a {
+    color: #b52a24;
+    border: 1px solid #b52a24;
+    border-radius: 25px;
+    padding: 8px 22px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.register-guide a:hover {
+    background-color: #fff;
+}
+
+
+/* ==============================
+   スマートフォン対応
+============================== */
+
+@media (max-width: 768px) {
+
+    .login-background {
+        width: 95%;
+        min-height: 570px;
+    }
+
+    .login-form-area {
+        width: 90%;
+        margin-top: 40px;
+    }
+
+    .login-form-content {
+        padding: 45px 15% 30px;
+    }
+
+    .cloud-left,
+    .cloud-right,
+    .cloud-bottom,
+    .login-mascot {
+        opacity: 0.25;
+    }
+
+    .register-guide {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .register-guide a {
+        padding: 7px 12px;
+    }
+}

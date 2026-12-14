@@ -34,6 +34,7 @@
 
 	<body>
 
+		
 	    <!-- ヘッダー -->
 	    <div th:fragment="header" th:remove="tag">
 
@@ -144,7 +145,10 @@
 
 	    </div>
 
-
+	<!--　メイン　-->
+		<div th:fragment="main" th:remove="tag" class="main">
+			
+		</div>
 
 
 	    <!-- フッター -->
@@ -152,6 +156,7 @@
 
 	        <footer class="site-footer">
 	            <p>&copy; itadaki ma-ra tan 2026</p>
+				<a class="text-decoration-underline" th:href="@{/notation}"> 特定商取引法に基づく表記</a>
 	        </footer>
 
 	    </div>

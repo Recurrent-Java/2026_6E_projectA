@@ -373,9 +373,9 @@ img {
     padding: 30px 10px;
 }
 
-.site-footer p {
+.site-footer p,
+a {
     font-size: 14px;
-    font-weight: 700;
     margin: 0;
 }
 
