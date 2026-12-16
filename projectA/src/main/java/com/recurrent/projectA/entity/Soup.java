@@ -1,6 +1,6 @@
 package com.recurrent.projectA.entity;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -20,7 +20,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class Soup {
-	
+
 	// スープID
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -44,9 +44,9 @@ public class Soup {
 
 	// 作成日時
 	@Column(name = "created_at", insertable = false, updatable = false)
-	private Timestamp createdAt;
+	private LocalDateTime createdAt;
 
 	// 更新日時
 	@Column(name = "updated_at", insertable = false, updatable = false)
-	private Timestamp updatedAt;
+	private LocalDateTime updatedAt;
 }

@@ -1,6 +1,6 @@
 package com.recurrent.projectA.entity;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -21,41 +21,44 @@ import lombok.Setter;
 @Setter
 public class User {
 
-
+    // ユーザーID
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "user_id")
     private Integer userId;
 
+    // ユーザー名
     @Column(name = "user_name")
     private String userName;
 
-    @Column(name = "email")
+    // メール
     private String email;
 
-    @Column(name = "password")
+    // パスワード
     private String password;
 
+    // 郵便番号
     @Column(name = "postal_code")
     private String postalCode;
 
-    @Column(name = "prefecture")
+    // 都道府県
     private String prefecture;
 
-    @Column(name = "city")
+    // 市町村
     private String city;
 
+    // 番地・建物名・部屋番号
     @Column(name = "address_line")
     private String addressLine;
 
-    @Column(name = "phone")
+    // 電話番号
     private String phone;
 
     // 作成日時
     @Column(name = "created_at", insertable = false, updatable = false)
-    private Timestamp createdAt;
+    private LocalDateTime createdAt;
 
     // 更新日時
     @Column(name = "updated_at", insertable = false, updatable = false)
-    private Timestamp updatedAt;
+    private LocalDateTime updatedAt;
 }
