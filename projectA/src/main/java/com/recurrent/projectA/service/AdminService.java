@@ -15,9 +15,9 @@ import com.recurrent.projectA.dto.OrderListDto;
 import com.recurrent.projectA.dto.OrderStatusDto;
 import com.recurrent.projectA.dto.ProductFormDto;
 import com.recurrent.projectA.dto.ProductListDto;
-import com.recurrent.projectA.entity.AdminAccount;
+import com.recurrent.projectA.entity.Administrator;
 import com.recurrent.projectA.entity.User;
-import com.recurrent.projectA.repository.AdminAccountRepository;
+import com.recurrent.projectA.repository.AdministratorRepository;
 import com.recurrent.projectA.repository.AllergenMasterRepository;
 import com.recurrent.projectA.repository.UserAllergenRepository;
 import com.recurrent.projectA.repository.UserRepository;
@@ -28,20 +28,20 @@ public class AdminService {
     private final UserRepository userRepository;
     private final AllergenMasterRepository allergenMasterRepository;
     private final UserAllergenRepository userAllergenRepository;
-    private final AdminAccountRepository adminAccountRepository;
+    private final AdministratorRepository administratorRepository;
     private final PasswordEncoder passwordEncoder;
 
     public AdminService(
             UserRepository userRepository,
             AllergenMasterRepository allergenMasterRepository,
             UserAllergenRepository userAllergenRepository,
-            AdminAccountRepository adminAccountRepository,
+            AdministratorRepository administratorRepository,
             PasswordEncoder passwordEncoder) {
 
         this.userRepository = userRepository;
         this.allergenMasterRepository = allergenMasterRepository;
         this.userAllergenRepository = userAllergenRepository;
-        this.adminAccountRepository = adminAccountRepository;
+        this.administratorRepository = administratorRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -139,24 +139,23 @@ public class AdminService {
         }
 
         // メールアドレスの重複チェック
-        if (adminAccountRepository.existsByEmail(dto.getEmail())
+        if (administratorRepository.existsByEmail(dto.getEmail())
                 || userRepository.existsByEmail(dto.getEmail())) {
 
             return "このメールアドレスは既に登録されています";
         }
 
-        AdminAccount admin = new AdminAccount();
+        Administrator admin = new Administrator();
 
         admin.setAdministratorName(dto.getName());
         admin.setEmail(dto.getEmail());
 
         // パスワードのハッシュ化
         admin.setPassword(
-                passwordEncoder.encode(dto.getPassword())
-        );
+                passwordEncoder.encode(dto.getPassword()));
 
         // データベースに保存
-        adminAccountRepository.save(admin);
+        administratorRepository.save(admin);
 
         return null;
     }
@@ -245,13 +244,11 @@ public class AdminService {
 
             member.setAddress(
                     user.getPrefecture()
-                    + user.getCity()
-                    + user.getAddressLine()
-            );
+                            + user.getCity()
+                            + user.getAddressLine());
 
             member.setRegisteredDate(
-                    user.getCreatedAt().toLocalDate()
-            );
+                    user.getCreatedAt().toLocalDate());
 
             memberList.add(member);
         }
@@ -277,13 +274,11 @@ public class AdminService {
 
         member.setAddress(
                 user.getPrefecture()
-                + user.getCity()
-                + user.getAddressLine()
-        );
+                        + user.getCity()
+                        + user.getAddressLine());
 
         member.setRegisteredDate(
-                user.getCreatedAt().toLocalDate()
-        );
+                user.getCreatedAt().toLocalDate());
 
         return member;
     }
@@ -297,8 +292,7 @@ public class AdminService {
         order1.setMemberId(1);
         order1.setName("田中太郎");
         order1.setOrderDate(
-                LocalDateTime.of(2026, 12, 14, 12, 30)
-        );
+                LocalDateTime.of(2026, 12, 14, 12, 30));
         order1.setTotalPrice(1350);
         order1.setStatus(1);
 
@@ -308,8 +302,7 @@ public class AdminService {
         order2.setMemberId(2);
         order2.setName("山田花子");
         order2.setOrderDate(
-                LocalDateTime.of(2026, 12, 14, 13, 15)
-        );
+                LocalDateTime.of(2026, 12, 14, 13, 15));
         order2.setTotalPrice(1600);
         order2.setStatus(2);
 
@@ -319,8 +312,7 @@ public class AdminService {
         order3.setMemberId(3);
         order3.setName("佐藤次郎");
         order3.setOrderDate(
-                LocalDateTime.of(2026, 12, 14, 14, 20)
-        );
+                LocalDateTime.of(2026, 12, 14, 14, 20));
         order3.setTotalPrice(1800);
         order3.setStatus(3);
 
