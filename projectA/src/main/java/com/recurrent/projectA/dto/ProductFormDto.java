@@ -2,11 +2,8 @@ package com.recurrent.projectA.dto;
 
 import java.util.List;
 
-import org.springframework.web.multipart.MultipartFile;
-
 import lombok.Getter;
 import lombok.Setter;
-
 @Getter
 @Setter
 public class ProductFormDto {
@@ -21,7 +18,7 @@ public class ProductFormDto {
 
     private Integer stock;
 
-    private MultipartFile image;
+    private String imageFileName;
 
     private String comment;
 

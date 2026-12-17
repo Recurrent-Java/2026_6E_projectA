@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+	<!-- META要素 -->
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+	<title>マイページ｜いただき麻辣湯</title>
+	<!-- CSS -->
+	<th:block th:replace="~{fragment :: styles}"></th:block>
+	<link rel="stylesheet" th:href="@{/css/myPage.css}">
+</head>
+
+<body>
+
+	<!-- ヘッダー・ナビゲーション -->
+	<div class="sticky-header">
+		<div th:replace="~{fragment :: header}"></div>
+		<div th:replace="~{fragment :: nav}"></div>
+	</div>
+
+	<!-- メイン -->
+	<main class="myPage container justify-content-center align-items-center">
+		<h1 class="page-title d-flex justify-content-start">マイページ</h1>
+
+		<div class="container">
+			<div class="low">
+				<div class="col">
+					<div class="d-flex justify-content-end align-items-center gap-3">
+
+						<!-- ようこそ + 会員名 -->
+						<div>
+							<span>ようこそ!</span>
+							<span class="fw-bold" th:text="${memberName}"></span> 様
+						</div>
+
+						<!-- ログアウトボタン -->
+						<form th:action="@{/logout}" method="post" class="header-logout m-0">
+							<button type="submit" class="logout-button">
+								ログアウト &gt;
+							</button>
+						</form>
+
+					</div>
+
+
+
+					<div class="container">
+						<h3>｜会員登録情報</h3>
+						<p>お名前：</p>
+						<p>メールアドレス：</p>
+						<p>住所：</p>
+						<p>電話番号：</p>
+
+						<div class="editInformation">
+							<a th:href="@{/editInformation}" class="btn btn-outline-custom">
+								会員情報を編集する
+							</a>
+						</div>
+						<div class="changePassword">
+							<a th:href="@{/changePassword}" class="btn btn-outline-custom">
+								パスワードを編集する
+							</a>
+						</div>
+						<div class="changeAllergy">
+							<a th:href="@{/changeAllergy}" class="btn btn-outline-custom">
+								アレルギーを編集する
+							</a>
+						</div>
+					</div>
+				</div>
+
+				<div class="col">
+					<p>いつもご利用ありがとうございます！<br>
+						今日も美味しい麻辣湯で幸せな１日を。
+					</p>
+				</div>
+			</div>
+		</div>
+		<div>
+			<div class="">
+				<a th:href="@{/orderHistory}" class="btn btn-outline-custom">
+					注文履歴
+				</a>
+			</div>
+			<div class="cancelMembership">
+				<a th:href="@{/cancelMembership}" class="btn btn-outline-custom">
+					退会
+				</a>
+			</div>
+		</div>
+
+		</div>
+
+
+	</main>
+
+	<!-- フッター -->
+	<div th:replace="~{fragment :: footer}"></div>
+	<!-- JavaScript -->
+	<div th:replace="~{fragment :: scripts}"></div>
+
+</body>
+
+</html>

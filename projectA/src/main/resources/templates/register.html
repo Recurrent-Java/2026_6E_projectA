@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+
+	<title>新規会員登録 | いただき麻辣湯</title>
+
+	<th:block th:replace="~{fragment :: styles}"></th:block>
+
+	<link rel="stylesheet" th:href="@{/css/register.css}">
+</head>
+
+<body>
+
+	<!-- 共通ヘッダー -->
+	<div th:replace="~{fragment :: header}"></div>
+
+	<main class="register-page">
+
+		<div class="register-container">
+
+			<!-- 雲の装飾 -->
+			<img th:src="@{/images/clouds2.png}" class="register-cloud" alt="">
+
+			<!-- 見出し -->
+			<h1 class="register-heading">
+				新規会員登録
+			</h1>
+
+			<p class="register-description">
+				お客様情報を入力してください
+			</p>
+
+			<!-- 新規会員登録フォーム -->
+			<form id="register-form" class="register-form" method="post">
+
+				<h2 class="register-section-heading">
+					基本情報
+				</h2>
+
+				<div class="register-grid">
+
+					<!-- お名前 -->
+					<div class="register-field">
+						<label for="name">
+							お名前
+							<span class="register-required">必須</span>
+						</label>
+
+						<input type="text" id="name" name="name" autocomplete="name" maxlength="50" required>
+					</div>
+
+					<!-- メールアドレス -->
+					<div class="register-field">
+						<label for="email">
+							メールアドレス
+							<span class="register-required">必須</span>
+						</label>
+
+						<input type="email" id="email" name="email" autocomplete="email" maxlength="255" required>
+					</div>
+
+					<!-- パスワード -->
+					<div class="register-field">
+						<label for="password">
+							パスワード
+							<span class="register-required">必須</span>
+						</label>
+
+						<input type="password" id="password" name="password" autocomplete="new-password" required>
+					</div>
+
+					<!-- パスワード確認用 -->
+					<div class="register-field">
+						<label for="confirmPassword">
+							パスワード確認用
+							<span class="register-required">必須</span>
+						</label>
+
+						<input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password"
+							required>
+					</div>
+
+					<!-- 電話番号 -->
+					<div class="register-field">
+						<label for="phone">
+							電話番号
+							<span class="register-required">必須</span>
+						</label>
+
+						<input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="15" required>
+					</div>
+
+					<!-- 郵便番号 -->
+					<div class="register-field">
+						<label for="postalCode">
+							郵便番号
+							<span class="register-required">必須</span>
+						</label>
+
+						<input type="text" id="postalCode" name="postalCode" autocomplete="postal-code"
+							inputmode="numeric" maxlength="7" pattern="[0-9]{7}" title="ハイフンなしの7桁で入力してください" required>
+					</div>
+
+					<!-- 都道府県 -->
+					<div class="register-field">
+						<label for="prefecture">
+							都道府県
+							<span class="register-required">必須</span>
+						</label>
+
+						<input type="text" id="prefecture" name="prefecture" autocomplete="address-level1"
+							maxlength="10" required>
+					</div>
+
+					<!-- 市区町村 -->
+					<div class="register-field">
+						<label for="city">
+							市区町村
+							<span class="register-required">必須</span>
+						</label>
+
+						<input type="text" id="city" name="city" autocomplete="address-level2" maxlength="50" required>
+					</div>
+
+					<!-- 番地・建物名 -->
+					<div class="register-field register-fullWidth">
+						<label for="address">
+							番地・建物名
+							<span class="register-required">必須</span>
+						</label>
+
+						<input type="text" id="address" name="address" autocomplete="street-address" maxlength="255"
+							required>
+					</div>
+
+				</div>
+
+				<!-- 利用規約・プライバシーポリシー -->
+				<div class="register-notice">
+
+					<h2>
+						<button type="button" id="register-policy-open" class="register-policy-link">
+							ご利用規約・プライバシーポリシー
+						</button>
+					</h2>
+
+					<p>
+						内容をご確認のうえ、同意してください。
+					</p>
+
+					<label class="register-agreement">
+						<input type="checkbox" id="agreement" name="agreement" required>
+						利用規約・プライバシーポリシーに同意する
+					</label>
+
+				</div>
+
+				<!-- 会員登録ボタンとリセットボタン -->
+				<div class="register-buttons">
+
+					<button type="reset" class="register-reset">
+						リセット
+					</button>
+
+					<button type="submit" class="register-submit">
+						会員登録する
+					</button>
+
+				</div>
+
+			</form>
+
+		</div>
+
+	</main>
+
+	<!-- 利用規約・プライバシーポリシーモーダル -->
+	<dialog id="register-policy-modal" class="register-policy-modal" aria-labelledby="register-policy-title">
+
+		<h2 id="register-policy-title">
+			ご利用規約・プライバシーポリシー
+		</h2>
+
+		<div class="register-policy-content" tabindex="0" role="region" aria-label="利用規約・プライバシーポリシー本文">
+
+			<!-- 利用規約 -->
+			<h3>利用規約</h3>
+
+			<p>
+				本利用規約は、「いただき麻辣湯」（以下「当店」といいます）が提供するオンライン注文サービスの利用条件を定めるものです。
+				お客様は、本規約に同意のうえ、本サービスをご利用ください。
+			</p>
+
+			<h4>第1条（サービス内容）</h4>
+
+			<p>
+				当店は、オンライン注文限定の麻辣湯専門店です。
+				お客様が選択したスープ・辛さ・麺・具材をもとに調理し、指定された配送先へ商品をお届けします。
+				店舗での販売および店頭での受け取りは行っておりません。
+			</p>
+
+			<h4>第2条（会員登録）</h4>
+
+			<ul>
+				<li>商品のご注文には会員登録が必要です。</li>
+				<li>会員登録時には、正確な情報をご登録ください。</li>
+				<li>メールアドレスおよびパスワードは、お客様ご自身の責任で管理してください。</li>
+				<li>登録情報に変更があった場合は、速やかに変更手続きを行ってください。</li>
+			</ul>
+
+			<h4>第3条（ご注文について）</h4>
+
+			<ul>
+				<li>注文内容をご確認のうえ、ご注文を確定してください。</li>
+				<li>ご注文確定後の、お客様都合による注文内容の変更およびキャンセルは原則としてお受けできません。</li>
+				<li>事前予約はお受けしておりません。</li>
+			</ul>
+
+			<h4>第4条（お支払いについて）</h4>
+
+			<p>お支払い方法は、以下のとおりです。</p>
+
+			<ul>
+				<li>現金</li>
+				<li>クレジットカード</li>
+				<li>PayPay</li>
+			</ul>
+
+			<p>
+				商品代金は、ご注文確定前の注文確認画面にてご確認いただけます。
+			</p>
+
+			<h4>第5条（配送について）</h4>
+
+			<ul>
+				<li>商品は、ご注文時に指定された配送先へお届けします。</li>
+				<li>配送料は無料です。</li>
+				<li>配送日時の指定および注文確定後の配送日時の変更はお受けしておりません。</li>
+				<li>交通状況や天候、注文状況などにより、お届けが遅れる場合があります。</li>
+				<li>配送状況は、注文履歴の注文詳細画面からご確認いただけます。</li>
+			</ul>
+
+			<h4>第6条（アレルギーについて）</h4>
+
+			<p>
+				当店では、以下の9品目を対象としたアレルギー情報を掲載しています。
+			</p>
+
+			<p>
+				えび・かに・小麦・そば・卵・乳・落花生・くるみ・カシューナッツ
+			</p>
+
+			<p>
+				商品詳細やアレルギーフィルターを通じて、お客様の食材選びをサポートしています。
+			</p>
+
+			<p>
+				商品は個別の鍋で一人前ずつ調理しておりますが、同一の厨房内でさまざまな食材を取り扱っているため、アレルギー物質の意図しない混入を完全に防ぐことはできません。
+			</p>
+
+			<p>
+				アレルギーフィルターは、アレルギー物質の混入がないことを保証するものではありません。
+				ご注文前に必ず各商品のアレルギー情報をご確認ください。
+			</p>
+
+			<h4>第7条（返品・返金について）</h4>
+
+			<p>
+				食品の性質上、お客様都合による返品・交換・返金は原則としてお受けできません。
+				ただし、商品に不備がある場合や、ご注文内容と異なる商品が届いた場合は、当店へお問い合わせください。
+			</p>
+
+			<h4>第8条（禁止事項）</h4>
+
+			<p>
+				お客様は、以下の行為を行ってはならないものとします。
+			</p>
+
+			<ul>
+				<li>虚偽の情報による会員登録</li>
+				<li>他人のアカウントの不正利用</li>
+				<li>不正な注文および決済</li>
+				<li>本サービスの運営を妨害する行為</li>
+				<li>法令または公序良俗に反する行為</li>
+			</ul>
+
+			<h4>第9条（退会について）</h4>
+
+			<p>
+				お客様は、所定の手続きにより退会することができます。
+				ただし、退会前に確定した注文に関する支払いなどの義務は、退会後も継続するものとします。
+			</p>
+
+			<h4>第10条（サービスの変更・停止）</h4>
+
+			<p>
+				当店は、システムのメンテナンスや障害、その他やむを得ない事情により、本サービスの内容を変更または一時停止する場合があります。
+			</p>
+
+			<h4>第11条（免責事項）</h4>
+
+			<p>
+				当店は、天災、通信障害、交通事情など、当店の責任によらない事由によって生じた損害について、法令に定められる範囲で責任を負わないものとします。
+			</p>
+
+			<h4>第12条（利用規約の変更）</h4>
+
+			<p>
+				当店は、必要に応じて法令に従い、本規約を変更する場合があります。
+				変更後の規約は、本サイト上に掲載します。
+			</p>
+
+			<p>以上</p>
+
+			<hr>
+
+			<!-- プライバシーポリシー -->
+			<h3>プライバシーポリシー</h3>
+
+			<p>
+				「いただき麻辣湯」（以下「当店」といいます）は、お客様の個人情報を適切に取り扱い、保護することを重要な責務と考え、以下のプライバシーポリシーを定めます。
+			</p>
+
+			<h4>第1条（取得する個人情報）</h4>
+
+			<p>
+				当店は、本サービスの提供にあたり、以下の情報を取得する場合があります。
+			</p>
+
+			<ul>
+				<li>氏名</li>
+				<li>メールアドレス</li>
+				<li>電話番号</li>
+				<li>住所および配送先情報</li>
+				<li>ログインに必要な情報</li>
+				<li>アレルギー情報</li>
+				<li>注文内容および注文履歴</li>
+				<li>支払い方法および決済に関する情報</li>
+			</ul>
+
+			<h4>第2条（個人情報の利用目的）</h4>
+
+			<p>
+				取得した個人情報は、以下の目的で利用します。
+			</p>
+
+			<ul>
+				<li>会員登録および本人確認</li>
+				<li>商品の注文受付・調理・配送</li>
+				<li>商品代金の決済</li>
+				<li>注文履歴および配送状況の管理</li>
+				<li>アレルギー情報を活用した食材選びのサポート</li>
+				<li>お客様からのお問い合わせへの対応</li>
+				<li>不正利用の防止</li>
+				<li>サービスの改善および品質向上</li>
+			</ul>
+
+			<h4>第3条（アレルギー情報の取り扱い）</h4>
+
+			<p>
+				アレルギー情報の登録は任意とし、お客様の同意を得たうえで取得します。
+				登録された情報は、お客様の食材選びをサポートする目的で利用し、適切に管理します。
+				お客様は、マイページから登録したアレルギー情報を確認・変更・削除することができます。
+			</p>
+
+			<h4>第4条（個人情報の第三者提供）</h4>
+
+			<p>
+				当店は、以下の場合を除き、お客様の同意なく個人情報を第三者に提供することはありません。
+			</p>
+
+			<ul>
+				<li>お客様本人の同意がある場合</li>
+				<li>法令に基づく場合</li>
+				<li>人の生命、身体または財産の保護のために必要であり、本人の同意を得ることが困難な場合</li>
+			</ul>
+
+			<p>
+				なお、配送や決済などの業務を外部事業者へ委託する場合は、必要な範囲で個人情報を取り扱うものとし、委託先を適切に監督します。
+			</p>
+
+			<h4>第5条（個人情報の安全管理）</h4>
+
+			<p>
+				当店は、個人情報への不正アクセス、漏えい、紛失、改ざんなどを防止するため、適切な安全管理措置を講じます。
+			</p>
+
+			<h4>第6条（Cookieおよびセッションの利用）</h4>
+
+			<p>
+				当店では、ログイン状態の維持やカート情報の管理など、サービスを提供するためにCookieやセッションを利用する場合があります。
+			</p>
+
+			<h4>第7条（個人情報の確認・変更・削除）</h4>
+
+			<p>
+				お客様は、マイページから登録情報を確認・変更することができます。
+				また、個人情報の開示・訂正・削除などを希望される場合は、法令に従い適切に対応します。
+			</p>
+
+			<h4>第8条（退会後の個人情報）</h4>
+
+			<p>
+				退会後の個人情報は、法令上の保存義務や取引記録の管理などに必要な情報を除き、適切に削除または管理します。
+			</p>
+
+			<h4>第9条（プライバシーポリシーの変更）</h4>
+
+			<p>
+				当店は、法令の改正やサービス内容の変更に伴い、本ポリシーを変更する場合があります。
+				変更後の内容は、本サイト上に掲載します。
+			</p>
+
+			<h4>第10条（お問い合わせ）</h4>
+
+			<p>
+				個人情報の取り扱いに関するお問い合わせは、当店のお問い合わせ窓口までお願いいたします。
+			</p>
+
+			<p>以上</p>
+
+		</div>
+
+		<!-- 閉じるボタン -->
+		<div class="register-policy-footer">
+
+			<button type="button" id="register-policy-close" autofocus>
+				× 閉じる
+			</button>
+
+		</div>
+
+	</dialog>
+
+	<!-- 共通フッター -->
+	<div th:replace="~{fragment :: footer}"></div>
+
+	<!-- 共通JavaScript -->
+	<div th:replace="~{fragment :: scripts}"></div>
+
+	<!-- 登録処理接続前の仮処理 -->
+	<script>
+		document.getElementById("register-form")
+			.addEventListener("submit", function (event) {
+
+				event.preventDefault();
+
+				const password =
+					document.getElementById("password").value;
+
+				const confirmPassword =
+					document.getElementById("confirmPassword").value;
+
+				if (password !== confirmPassword) {
+					alert("パスワードが一致していません。");
+					return;
+				}
+
+				alert("会員登録処理は現在準備中です。");
+			});
+	</script>
+
+	<!-- 利用規約モーダルの開閉処理 -->
+	<script>
+		const policyModal =
+			document.getElementById("register-policy-modal");
+
+		// モーダルを開く
+		document.getElementById("register-policy-open")
+			.addEventListener("click", function () {
+
+				policyModal.showModal();
+
+			});
+
+		// モーダルを閉じる
+		document.getElementById("register-policy-close")
+			.addEventListener("click", function () {
+
+				policyModal.close();
+
+			});
+	</script>
+
+</body>
+
+</html>

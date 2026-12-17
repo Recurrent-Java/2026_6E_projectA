@@ -27,7 +27,7 @@
 					<th>注文日時</th>
 					<th>注文者</th>
 					<th>合計金額</th>
-					<th>配送ステータス</th>
+					<th>注文ステータス</th>
 					<th>編集</th>
 				</tr>
 			</thead>
@@ -39,26 +39,14 @@
 					<td th:text="${order.orderId}"></td>
 
 					<td th:text="${order.orderDate != null
-                        ? #temporals.format(order.orderDate, 'yyyy/MM/dd HH:mm')
-                        : '未設定'}"></td>
+						? #temporals.format(order.orderDate, 'yyyy/MM/dd HH:mm')
+						: '未設定'}"></td>
 
-					<td th:text="${order.name}"></td>
+					<td th:text="${order.userName}"></td>
 
-					<td th:text="${order.totalPrice + '円'}"></td>
+					<td th:text="|${order.totalAmount}円|"></td>
 
-					<td th:switch="${order.status}">
-
-						<span th:case="1">準備中</span>
-
-						<span th:case="2">配送中</span>
-
-						<span th:case="3">配達完了</span>
-
-						<span th:case="4">キャンセル</span>
-
-						<span th:case="*">不明</span>
-
-					</td>
+					<td th:text="${order.orderStatusName}"></td>
 
 					<td>
 						<a th:href="@{/admin/orderDetail/{id}(id=${order.orderId})}" class="editButton">編集</a>

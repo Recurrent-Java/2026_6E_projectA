@@ -66,11 +66,13 @@
 
 			<div class="formRow">
 
-				<label for="image">商品画像</label>
+				<label for="imageFileName">商品画像</label>
 
-				<input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp">
+				<input type="text" id="imageFileName"
+				       th:field="*{imageFileName}"
+				       placeholder="例：napa_cabbage.png">
 
-			</div>
+				</div>
 
 			<div class="formRow">
 

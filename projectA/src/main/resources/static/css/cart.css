@@ -4,17 +4,31 @@
 ================================= */
 
 .cart-page {
-    background-color: #FAF5F0;
+    background-color: #FFFFFF;
     color: #3A0705;
-    padding: 40px 80px 60px;
+    padding: 25px 80px 35px;
+    box-sizing: border-box;
     min-height: 70vh;
+}
+
+.cart-page * {
     box-sizing: border-box;
 }
 
+/* コンテンツ幅 */
+
 .cart-container {
-    max-width: 1120px;
     width: 100%;
+    max-width: 1120px;
     margin: 0 auto;
+}
+
+/* ベージュの背景 */
+
+.cart-panel {
+    background-color: #FAF5F0;
+    border-radius: 16px;
+    padding: 40px 60px 35px;
 }
 
 /* ページタイトル */
@@ -22,8 +36,41 @@
 .cart-title {
     font-size: 26px;
     font-weight: bold;
-    text-align: center;
-    margin-bottom: 30px;
+    text-align: left;
+    color: #570B08;
+    margin: 0 0 15px;
+}
+
+/* 白い注文内容エリア */
+
+.cart-content {
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    min-height: 780px;
+    padding: 30px 35px;
+}
+
+/* ご注文内容 */
+
+.cart-content-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #570B08;
+    margin: 0 0 25px;
+}
+
+/* カートが空の場合 */
+
+.cart-empty {
+    padding: 0 60px;
+    text-align: left;
+}
+
+.cart-empty p {
+    font-size: 16px;
+    font-weight: bold;
+    color: #3A0705;
+    margin: 0;
 }
 
 /* 注文内容 */
@@ -46,7 +93,7 @@
     gap: 15px;
     padding-bottom: 15px;
     margin-bottom: 20px;
-    border-bottom: 2px solid #570B08;
+    border-bottom: 1px solid #570B08;
 }
 
 .cart-order-header h2 {
@@ -92,11 +139,12 @@
 }
 
 .cart-table th {
-    background-color: #570B08;
-    color: #FFFFFF;
+    background-color: #FAF5F0;
+    color: #570B08;
     padding: 12px 10px;
     text-align: center;
-    font-weight: normal;
+    font-weight: bold;
+    border-bottom: 1px solid #D8C5B8;
 }
 
 .cart-table td {
@@ -108,10 +156,6 @@
 .cart-table th:first-child,
 .cart-table td:first-child {
     text-align: left;
-}
-
-.cart-table tbody tr:nth-child(even) {
-    background-color: #FAF5F0;
 }
 
 /* 注文金額 */
@@ -148,7 +192,7 @@
     background-color: #FFFFFF;
     color: #570B08;
     border: 1px solid #570B08;
-    border-radius: 5px;
+    border-radius: 8px;
     padding: 10px 25px;
     cursor: pointer;
 }
@@ -161,19 +205,18 @@
 
 .cart-total {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
-    background-color: #F0E3D8;
+    gap: 40px;
     border-top: 2px solid #570B08;
-    border-bottom: 2px solid #570B08;
-    padding: 20px 25px;
+    padding: 20px 10px;
     margin: 30px 0 15px;
     font-size: 22px;
     font-weight: bold;
 }
 
 .cart-total strong {
-    color: #B4413D;
+    color: #570B08;
     font-size: 28px;
 }
 
@@ -185,32 +228,30 @@
     background-color: #FFFFFF;
     color: #570B08;
     border: 1px solid #570B08;
-    border-radius: 5px;
+    border-radius: 8px;
     padding: 8px 25px;
     cursor: pointer;
 }
 
 .cart-cancel-button:hover {
-    background-color: #F0E3D8;
+    background-color: #FAF5F0;
 }
 
 /* 注意事項 */
 
 .cart-notice {
-    background-color: #FFFFFF;
-    border: 1px solid #D8C5B8;
-    border-radius: 5px;
-    padding: 20px;
-    margin: 30px 0;
-    font-size: 14px;
+    margin: 35px 0 0;
+    padding: 0 95px;
+    font-size: 16px;
+    color: #570B08;
 }
 
 .cart-notice strong {
-    color: #B4413D;
+    font-weight: bold;
 }
 
 .cart-notice p {
-    margin: 10px 0 0;
+    margin: 5px 0 0;
     line-height: 1.8;
 }
 
@@ -219,26 +260,29 @@
 .cart-actions {
     display: flex;
     justify-content: center;
-    gap: 25px;
-    margin-top: 30px;
+    align-items: center;
+    gap: 40px;
+    margin-top: 25px;
 }
 
 .cart-add-button,
 .cart-confirm-button {
     display: inline-block;
-    width: 280px;
+    width: 240px;
     max-width: 100%;
-    padding: 15px 20px;
+    padding: 10px 20px;
     border: 1px solid #570B08;
-    border-radius: 6px;
-    box-sizing: border-box;
+    border-radius: 10px;
     text-align: center;
     text-decoration: none;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.15);
     transition: background-color 0.2s;
 }
+
+/* 注文を追加する */
 
 .cart-add-button {
     background-color: #FFFFFF;
@@ -246,9 +290,11 @@
 }
 
 .cart-add-button:hover {
-    background-color: #F0E3D8;
+    background-color: #FAF5F0;
     color: #570B08;
 }
+
+/* 注文内容を確認する */
 
 .cart-confirm-button {
     background-color: #570B08;
@@ -259,26 +305,29 @@
     background-color: #B4413D;
 }
 
-/* カートが空の場合 */
-
-.cart-empty {
-    background-color: #FFFFFF;
-    border: 1px solid #D8C5B8;
-    border-radius: 8px;
-    padding: 50px 20px;
-    text-align: center;
-}
-
-.cart-empty p {
-    margin-bottom: 25px;
-}
-
 /* タブレット対応 */
 
 @media screen and (max-width: 1024px) {
 
     .cart-page {
-        padding: 30px 40px 50px;
+        padding: 25px 40px 35px;
+    }
+
+    .cart-panel {
+        padding: 30px;
+    }
+
+    .cart-content {
+        min-height: 650px;
+        padding: 25px;
+    }
+
+    .cart-empty {
+        padding: 0 30px;
+    }
+
+    .cart-notice {
+        padding: 0 30px;
     }
 }
 
@@ -287,15 +336,36 @@
 @media screen and (max-width: 767px) {
 
     .cart-page {
-        padding: 25px 10px 40px;
+        padding: 20px 10px 30px;
+    }
+
+    .cart-panel {
+        padding: 20px 15px;
+    }
+
+    .cart-title {
+        font-size: 20px;
+    }
+
+    .cart-content {
+        min-height: 400px;
+        padding: 20px 15px;
+    }
+
+    .cart-content-title {
+        font-size: 18px;
+    }
+
+    .cart-empty {
+        padding: 0 10px;
+    }
+
+    .cart-empty p {
+        font-size: 14px;
     }
 
     .cart-order {
         padding: 15px;
-    }
-
-    .cart-title {
-        font-size: 22px;
     }
 
     .cart-order-header h2 {
@@ -312,7 +382,7 @@
     }
 
     .cart-total {
-        padding: 15px;
+        gap: 20px;
         font-size: 18px;
     }
 
@@ -320,9 +390,13 @@
         font-size: 24px;
     }
 
+    .cart-notice {
+        padding: 0 10px;
+        font-size: 13px;
+    }
+
     .cart-actions {
         flex-direction: column;
-        align-items: center;
         gap: 15px;
     }
 

@@ -12,20 +12,23 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.recurrent.projectA.dto.AdminRegisterDto;
 import com.recurrent.projectA.dto.MemberListDto;
-import com.recurrent.projectA.dto.OrderListDto;
+import com.recurrent.projectA.dto.OrderDto;
 import com.recurrent.projectA.dto.OrderStatusDto;
 import com.recurrent.projectA.dto.ProductFormDto;
 import com.recurrent.projectA.dto.ProductListDto;
 import com.recurrent.projectA.service.AdminService;
+import com.recurrent.projectA.service.OrderService;
 
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
 
     private final AdminService adminService;
+    private final OrderService orderService;
 
-    public AdminController(AdminService adminService) {
+    public AdminController(AdminService adminService, OrderService orderService) {
         this.adminService = adminService;
+        this.orderService = orderService;
     }
 
     // ログイン画面
@@ -148,6 +151,7 @@ public class AdminController {
         productFormDto.setStock(product.getStock());
         productFormDto.setAllergy(product.getAllergy());
         productFormDto.setComment(product.getComment());
+        productFormDto.setImageFileName(product.getImage());
 
         model.addAttribute("productFormDto", productFormDto);
         model.addAttribute("allergenList", adminService.getAllergenList());
@@ -237,7 +241,7 @@ public class AdminController {
 
         model.addAttribute(
                 "orderList",
-                adminService.getOrderList()
+                orderService.findAll()
         );
 
         return "admin/orderList";
@@ -249,7 +253,7 @@ public class AdminController {
             @PathVariable("id") Integer id,
             Model model) {
 
-        OrderListDto order = adminService.getOrderById(id);
+        OrderDto order = orderService.findByOrderId(id);
 
         if (order == null) {
             return "redirect:/admin/orderList";
@@ -258,7 +262,7 @@ public class AdminController {
         OrderStatusDto orderStatusDto = new OrderStatusDto();
 
         orderStatusDto.setOrderId(order.getOrderId());
-        orderStatusDto.setStatus(order.getStatus());
+        orderStatusDto.setStatus(order.getOrderStatusId());
 
         model.addAttribute("order", order);
         model.addAttribute("orderStatusDto", orderStatusDto);

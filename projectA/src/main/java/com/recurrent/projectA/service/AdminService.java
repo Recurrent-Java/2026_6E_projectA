@@ -1,18 +1,15 @@
 package com.recurrent.projectA.service;
 
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.multipart.MultipartFile;
 
 import com.recurrent.projectA.dto.AdminRegisterDto;
 import com.recurrent.projectA.dto.MemberListDto;
-import com.recurrent.projectA.dto.OrderListDto;
 import com.recurrent.projectA.dto.OrderStatusDto;
 import com.recurrent.projectA.dto.ProductFormDto;
 import com.recurrent.projectA.dto.ProductListDto;
@@ -90,26 +87,24 @@ public class AdminService {
                 || productFormDto.getStock() < 0) {
             return "在庫数を正しく入力してください";
         }
+        String imageFileName = productFormDto.getImageFileName();
 
-        MultipartFile image = productFormDto.getImage();
-
-        if (image != null && !image.isEmpty()) {
-
-            String contentType = image.getContentType();
-
-            if (!"image/jpeg".equals(contentType)
-                    && !"image/png".equals(contentType)
-                    && !"image/webp".equals(contentType)) {
-                return "画像はJPEG・PNG・WebP形式を選択してください";
-            }
-
-            if (image.getSize() > 5 * 1024 * 1024) {
-                return "画像のサイズは5MB以下にしてください";
-            }
+        if (imageFileName == null || imageFileName.isBlank()) {
+            return "画像ファイル名を入力してください";
         }
 
+        if (!imageFileName.matches("(?i)^[a-z0-9_-]+\\.(png|jpg|jpeg|webp)$")) {
+            return "画像ファイル名を正しく入力してください";
+        }
+
+        if (!new org.springframework.core.io.ClassPathResource(
+                "static/images/" + imageFileName).exists()) {
+            return "指定された画像ファイルが存在しません";
+        }
+        
         return null;
     }
+    
 
     // 管理者情報の入力チェック
     public String validateAdmin(AdminRegisterDto adminRegisterDto) {
@@ -149,6 +144,8 @@ public class AdminService {
         }
 
         return null;
+        
+        
     }
 
     // 管理者の登録
@@ -317,13 +314,12 @@ public class AdminService {
             if (soup == null) {
                 return "商品が見つかりません";
             }
-
             soup.setSoupName(dto.getName());
             soup.setStockQuantity(dto.getStock());
             soup.setComment(dto.getComment());
+            soup.setImageFileName(dto.getImageFileName()); // 追加
 
             soupRepository.save(soup);
-
             // 既存のアレルゲンを削除
             soupAllergenRepository.deleteBySoup_SoupId(soup.getSoupId());
             soupAllergenRepository.flush();
@@ -361,9 +357,9 @@ public class AdminService {
             ingredient.setUnitPrice(dto.getPrice());
             ingredient.setStockQuantity(dto.getStock());
             ingredient.setComment(dto.getComment());
+            ingredient.setImageFileName(dto.getImageFileName()); // 追加
 
             ingredientRepository.save(ingredient);
-
             // 既存のアレルゲンを削除
             ingredientAllergenRepository
                     .deleteByIngredient_IngredientId(ingredient.getIngredientId());
@@ -480,52 +476,52 @@ public class AdminService {
         return member;
     }
 
-    // 注文一覧の取得
-    public List<OrderListDto> getOrderList() {
-
-        OrderListDto order1 = new OrderListDto();
-
-        order1.setOrderId(11);
-        order1.setMemberId(1);
-        order1.setName("田中太郎");
-        order1.setOrderDate(
-                LocalDateTime.of(2026, 12, 14, 12, 30));
-        order1.setTotalPrice(1350);
-        order1.setStatus(1);
-
-        OrderListDto order2 = new OrderListDto();
-
-        order2.setOrderId(12);
-        order2.setMemberId(2);
-        order2.setName("山田花子");
-        order2.setOrderDate(
-                LocalDateTime.of(2026, 12, 14, 13, 15));
-        order2.setTotalPrice(1600);
-        order2.setStatus(2);
-
-        OrderListDto order3 = new OrderListDto();
-
-        order3.setOrderId(13);
-        order3.setMemberId(3);
-        order3.setName("佐藤次郎");
-        order3.setOrderDate(
-                LocalDateTime.of(2026, 12, 14, 14, 20));
-        order3.setTotalPrice(1800);
-        order3.setStatus(3);
-
-        return List.of(order1, order2, order3);
-    }
-
-    // 注文IDから注文情報を取得
-    public OrderListDto getOrderById(Integer id) {
-
-        for (OrderListDto order : getOrderList()) {
-
-            if (order.getOrderId().equals(id)) {
-                return order;
-            }
-        }
-
-        return null;
-    }
+//    // 注文一覧の取得
+//    public List<OrderDto> getOrderList() {
+//
+//        OrderDto order1 = new OrderDto();
+//
+//        order1.setOrderId(11);
+//        order1.setMemberId(1);
+//        order1.setName("田中太郎");
+//        order1.setOrderDate(
+//                LocalDateTime.of(2026, 12, 14, 12, 30));
+//        order1.setTotalPrice(1350);
+//        order1.setStatus(1);
+//
+//        OrderDto order2 = new OrderDto();
+//
+//        order2.setOrderId(12);
+//        order2.setMemberId(2);
+//        order2.setName("山田花子");
+//        order2.setOrderDate(
+//                LocalDateTime.of(2026, 12, 14, 13, 15));
+//        order2.setTotalPrice(1600);
+//        order2.setStatus(2);
+//
+//        OrderDto order3 = new OrderDto();
+//
+//        order3.setOrderId(13);
+//        order3.setMemberId(3);
+//        order3.setName("佐藤次郎");
+//        order3.setOrderDate(
+//                LocalDateTime.of(2026, 12, 14, 14, 20));
+//        order3.setTotalPrice(1800);
+//        order3.setStatus(3);
+//
+//        return List.of(order1, order2, order3);
+//    }
+//
+//    // 注文IDから注文情報を取得
+//    public OrderDto findByOrderId(Integer id) {
+//
+//        for (OrderDto order : getOrderList()) {
+//
+//            if (order.getOrderId().equals(id)) {
+//                return order;
+//            }
+//        }
+//
+//        return null;
+//    }
 }

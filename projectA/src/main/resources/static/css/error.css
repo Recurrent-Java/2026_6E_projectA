@@ -6,7 +6,8 @@
 .error-page {
 		width: 100%;
 		max-width: 1120px;
-		margin: 20px auto 60px;}
+		margin: 20px auto 60px;
+	}
 
 /* エラー画面の背景 */
 .error-area {
