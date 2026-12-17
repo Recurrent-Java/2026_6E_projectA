@@ -70,14 +70,8 @@
     font-weight: 700;
     text-decoration: none;
     border-radius: 10px;
-    transition: 0.2s;
 }
 
-/* ボタンのホバー時 */
-.error-button:hover {
-    background-color: var(--bg-tab);
-    color: var(--bg-base1);
-}
 
 /* 青海波の装飾 */
 .error-wave {
@@ -86,26 +80,3 @@
     height: auto;
 }
 
-/* スマートフォン表示 */
-@media (max-width: 576px) {
-
-    .error-page {
-        padding: 16px;
-    }
-
-    .error-warning {
-        width: 180px;
-    }
-
-    .error-content h1 {
-        font-size: 24px;
-    }
-
-    .error-content p {
-        font-size: 16px;
-    }
-
-    .error-mascot {
-        width: 260px;
-    }
-}
