@@ -25,146 +25,161 @@
 
         <div class="cart-container">
 
-            <h1 class="cart-title">ご注文内容</h1>
+            <div class="cart-panel">
 
-            <!-- カートが空の場合 -->
-            <div class="cart-empty"
-                 th:if="${cartItems == null or #lists.isEmpty(cartItems)}">
+                <h1 class="cart-title">注文確認（カート）</h1>
 
-                <p>カートに商品が入っていません。</p>
+                <div class="cart-content">
 
-                <a th:href="@{/products}"
-                   class="cart-add-button">
-                    商品一覧へ戻る
-                </a>
+                    <h2 class="cart-content-title">ご注文内容</h2>
 
-            </div>
+                    <!-- カートが空の場合 -->
+                    <div class="cart-empty"
+                         th:if="${cartItems == null or #lists.isEmpty(cartItems)}">
 
-            <!-- カートに商品がある場合 -->
-            <div th:if="${cartItems != null and not #lists.isEmpty(cartItems)}">
-
-                <!-- 注文ごとに繰り返し表示 -->
-                <div class="cart-order"
-                     th:each="order : ${cartItems}">
-
-                    <!-- スープ名・辛さ・注文数量 -->
-                    <div class="cart-order-header">
-
-                        <h2>
-                            <span th:text="${order.soupName}"></span>
-                            （<span th:text="${order.spicyLevel}"></span>）
-                        </h2>
-
-                        <div class="cart-quantity">
-                            <button type="button">－</button>
-
-                            <span th:text="${order.quantity}"></span>
-
-                            <button type="button">＋</button>
-                        </div>
+                        <p>カートには何も入っていません</p>
 
                     </div>
 
-                    <!-- 食材一覧 -->
-                    <table class="cart-table">
+                    <!-- カートに商品がある場合 -->
+                    <div th:if="${cartItems != null and not #lists.isEmpty(cartItems)}">
 
-                        <thead>
-                            <tr>
-                                <th>商品名</th>
-                                <th>1杯あたりの数量</th>
-                                <th>合計</th>
-                            </tr>
-                        </thead>
+                        <!-- 注文内容の繰り返し -->
+                        <div class="cart-order"
+                             th:each="order : ${cartItems}">
 
-                        <tbody>
-                            <tr th:each="ingredient : ${order.ingredients}">
+                            <!-- スープ名・辛さ・注文数量 -->
+                            <div class="cart-order-header">
 
-                                <td th:text="${ingredient.ingredientName}"></td>
+                                <h2>
+                                    <span th:text="${order.soupName}"></span>
+                                    （<span th:text="${order.spicyLevel}"></span>）
+                                </h2>
 
-                                <td th:text="${ingredient.quantity}"></td>
+                                <div class="cart-quantity">
 
-                                <td>
-                                    <span th:text="${ingredient.subtotal}"></span>円
-                                </td>
+                                    <button type="button">－</button>
 
-                            </tr>
-                        </tbody>
+                                    <span th:text="${order.quantity}"></span>
 
-                    </table>
+                                    <button type="button">＋</button>
 
-                    <!-- 注文金額 -->
-                    <div class="cart-summary">
+                                </div>
 
-                        <div>
-                            <span>1杯あたりの金額</span>
-                            <span>
-                                <span th:text="${order.unitPrice}"></span>円
-                            </span>
+                            </div>
+
+                            <!-- 食材一覧 -->
+                            <table class="cart-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>商品名</th>
+                                        <th>1杯あたりの数量</th>
+                                        <th>合計</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr th:each="ingredient : ${order.ingredients}">
+
+                                        <td th:text="${ingredient.ingredientName}"></td>
+
+                                        <td th:text="${ingredient.quantity}"></td>
+
+                                        <td>
+                                            <span th:text="${ingredient.unitPrice * ingredient.quantity}"></span>円
+                                        </td>
+
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                            <!-- 注文金額 -->
+                            <div class="cart-summary">
+
+                                <div>
+                                    <span>1杯あたりの金額</span>
+                                    <span>
+                                        <span th:text="${order.totalPrice}"></span>円
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <span>注文数量</span>
+                                    <span th:text="${order.quantity}"></span>
+                                </div>
+
+                                <div class="cart-subtotal">
+                                    <span>小計</span>
+                                    <span>
+                                        <span th:text="${order.subtotal}"></span>円
+                                    </span>
+                                </div>
+
+                            </div>
+
+                            <!-- 内容修正 -->
+                            <div class="cart-edit-area">
+
+                                <button type="button"
+                                        class="cart-edit-button">
+                                    内容を修正する
+                                </button>
+
+                            </div>
+
                         </div>
 
-                        <div>
-                            <span>注文数量</span>
-                            <span th:text="${order.quantity}"></span>
+                        <!-- 支払合計 -->
+                        <div class="cart-total">
+
+                            <span>支払合計</span>
+
+                            <strong>
+                                <span th:text="${totalPrice}"></span>円
+                            </strong>
+
                         </div>
 
-                        <div class="cart-subtotal">
-                            <span>小計</span>
-                            <span>
-                                <span th:text="${order.subtotal}"></span>円
-                            </span>
-                        </div>
-
-                    </div>
-
-                    <!-- 内容修正 -->
-                    <div class="cart-edit-area">
+                        <!-- 注文取消 -->
                         <button type="button"
-                                class="cart-edit-button">
-                            内容を修正する
+                                class="cart-cancel-button">
+                            注文取消
                         </button>
+
                     </div>
 
                 </div>
 
-                <!-- 支払合計 -->
-                <div class="cart-total">
-                    <span>支払合計</span>
-
-                    <strong>
-                        <span th:text="${totalPrice}"></span>円
-                    </strong>
-                </div>
-
-                <!-- 注文取消 -->
-                <button type="button"
-                        class="cart-cancel-button">
-                    注文取消
-                </button>
-
-                <!-- 注意事項 -->
+                <!-- 注意事項：常に表示 -->
                 <div class="cart-notice">
+
                     <strong>★ご注文時の注意事項</strong>
 
                     <p>
-                        注文確定後のキャンセルはできませんので、
-                        ご注意ください。
+                        注文確定後のキャンセルはできませんので、ご注意ください。
                     </p>
-                </div>
-
-                <!-- 下部ボタン -->
-                <div class="cart-actions">
-
-                    <a th:href="@{/products}"
-                       class="cart-add-button">
-                        注文を追加する
-                    </a>
-
-                    <button type="button"
-                            class="cart-confirm-button">
-                        注文内容を確認する
-                    </button>
 
                 </div>
+
+            </div>
+
+            <!-- 下部ボタン -->
+            <div class="cart-actions">
+
+                <!-- 注文追加：常に表示 -->
+                <a th:href="@{/products}"
+                   class="cart-add-button">
+                    注文を追加する
+                </a>
+
+                <!-- 商品がある場合のみ表示 -->
+                <button type="button"
+                        class="cart-confirm-button"
+                        th:if="${cartItems != null and not #lists.isEmpty(cartItems)}">
+                    注文内容を確認する
+                </button>
 
             </div>
 
