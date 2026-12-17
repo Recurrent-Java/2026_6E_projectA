@@ -2,160 +2,130 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <meta charset="UTF-8">
-    <title>注文詳細</title>
-    <link rel="stylesheet" th:href="@{/css/admin.css}">
+	<meta charset="UTF-8">
+	<title>注文詳細</title>
+	<link rel="stylesheet" th:href="@{/css/admin.css}">
 </head>
 
 <body class="orderPage">
 
-    <header>
-        <h1>管理者画面</h1>
-        <span>管理者用アカウント</span>
-    </header>
+	<!-- ヘッダー -->
+	<div th:replace="~{admin/fragment :: header}"></div>
 
-    <nav>
+	<!-- ナビゲーション -->
+	<div th:replace="~{admin/fragment :: nav('order')}"></div>
 
-        <a th:href="@{/admin/memberList}">会員一覧</a>
+	<main>
 
-        <a th:href="@{/admin/productList}">商品一覧</a>
+		<h2>注文詳細</h2>
 
-        <a th:href="@{/admin/register}">管理者登録</a>
+		<p th:if="${error != null}" th:text="${error}" class="errorMessage">
+		</p>
 
-        <a th:href="@{/admin/orderList}" class="active">直近の注文履歴</a>
+		<p th:if="${message != null}" th:text="${message}" class="successMessage">
+		</p>
 
-        <form th:action="@{/logout}" method="post" class="logoutForm">
-            <button type="submit" class="logoutButton">ログアウト</button>
-        </form>
+		<form th:action="@{/admin/orderDetail}" th:object="${orderStatusDto}" method="post">
 
-    </nav>
+			<input type="hidden" th:field="*{orderId}">
 
-    <main>
+			<table class="detailTable">
 
-        <h2>注文詳細</h2>
+				<tr>
+					<th>注文番号</th>
+					<td th:text="*{orderId}"></td>
+				</tr>
 
-        <p th:if="${error != null}"
-           th:text="${error}"
-           class="errorMessage">
-        </p>
-
-        <p th:if="${message != null}"
-           th:text="${message}"
-           class="successMessage">
-        </p>
-
-        <form th:action="@{/admin/orderDetail}"
-              th:object="${orderStatusDto}"
-              method="post">
-
-            <input type="hidden" th:field="*{orderId}">
-
-            <table class="detailTable">
-
-                <tr>
-                    <th>注文番号</th>
-                    <td th:text="*{orderId}"></td>
-                </tr>
-
-                <tr>
-                    <th>氏名</th>
-                    <td th:text="${order != null
+				<tr>
+					<th>氏名</th>
+					<td th:text="${order != null
                         ? order.name
                         : '未取得'}"></td>
-                </tr>
+				</tr>
 
-                <tr>
-                    <th>電話番号</th>
-                    <td>未設定</td>
-                </tr>
+				<tr>
+					<th>電話番号</th>
+					<td>未設定</td>
+				</tr>
 
-                <tr>
-                    <th>郵便番号</th>
-                    <td>未設定</td>
-                </tr>
+				<tr>
+					<th>郵便番号</th>
+					<td>未設定</td>
+				</tr>
 
-                <tr>
-                    <th>配送先</th>
-                    <td>未設定</td>
-                </tr>
+				<tr>
+					<th>配送先</th>
+					<td>未設定</td>
+				</tr>
 
-                <tr>
-                    <th>注文日時</th>
-                    <td th:text="${order != null and order.orderDate != null
+				<tr>
+					<th>注文日時</th>
+					<td th:text="${order != null and order.orderDate != null
                         ? #temporals.format(order.orderDate, 'yyyy/MM/dd HH:mm')
                         : '未取得'}"></td>
-                </tr>
+				</tr>
 
-                <tr>
-                    <th>注文金額</th>
-                    <td th:text="${order != null
+				<tr>
+					<th>注文金額</th>
+					<td th:text="${order != null
                         ? order.totalPrice + '円'
                         : '未取得'}"></td>
-                </tr>
+				</tr>
 
-                <tr>
-                    <th>注文内容</th>
-                    <td>未設定</td>
-                </tr>
+				<tr>
+					<th>注文内容</th>
+					<td>未設定</td>
+				</tr>
 
-                <tr>
+				<tr>
 
-                    <th>配送ステータス</th>
+					<th>配送ステータス</th>
 
-                    <td>
+					<td>
 
-                        <div class="statusBox">
+						<div class="statusBox">
 
-                            <label>
-                                <input type="radio"
-                                       th:field="*{status}"
-                                       value="1">
-                                準備中
-                            </label>
+							<label>
+								<input type="radio" th:field="*{status}" value="1">
+								準備中
+							</label>
 
-                            <label>
-                                <input type="radio"
-                                       th:field="*{status}"
-                                       value="2">
-                                配送中
-                            </label>
+							<label>
+								<input type="radio" th:field="*{status}" value="2">
+								配送中
+							</label>
 
-                            <label>
-                                <input type="radio"
-                                       th:field="*{status}"
-                                       value="3">
-                                配達完了
-                            </label>
+							<label>
+								<input type="radio" th:field="*{status}" value="3">
+								配達完了
+							</label>
 
-                            <label>
-                                <input type="radio"
-                                       th:field="*{status}"
-                                       value="4">
-                                キャンセル
-                            </label>
+							<label>
+								<input type="radio" th:field="*{status}" value="4">
+								キャンセル
+							</label>
 
-                        </div>
+						</div>
 
-                    </td>
+					</td>
 
-                </tr>
+				</tr>
 
-            </table>
+			</table>
 
-            <div class="buttonArea">
+			<div class="buttonArea">
 
-                <a th:href="@{/admin/orderList}"
-                   class="backButton">戻る</a>
+				<a th:href="@{/admin/orderList}" class="backButton">戻る</a>
 
-                <button type="submit" class="actionButton">
-                    更新
-                </button>
+				<button type="submit" class="actionButton">
+					更新
+				</button>
 
-            </div>
+			</div>
 
-        </form>
+		</form>
 
-    </main>
+	</main>
 
 </body>
 

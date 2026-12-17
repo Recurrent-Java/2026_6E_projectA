@@ -2,108 +2,89 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <meta charset="UTF-8">
-    <title>管理者登録</title>
-    <link rel="stylesheet" th:href="@{/css/admin.css}">
+
+	<div th:replace="~{admin/fragment :: meta}"></div>
+
+	<div th:replace="~{admin/fragment :: styles}"></div>
+
+	<title>管理者登録</title>
+
 </head>
 
 <body class="registerPage">
 
-    <header>
-        <h1>管理者画面</h1>
-        <span>管理者用アカウント</span>
-    </header>
+	<!-- ヘッダー -->
+	<div th:replace="~{admin/fragment :: header}"></div>
 
-    <nav>
-        <a th:href="@{/admin/memberList}">会員一覧</a>
-        <a th:href="@{/admin/productList}">商品一覧</a>
-        <a th:href="@{/admin/register}" class="active">管理者登録</a>
-        <a th:href="@{/admin/orderList}">直近の注文履歴</a>
-		<form th:action="@{/logout}" method="post" class="logoutForm">
-		    <button type="submit" class="logoutButton">ログアウト</button>
+	<!-- ナビゲーション -->
+	<div th:replace="~{admin/fragment :: nav('register')}"></div>
+
+	<main>
+
+		<h2>管理者登録</h2>
+
+		<p th:if="${error != null}" th:text="${error}" class="errorMessage">
+		</p>
+
+		<p th:if="${message != null}" th:text="${message}" class="successMessage">
+		</p>
+
+		<form class="registerForm" th:action="@{/admin/register}" th:object="${adminRegisterDto}" method="post"
+			id="registerForm">
+
+			<div class="formGroup">
+				<label for="name">氏名</label>
+				<input type="text" id="name" th:field="*{name}" required>
+			</div>
+
+			<div class="formGroup">
+				<label for="email">メールアドレス</label>
+				<input type="email" id="email" th:field="*{email}" required>
+			</div>
+
+			<div class="formGroup">
+				<label for="password">パスワード</label>
+				<input type="password" id="password" name="password" autocomplete="new-password" required>
+			</div>
+
+			<div class="formGroup">
+				<label for="confirmPassword">
+					パスワード（確認用）
+				</label>
+				<input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required>
+			</div>
+
+			<div class="buttonArea">
+
+				<a th:href="@{/admin/home}" class="backButton">戻る</a>
+
+				<button type="submit" class="actionButton">
+					登録
+				</button>
+
+			</div>
+
 		</form>
-    </nav>
 
-    <main>
+	</main>
 
-        <h2>管理者登録</h2>
+	<script>
+		document.getElementById("registerForm")
+			.addEventListener("submit", function (event) {
 
-        <p th:if="${error != null}"
-           th:text="${error}"
-           class="errorMessage">
-        </p>
+				const password =
+					document.getElementById("password").value;
 
-        <p th:if="${message != null}"
-           th:text="${message}"
-           class="successMessage">
-        </p>
+				const confirmPassword =
+					document.getElementById("confirmPassword").value;
 
-        <form class="registerForm"
-              th:action="@{/admin/register}"
-              th:object="${adminRegisterDto}"
-              method="post"
-              id="registerForm">
+				if (password !== confirmPassword) {
+					event.preventDefault();
+					alert("パスワードが一致していません。");
+				}
 
-            <div class="formGroup">
-                <label for="name">氏名</label>
-                <input type="text" id="name"
-                       th:field="*{name}" required>
-            </div>
-
-            <div class="formGroup">
-                <label for="email">メールアドレス</label>
-                <input type="email" id="email"
-                       th:field="*{email}" required>
-            </div>
-
-            <div class="formGroup">
-                <label for="password">パスワード</label>
-                <input type="password" id="password"
-                       name="password"
-                       autocomplete="new-password" required>
-            </div>
-
-            <div class="formGroup">
-                <label for="confirmPassword">
-                    パスワード（確認用）
-                </label>
-                <input type="password" id="confirmPassword"
-                       name="confirmPassword"
-                       autocomplete="new-password" required>
-            </div>
-
-            <div class="buttonArea">
-
-                <a th:href="@{/admin/home}"
-                   class="backButton">戻る</a>
-
-                <button type="submit" class="actionButton">
-                    登録
-                </button>
-
-            </div>
-
-        </form>
-
-    </main>
-
-    <script>
-        document.getElementById("registerForm")
-            .addEventListener("submit", function(event) {
-
-                const password =
-                    document.getElementById("password").value;
-
-                const confirmPassword =
-                    document.getElementById("confirmPassword").value;
-
-                if (password !== confirmPassword) {
-                    event.preventDefault();
-                    alert("パスワードが一致していません。");
-                }
-
-            });
-    </script>
+			});
+	</script>
 
 </body>
 

@@ -2,219 +2,192 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <meta charset="UTF-8">
-    <title>商品一覧</title>
-    <link rel="stylesheet" th:href="@{/css/admin.css}">
+	<meta charset="UTF-8">
+	<title>商品一覧</title>
+	<link rel="stylesheet" th:href="@{/css/admin.css}">
 </head>
 
 <body class="productPage">
 
-    <header>
-        <h1>管理者画面</h1>
-        <span>管理者用アカウント</span>
-    </header>
+	<!-- ヘッダー -->
+	<div th:replace="~{admin/fragment :: header}"></div>
 
-    <nav>
+	<!-- ナビゲーション -->
+	<div th:replace="~{admin/fragment :: nav('product')}"></div>
 
-        <a th:href="@{/admin/memberList}">会員一覧</a>
+	<main>
 
-        <a th:href="@{/admin/productList}" class="active">商品一覧</a>
+		<div class="pageTitle">
 
-        <a th:href="@{/admin/register}">管理者登録</a>
+			<h2>商品一覧ページ</h2>
 
-        <a th:href="@{/admin/orderList}">直近の注文履歴</a>
+			<p th:if="${error != null}" th:text="${error}" class="errorMessage">
+			</p>
 
-        <form th:action="@{/logout}" method="post" class="logoutForm">
-            <button type="submit" class="logoutButton">ログアウト</button>
-        </form>
+			<p th:if="${message != null}" th:text="${message}" class="successMessage">
+			</p>
 
-    </nav>
+			<a th:href="@{/admin/productAdd}" class="actionButton">新商品追加</a>
 
-    <main>
+		</div>
 
-        <div class="pageTitle">
+		<!-- スープ -->
 
-            <h2>商品一覧ページ</h2>
+		<section class="category">
 
-            <p th:if="${error != null}"
-               th:text="${error}"
-               class="errorMessage">
-            </p>
+			<h3>スープ</h3>
 
-            <p th:if="${message != null}"
-               th:text="${message}"
-               class="successMessage">
-            </p>
+			<table class="productTable">
 
-            <a th:href="@{/admin/productAdd}"
-               class="actionButton">新商品追加</a>
+				<thead>
+					<tr>
+						<th>商品ID</th>
+						<th>商品名</th>
+						<th>単価</th>
+						<th>在庫数</th>
+						<th>アレルギー</th>
+						<th>編集</th>
+					</tr>
+				</thead>
 
-        </div>
+				<tbody>
 
-        <!-- スープ -->
+					<tr th:each="product : ${productList}" th:if="${product.category == 1}">
 
-        <section class="category">
+						<td th:text="${product.productId}"></td>
 
-            <h3>スープ</h3>
+						<td th:text="${product.name}"></td>
 
-            <table class="productTable">
+						<td th:text="${product.price}"></td>
 
-                <thead>
-                    <tr>
-                        <th>商品ID</th>
-                        <th>商品名</th>
-                        <th>単価</th>
-                        <th>在庫数</th>
-                        <th>アレルギー</th>
-                        <th>編集</th>
-                    </tr>
-                </thead>
+						<td th:text="${product.stock}"></td>
 
-                <tbody>
-
-                    <tr th:each="product : ${productList}"
-                        th:if="${product.category == 1}">
-
-                        <td th:text="${product.productId}"></td>
-
-                        <td th:text="${product.name}"></td>
-
-                        <td th:text="${product.price}"></td>
-
-                        <td th:text="${product.stock}"></td>
-
-                        <td th:text="${product.allergy == null
+						<td th:text="${product.allergy == null
                             ? '未設定'
                             : (#lists.isEmpty(product.allergy)
                             ? 'なし'
                             : #strings.listJoin(product.allergy, '・'))}">
-                        </td>
+						</td>
 
-                        <td>
-                            <a th:href="@{/admin/productEdit/{id}(id=${product.productId})}"
-                               class="editButton">編集</a>
-                        </td>
+						<td>
+							<a th:href="@{/admin/productEdit/{id}(id=${product.productId})}" class="editButton">編集</a>
+						</td>
 
-                    </tr>
+					</tr>
 
-                </tbody>
+				</tbody>
 
-            </table>
+			</table>
 
-        </section>
+		</section>
 
-        <!-- 麺 -->
+		<!-- 麺 -->
 
-        <section class="category">
+		<section class="category">
 
-            <h3>麺</h3>
+			<h3>麺</h3>
 
-            <table class="productTable">
+			<table class="productTable">
 
-                <thead>
-                    <tr>
-                        <th>商品ID</th>
-                        <th>商品名</th>
-                        <th>単価</th>
-                        <th>在庫数</th>
-                        <th>アレルギー</th>
-                        <th>編集</th>
-                    </tr>
-                </thead>
+				<thead>
+					<tr>
+						<th>商品ID</th>
+						<th>商品名</th>
+						<th>単価</th>
+						<th>在庫数</th>
+						<th>アレルギー</th>
+						<th>編集</th>
+					</tr>
+				</thead>
 
-                <tbody>
+				<tbody>
 
-                    <tr th:each="product : ${productList}"
-                        th:if="${product.category == 2}">
+					<tr th:each="product : ${productList}" th:if="${product.category == 2}">
 
-                        <td th:text="${product.productId}"></td>
+						<td th:text="${product.productId}"></td>
 
-                        <td th:text="${product.name}"></td>
+						<td th:text="${product.name}"></td>
 
-                        <td th:text="${product.price}"></td>
+						<td th:text="${product.price}"></td>
 
-                        <td th:text="${product.stock}"></td>
+						<td th:text="${product.stock}"></td>
 
-                        <td th:text="${product.allergy == null
+						<td th:text="${product.allergy == null
                             ? '未設定'
                             : (#lists.isEmpty(product.allergy)
                             ? 'なし'
                             : #strings.listJoin(product.allergy, '・'))}">
-                        </td>
+						</td>
 
-                        <td>
-                            <a th:href="@{/admin/productEdit/{id}(id=${product.productId})}"
-                               class="editButton">編集</a>
-                        </td>
+						<td>
+							<a th:href="@{/admin/productEdit/{id}(id=${product.productId})}" class="editButton">編集</a>
+						</td>
 
-                    </tr>
+					</tr>
 
-                </tbody>
+				</tbody>
 
-            </table>
+			</table>
 
-        </section>
+		</section>
 
-        <!-- 具材 -->
+		<!-- 具材 -->
 
-        <section class="category">
+		<section class="category">
 
-            <h3>具材</h3>
+			<h3>具材</h3>
 
-            <table class="productTable">
+			<table class="productTable">
 
-                <thead>
-                    <tr>
-                        <th>商品ID</th>
-                        <th>商品名</th>
-                        <th>単価</th>
-                        <th>在庫数</th>
-                        <th>アレルギー</th>
-                        <th>編集</th>
-                    </tr>
-                </thead>
+				<thead>
+					<tr>
+						<th>商品ID</th>
+						<th>商品名</th>
+						<th>単価</th>
+						<th>在庫数</th>
+						<th>アレルギー</th>
+						<th>編集</th>
+					</tr>
+				</thead>
 
-                <tbody>
+				<tbody>
 
-                    <tr th:each="product : ${productList}"
-                        th:if="${product.category == 3}">
+					<tr th:each="product : ${productList}" th:if="${product.category == 3}">
 
-                        <td th:text="${product.productId}"></td>
+						<td th:text="${product.productId}"></td>
 
-                        <td th:text="${product.name}"></td>
+						<td th:text="${product.name}"></td>
 
-                        <td th:text="${product.price}"></td>
+						<td th:text="${product.price}"></td>
 
-                        <td th:text="${product.stock}"></td>
+						<td th:text="${product.stock}"></td>
 
-                        <td th:text="${product.allergy == null
+						<td th:text="${product.allergy == null
                             ? '未設定'
                             : (#lists.isEmpty(product.allergy)
                             ? 'なし'
                             : #strings.listJoin(product.allergy, '・'))}">
-                        </td>
+						</td>
 
-                        <td>
-                            <a th:href="@{/admin/productEdit/{id}(id=${product.productId})}"
-                               class="editButton">編集</a>
-                        </td>
+						<td>
+							<a th:href="@{/admin/productEdit/{id}(id=${product.productId})}" class="editButton">編集</a>
+						</td>
 
-                    </tr>
+					</tr>
 
-                </tbody>
+				</tbody>
 
-            </table>
+			</table>
 
-        </section>
+		</section>
 
-        <div class="listBottom">
+		<div class="listBottom">
 
-            <a th:href="@{/admin/home}"
-               class="backButton">戻る</a>
+			<a th:href="@{/admin/home}" class="backButton">戻る</a>
 
-        </div>
+		</div>
 
-    </main>
+	</main>
 
 </body>
 

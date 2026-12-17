@@ -1,4 +1,4 @@
-package com.recurrent.projectA.config;
+package com.recurrent.projectA.security;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 

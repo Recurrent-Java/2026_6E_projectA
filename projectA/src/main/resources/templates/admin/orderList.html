@@ -2,98 +2,81 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <meta charset="UTF-8">
-    <title>直近の注文履歴</title>
-    <link rel="stylesheet" th:href="@{/css/admin.css}">
+	<meta charset="UTF-8">
+	<title>直近の注文履歴</title>
+	<link rel="stylesheet" th:href="@{/css/admin.css}">
 </head>
 
 <body class="orderPage">
 
-    <header>
-        <h1>管理者画面</h1>
-        <span>管理者用アカウント</span>
-    </header>
+	<!-- ヘッダー -->
+	<div th:replace="~{admin/fragment :: header}"></div>
 
-    <nav>
+	<!-- ナビゲーション -->
+	<div th:replace="~{admin/fragment :: nav('order')}"></div>
 
-        <a th:href="@{/admin/memberList}">会員一覧</a>
+	<main>
 
-        <a th:href="@{/admin/productList}">商品一覧</a>
+		<h2>直近の注文履歴</h2>
 
-        <a th:href="@{/admin/register}">管理者登録</a>
+		<table class="orderTable">
 
-        <a th:href="@{/admin/orderList}" class="active">直近の注文履歴</a>
+			<thead>
+				<tr>
+					<th>注文番号</th>
+					<th>注文日時</th>
+					<th>注文者</th>
+					<th>合計金額</th>
+					<th>配送ステータス</th>
+					<th>編集</th>
+				</tr>
+			</thead>
 
-        <form th:action="@{/logout}" method="post" class="logoutForm">
-            <button type="submit" class="logoutButton">ログアウト</button>
-        </form>
+			<tbody>
 
-    </nav>
+				<tr th:each="order : ${orderList}">
 
-    <main>
+					<td th:text="${order.orderId}"></td>
 
-        <h2>直近の注文履歴</h2>
-
-        <table class="orderTable">
-
-            <thead>
-                <tr>
-                    <th>注文番号</th>
-                    <th>注文日時</th>
-                    <th>注文者</th>
-                    <th>合計金額</th>
-                    <th>配送ステータス</th>
-                    <th>編集</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                <tr th:each="order : ${orderList}">
-
-                    <td th:text="${order.orderId}"></td>
-
-                    <td th:text="${order.orderDate != null
+					<td th:text="${order.orderDate != null
                         ? #temporals.format(order.orderDate, 'yyyy/MM/dd HH:mm')
                         : '未設定'}"></td>
 
-                    <td th:text="${order.name}"></td>
+					<td th:text="${order.name}"></td>
 
-                    <td th:text="${order.totalPrice + '円'}"></td>
+					<td th:text="${order.totalPrice + '円'}"></td>
 
-                    <td th:switch="${order.status}">
+					<td th:switch="${order.status}">
 
-                        <span th:case="1">準備中</span>
+						<span th:case="1">準備中</span>
 
-                        <span th:case="2">配送中</span>
+						<span th:case="2">配送中</span>
 
-                        <span th:case="3">配達完了</span>
+						<span th:case="3">配達完了</span>
 
-                        <span th:case="4">キャンセル</span>
+						<span th:case="4">キャンセル</span>
 
-                        <span th:case="*">不明</span>
+						<span th:case="*">不明</span>
 
-                    </td>
+					</td>
 
-                    <td>
-                        <a th:href="@{/admin/orderDetail/{id}(id=${order.orderId})}"
-                           class="editButton">編集</a>
-                    </td>
+					<td>
+						<a th:href="@{/admin/orderDetail/{id}(id=${order.orderId})}" class="editButton">編集</a>
+					</td>
 
-                </tr>
+				</tr>
 
-            </tbody>
+			</tbody>
 
-        </table>
+		</table>
 
-        <div class="listBottom">
+		<div class="listBottom">
 
-            <a th:href="@{/admin/home}"
-               class="backButton">戻る</a>
+			<a th:href="@{/admin/home}" class="backButton">戻る</a>
 
-        </div>
+		</div>
 
-    </main>
+	</main>
 
 </body>
 

@@ -54,8 +54,8 @@
 				<!-- 会員メニュー -->
 				<div class="header-menu">
 
-					<!-- ログイン時 -->
-					<th:block sec:authorize="isAuthenticated()">
+					<!-- 会員ログイン時 -->
+					<th:block sec:authorize="isAuthenticated() and principal instanceof T(com.recurrent.projectA.security.UserDetailsImpl)">
 
 						<!-- ログインした会員の氏名 -->
 						<div class="header-user">
@@ -86,8 +86,8 @@
 
 					</th:block>
 
-					<!-- 未ログイン時 -->
-					<th:block sec:authorize="isAnonymous()">
+					<!-- 会員未ログイン時 -->
+					<th:block sec:authorize="!isAuthenticated() or !(principal instanceof T(com.recurrent.projectA.security.UserDetailsImpl))">
 
 						<!-- ログイン -->
 						<a th:href="@{/login}" class="header-menu-item">
