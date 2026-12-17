@@ -1,44 +1,44 @@
-
 <!DOCTYPE html>
-<html lang="ja" xmlns:th="http://www.thymeleaf.org" 
-	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
-    <th:block th:replace="~{fragment :: meta}"></th:block>
+	<th:block th:replace="~{fragment :: meta}"></th:block>
 
-    <title>商品一覧・麻辣湯カスタマイズ</title>
+	<title>商品一覧・麻辣湯カスタマイズ</title>
 
-    <th:block th:replace="~{fragment :: styles}"></th:block>
+	<th:block th:replace="~{fragment :: styles}"></th:block>
 
-    <link rel="stylesheet" th:href="@{/css/productList.css}">
+	<link rel="stylesheet" th:href="@{/css/productList.css}">
 </head>
 
-<body>
+</div>
+<div class="sticky-header">
+	<!-- ヘッダー -->
+	<div th:replace="~{fragment :: header}"></div>
 
-    <!-- ヘッダー -->
-    <div th:replace="~{fragment :: header}"></div>
+	<!-- ナビゲーション -->
+	<div th:replace="~{fragment :: nav}"></div>
+</div>
 
-    <!-- ナビゲーション -->
-    <div th:replace="~{fragment :: nav}"></div>
+<!-- メイン -->
+<main class="product-page container">
 
-    <!-- メイン -->
-    <main class="product-page container">
+	<div th:replace="~{productListContent :: content}"></div>
 
-        <div th:replace="~{productListContent :: content}"></div>
+</main>
 
-    </main>
+<!-- フッター -->
+<div th:replace="~{fragment :: footer}"></div>
 
-    <!-- フッター -->
-    <div th:replace="~{fragment :: footer}"></div>
+<!-- 共通JavaScript -->
+<div th:replace="~{fragment :: scripts}"></div>
 
-    <!-- 共通JavaScript -->
-    <div th:replace="~{fragment :: scripts}"></div>
+<!-- Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Bootstrap -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- 商品一覧JavaScript -->
-    <script th:src="@{/js/productList.js}"></script>
+<!-- 商品一覧JavaScript -->
+<script th:src="@{/js/productList.js}"></script>
 
 </body>
+
 </html>

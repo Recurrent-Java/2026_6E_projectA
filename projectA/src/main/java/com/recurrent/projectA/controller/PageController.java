@@ -67,17 +67,7 @@ public class PageController {
         public String cancelMembership() {
             return "cancelMembership";
         }
-        // 会員情報の修正画面
-        @GetMapping("/changeMember")
-        public String changeMember() {
-            return "changeMember";
-        }
-        
-        // パスワード変更画面
-        @GetMapping("/changePassword")
-        public String changePassword() {
-            return "changePassword";
-        }
+
         
      // カート画面
         @GetMapping("/cart")
