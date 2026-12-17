@@ -78,4 +78,10 @@ public class PageController {
         public String changePassword() {
             return "changePassword";
         }
+        
+     // カート画面
+        @GetMapping("/cart")
+        public String cart() {
+            return "cart";
+        }
  }

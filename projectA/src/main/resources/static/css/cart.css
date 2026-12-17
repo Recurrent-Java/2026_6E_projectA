@@ -1,0 +1,407 @@
+
+/* =================================
+   カート画面
+================================= */
+
+.cart-page {
+    background-color: #FFFFFF;
+    color: #3A0705;
+    padding: 25px 80px 35px;
+    box-sizing: border-box;
+    min-height: 70vh;
+}
+
+.cart-page * {
+    box-sizing: border-box;
+}
+
+/* コンテンツ幅 */
+
+.cart-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+/* ベージュの背景 */
+
+.cart-panel {
+    background-color: #FAF5F0;
+    border-radius: 16px;
+    padding: 40px 60px 35px;
+}
+
+/* ページタイトル */
+
+.cart-title {
+    font-size: 26px;
+    font-weight: bold;
+    text-align: left;
+    color: #570B08;
+    margin: 0 0 15px;
+}
+
+/* 白い注文内容エリア */
+
+.cart-content {
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    min-height: 780px;
+    padding: 30px 35px;
+}
+
+/* ご注文内容 */
+
+.cart-content-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #570B08;
+    margin: 0 0 25px;
+}
+
+/* カートが空の場合 */
+
+.cart-empty {
+    padding: 0 60px;
+    text-align: left;
+}
+
+.cart-empty p {
+    font-size: 16px;
+    font-weight: bold;
+    color: #3A0705;
+    margin: 0;
+}
+
+/* 注文内容 */
+
+.cart-order {
+    background-color: #FFFFFF;
+    border: 1px solid #D8C5B8;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+/* スープ名・注文数量 */
+
+.cart-order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #570B08;
+}
+
+.cart-order-header h2 {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* 数量変更ボタン */
+
+.cart-quantity {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cart-quantity button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #570B08;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+    color: #570B08;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.cart-quantity button:hover {
+    background-color: #FAF5F0;
+}
+
+.cart-quantity span {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* 食材一覧テーブル */
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+}
+
+.cart-table th {
+    background-color: #FAF5F0;
+    color: #570B08;
+    padding: 12px 10px;
+    text-align: center;
+    font-weight: bold;
+    border-bottom: 1px solid #D8C5B8;
+}
+
+.cart-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #E5D9D0;
+    text-align: center;
+}
+
+.cart-table th:first-child,
+.cart-table td:first-child {
+    text-align: left;
+}
+
+/* 注文金額 */
+
+.cart-summary {
+    max-width: 380px;
+    margin-left: auto;
+}
+
+.cart-summary > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 8px 0;
+}
+
+.cart-summary .cart-subtotal {
+    border-top: 1px solid #570B08;
+    margin-top: 10px;
+    padding-top: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* 内容修正ボタン */
+
+.cart-edit-area {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.cart-edit-button {
+    background-color: #FFFFFF;
+    color: #570B08;
+    border: 1px solid #570B08;
+    border-radius: 8px;
+    padding: 10px 25px;
+    cursor: pointer;
+}
+
+.cart-edit-button:hover {
+    background-color: #FAF5F0;
+}
+
+/* 支払合計 */
+
+.cart-total {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 40px;
+    border-top: 2px solid #570B08;
+    padding: 20px 10px;
+    margin: 30px 0 15px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.cart-total strong {
+    color: #570B08;
+    font-size: 28px;
+}
+
+/* 注文取消ボタン */
+
+.cart-cancel-button {
+    display: block;
+    margin-left: auto;
+    background-color: #FFFFFF;
+    color: #570B08;
+    border: 1px solid #570B08;
+    border-radius: 8px;
+    padding: 8px 25px;
+    cursor: pointer;
+}
+
+.cart-cancel-button:hover {
+    background-color: #FAF5F0;
+}
+
+/* 注意事項 */
+
+.cart-notice {
+    margin: 35px 0 0;
+    padding: 0 95px;
+    font-size: 16px;
+    color: #570B08;
+}
+
+.cart-notice strong {
+    font-weight: bold;
+}
+
+.cart-notice p {
+    margin: 5px 0 0;
+    line-height: 1.8;
+}
+
+/* 下部ボタン */
+
+.cart-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 25px;
+}
+
+.cart-add-button,
+.cart-confirm-button {
+    display: inline-block;
+    width: 240px;
+    max-width: 100%;
+    padding: 10px 20px;
+    border: 1px solid #570B08;
+    border-radius: 10px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.2s;
+}
+
+/* 注文を追加する */
+
+.cart-add-button {
+    background-color: #FFFFFF;
+    color: #570B08;
+}
+
+.cart-add-button:hover {
+    background-color: #FAF5F0;
+    color: #570B08;
+}
+
+/* 注文内容を確認する */
+
+.cart-confirm-button {
+    background-color: #570B08;
+    color: #FFFFFF;
+}
+
+.cart-confirm-button:hover {
+    background-color: #B4413D;
+}
+
+/* タブレット対応 */
+
+@media screen and (max-width: 1024px) {
+
+    .cart-page {
+        padding: 25px 40px 35px;
+    }
+
+    .cart-panel {
+        padding: 30px;
+    }
+
+    .cart-content {
+        min-height: 650px;
+        padding: 25px;
+    }
+
+    .cart-empty {
+        padding: 0 30px;
+    }
+
+    .cart-notice {
+        padding: 0 30px;
+    }
+}
+
+/* スマートフォン対応 */
+
+@media screen and (max-width: 767px) {
+
+    .cart-page {
+        padding: 20px 10px 30px;
+    }
+
+    .cart-panel {
+        padding: 20px 15px;
+    }
+
+    .cart-title {
+        font-size: 20px;
+    }
+
+    .cart-content {
+        min-height: 400px;
+        padding: 20px 15px;
+    }
+
+    .cart-content-title {
+        font-size: 18px;
+    }
+
+    .cart-empty {
+        padding: 0 10px;
+    }
+
+    .cart-empty p {
+        font-size: 14px;
+    }
+
+    .cart-order {
+        padding: 15px;
+    }
+
+    .cart-order-header h2 {
+        font-size: 18px;
+    }
+
+    .cart-table {
+        font-size: 13px;
+    }
+
+    .cart-table th,
+    .cart-table td {
+        padding: 10px 5px;
+    }
+
+    .cart-total {
+        gap: 20px;
+        font-size: 18px;
+    }
+
+    .cart-total strong {
+        font-size: 24px;
+    }
+
+    .cart-notice {
+        padding: 0 10px;
+        font-size: 13px;
+    }
+
+    .cart-actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .cart-add-button,
+    .cart-confirm-button {
+        width: 100%;
+    }
+}
