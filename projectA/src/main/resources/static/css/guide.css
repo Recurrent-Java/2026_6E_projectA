@@ -3,21 +3,22 @@
 ============================== */
 
 /* ページ全体 */
-.guide-page {
-	width: 100%;
-	max-width: 1120px;
-	margin: 20px auto 60px;
-
-}
 
 /* メインコンテンツの背景 */
 .guide-container {
+	width: 100%;
 	background-color: var(--bg-base2);
-	padding: 0 40px 40px;
+    padding: 0 30px 36px;
 	border-radius: 20px;
 }
 
-
+.guide-page {
+	    width: 100%;
+	    max-width: 1120px;
+	    margin: 20px auto 60px;
+	    font-family: "Noto Sans JP", sans-serif;
+	    color: var(--text-base);
+	}
 
 /* 白い説明文エリア */
 .guide-content {

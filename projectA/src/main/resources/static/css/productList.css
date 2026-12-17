@@ -81,6 +81,13 @@
     border: 3px solid #b8a7d2;
     padding: 2px;
 }
+.soup-item .product-image-button img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: none;
+}
 
 
 /* ==============================
@@ -89,9 +96,10 @@
 
 .spice-message {
     display: flex;
-    justify-content: center;
+    justify-content: left;
     gap: 25px;
     padding-top: 8px;
+	padding-left: 10px;
     color: #c94c3e;
     font-size: 12px;
     font-weight: bold;
@@ -293,7 +301,144 @@
     color: #891c17;
 }
 
+/* カート操作ボタン */
+.cart-action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 40px auto;
+}
 
+.cart-action-buttons button,
+.cart-action-buttons a {
+    min-width: 200px;
+    padding: 12px 24px;
+    border-radius: 8px;
+}
+
+/* 具材選択 */
+.ingredient-select {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+
+/* =================================
+   商品画像の黒い枠線を削除
+================================= */
+
+.product-image-button {
+    border: none !important;
+    outline: none;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+}
+
+.product-image-button:focus,
+.product-image-button:active {
+    outline: none;
+    box-shadow: none;
+}
+
+/* 具材カードの黒い枠線を削除 */
+.ingredient-item {
+    border: none !important;
+    box-shadow: none;
+}
+
+
+/* =================================
+   具材の数量ボタン
+================================= */
+
+.quantity-control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.quantity-control button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background-color: #fff;
+    color: #333;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.quantity-control button:hover {
+    background-color: #f5eeee;
+}
+
+.ingredient-quantity {
+    width: 35px;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 0;
+    appearance: textfield;
+}
+
+.ingredient-quantity::-webkit-inner-spin-button,
+.ingredient-quantity::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.btn-custom {
+  --bs-btn-color: #fff;                 /* 文字色（白） */
+  --bs-btn-bg: #891c17;               /* 背景色 */
+  --bs-btn-border-color: #891c17;     /* 枠線の色 */
+  
+  /* マウスを乗せた（ホバー）時の色 */
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #6e1612;
+  --bs-btn-hover-border-color: #651411;
+  
+  /* クリックした（アクティブ）時の色 */
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #651411;
+  --bs-btn-active-border-color: #5c120f;
+  
+  /* 無効化（disabled）時の色 */
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #891c17;
+  --bs-btn-disabled-border-color: #891c17;
+}
+
+.btn-outline-custom {
+  --bs-btn-color: #891c17;               /* 通常時の文字色 */
+  --bs-btn-border-color: #891c17;        /* 通常時の枠線の色 */
+  
+  /* マウスを乗せた（ホバー）時の色 */
+  --bs-btn-hover-color: #fff;            /* ホバー時の文字色（白） */
+  --bs-btn-hover-bg: #891c17;            /* ホバー時の背景色 */
+  --bs-btn-hover-border-color: #891c17;  /* ホバー時の枠線の色 */
+  
+  /* クリックした（アクティブ）時の色 */
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #6e1612;           /* 少し濃い赤 */
+  --bs-btn-active-border-color: #651411;
+  
+  /* 無効化（disabled）時の色 */
+  --bs-btn-disabled-color: #891c17;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #891c17;
+  --bs-gradient: none;
 /* ==============================
    スマートフォン対応
 ============================== */

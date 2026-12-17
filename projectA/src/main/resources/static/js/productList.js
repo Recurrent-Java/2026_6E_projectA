@@ -64,3 +64,31 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
 });
+
+// 具材の数量変更
+document.addEventListener("click", function (event) {
+
+    const minusButton = event.target.closest(".quantity-minus");
+    const plusButton = event.target.closest(".quantity-plus");
+
+    if (!minusButton && !plusButton) {
+        return;
+    }
+
+    const quantityControl = event.target.closest(".quantity-control");
+    const quantityInput = quantityControl.querySelector(".ingredient-quantity");
+
+    let quantity = Number(quantityInput.value);
+
+    // マイナスボタン
+    if (minusButton && quantity > 0) {
+        quantity--;
+    }
+
+    // プラスボタン
+    if (plusButton) {
+        quantity++;
+    }
+
+    quantityInput.value = quantity;
+});
