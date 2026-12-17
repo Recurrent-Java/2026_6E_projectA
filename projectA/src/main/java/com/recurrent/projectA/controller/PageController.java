@@ -84,4 +84,10 @@ public class PageController {
         public String cart() {
             return "cart";
         }
+        
+     // 注文履歴画面
+        @GetMapping("/orderHistory")
+        public String orderHistory() {
+            return "orderHistory";
+        }
  }

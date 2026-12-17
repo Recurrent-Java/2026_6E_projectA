@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <!-- META要素 -->
+    <th:block th:replace="~{fragment :: meta}"></th:block>
+
+    <title>注文履歴 | いただき麻辣湯</title>
+
+    <!-- CSS -->
+    <th:block th:replace="~{fragment :: styles}"></th:block>
+
+    <link rel="stylesheet" th:href="@{/css/orderHistory.css}">
+
+</head>
+
+<body>
+
+    <!-- ヘッダー・ナビゲーション -->
+    <div class="sticky-header">
+
+        <div th:replace="~{fragment :: header}"></div>
+
+        <div th:replace="~{fragment :: nav}"></div>
+
+    </div>
+
+    <main class="order-history-page">
+
+        <div class="order-history-container">
+
+            <!-- ページタイトル -->
+            <h1 class="order-history-title">注文履歴</h1>
+
+            <!-- 注文履歴がない場合 -->
+            <div class="order-history-empty"
+                 th:if="${orderHistoryList == null or #lists.isEmpty(orderHistoryList)}">
+
+                <p>注文履歴はありません。</p>
+
+            </div>
+
+            <!-- 注文履歴がある場合 -->
+            <div class="order-history-list"
+                 th:if="${orderHistoryList != null and not #lists.isEmpty(orderHistoryList)}">
+
+                <!-- 見出し -->
+                <div class="order-history-heading">
+
+                    <span>日付</span>
+
+                    <span>注文内容</span>
+
+                    <span>価格</span>
+
+                    <span>配達状況</span>
+
+                    <span></span>
+
+                </div>
+
+                <!-- 注文履歴の繰り返し -->
+                <div class="order-history-row"
+                     th:each="order : ${orderHistoryList}">
+
+                    <div class="order-history-info">
+
+                        <!-- 注文日 -->
+                        <span class="order-date"
+                              th:text="${#temporals.format(order.orderDateTime, 'MM/dd')}">
+                        </span>
+
+                        <!-- 注文内容 -->
+                        <span class="order-name"
+                              th:text="${order.orderContent}">
+                        </span>
+
+                        <!-- 価格 -->
+                        <span class="order-price">
+                            <span th:text="${#numbers.formatInteger(order.totalAmount, 1, 'COMMA')}"></span>円
+                        </span>
+
+                        <!-- 配達状況 -->
+                        <span class="order-status"
+                              th:text="${order.deliveryStatusName}">
+                        </span>
+
+                    </div>
+
+                    <!-- 詳細ボタン -->
+                    <a class="order-detail-button"
+                       th:href="@{/orderDetail(orderId=${order.orderId})}">
+                        詳細
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- 戻るボタン -->
+            <div class="order-history-actions">
+
+                <a th:href="@{/mypage}"
+                   class="order-history-back-button">
+                    戻る
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- フッター -->
+    <div th:replace="~{fragment :: footer}"></div>
+
+    <!-- JavaScript -->
+    <div th:replace="~{fragment :: scripts}"></div>
+
+</body>
+
+</html>
