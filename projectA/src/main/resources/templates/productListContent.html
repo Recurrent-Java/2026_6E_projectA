@@ -171,7 +171,7 @@
 							</p>
 
 							<!-- 数量選択 -->
-							<div class="quantity-control">
+							<div class="quantity-control" sec:authorize="isAuthenticated()">
 
 								<button type="button" class="quantity-minus" aria-label="数量を減らす">
 									−
@@ -199,12 +199,12 @@
 			<div class="cart-action-buttons container d-flex justify-content-center align-items-center
 			mb-5" sec:authorize="isAuthenticated()">
 
-				<button type="submit" class="btn btn-danger me-5">
+				<button type="submit" class="btn btn-custom me-5">
 					<i class="bi bi-cart-plus"></i>
 					カートに追加
 				</button>
 
-				<a th:href="@{/cart}" class="btn btn-outline-danger ms-5">
+				<a th:href="@{/cart}" class="btn btn-outline-custom ms-5">
 					<i class="bi bi-cart"></i>
 					カートを見る
 				</a>
@@ -222,7 +222,7 @@
     ========================== -->
 	<div class="modal fade" id="ingredientDetailModal" tabindex="-1" aria-hidden="true">
 
-		<div class="modal-dialog modal-dialog-centered modal-lg">
+		<div class="modal-dialog modal-dialog-centered">
 
 			<div class="modal-content">
 

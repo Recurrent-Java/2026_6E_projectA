@@ -398,6 +398,46 @@
     margin: 0;
 }
 
+.btn-custom {
+  --bs-btn-color: #fff;                 /* 文字色（白） */
+  --bs-btn-bg: #891c17;               /* 背景色 */
+  --bs-btn-border-color: #891c17;     /* 枠線の色 */
+  
+  /* マウスを乗せた（ホバー）時の色 */
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #6e1612;
+  --bs-btn-hover-border-color: #651411;
+  
+  /* クリックした（アクティブ）時の色 */
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #651411;
+  --bs-btn-active-border-color: #5c120f;
+  
+  /* 無効化（disabled）時の色 */
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #891c17;
+  --bs-btn-disabled-border-color: #891c17;
+}
+
+.btn-outline-custom {
+  --bs-btn-color: #891c17;               /* 通常時の文字色 */
+  --bs-btn-border-color: #891c17;        /* 通常時の枠線の色 */
+  
+  /* マウスを乗せた（ホバー）時の色 */
+  --bs-btn-hover-color: #fff;            /* ホバー時の文字色（白） */
+  --bs-btn-hover-bg: #891c17;            /* ホバー時の背景色 */
+  --bs-btn-hover-border-color: #891c17;  /* ホバー時の枠線の色 */
+  
+  /* クリックした（アクティブ）時の色 */
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #6e1612;           /* 少し濃い赤 */
+  --bs-btn-active-border-color: #651411;
+  
+  /* 無効化（disabled）時の色 */
+  --bs-btn-disabled-color: #891c17;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #891c17;
+  --bs-gradient: none;
 /* ==============================
    スマートフォン対応
 ============================== */
