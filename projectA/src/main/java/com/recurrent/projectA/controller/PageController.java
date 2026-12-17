@@ -55,4 +55,27 @@ public class PageController {
         public String notation() {
             return "notation";
         }
-}
+
+        // アレルギー変更画面
+        @GetMapping("/changeAllergy")
+        public String changeAllergy() {
+            return "changeAllergy";
+        }
+        
+        // 退会画面
+        @GetMapping("/cancelMembership")
+        public String cancelMembership() {
+            return "cancelMembership";
+        }
+        // 会員情報の修正画面
+        @GetMapping("/changeMember")
+        public String changeMember() {
+            return "changeMember";
+        }
+        
+        // パスワード変更画面
+        @GetMapping("/changePassword")
+        public String changePassword() {
+            return "changePassword";
+        }
+ }

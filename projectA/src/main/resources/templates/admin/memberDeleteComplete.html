@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title>会員削除完了</title>
@@ -14,11 +15,19 @@
     </header>
 
     <nav>
+
         <a th:href="@{/admin/memberList}" class="active">会員一覧</a>
+
         <a th:href="@{/admin/productList}">商品一覧</a>
+
         <a th:href="@{/admin/register}">管理者登録</a>
+
         <a th:href="@{/admin/orderList}">直近の注文履歴</a>
-        <a th:href="@{/admin/login}">ログアウト</a>
+
+        <form th:action="@{/logout}" method="post" class="logoutForm">
+            <button type="submit" class="logoutButton">ログアウト</button>
+        </form>
+
     </nav>
 
     <main>
@@ -37,4 +46,5 @@
     </main>
 
 </body>
+
 </html>
