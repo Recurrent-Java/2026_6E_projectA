@@ -24,7 +24,11 @@
 
 			<h1>管理者画面</h1>
 
-			<span th:text="|${#authentication.principal.name}さん|"></span>
+			<span th:text="${#authentication != null
+			    and #authentication.principal != null
+			    and !(#authentication.principal instanceof T(java.lang.String))
+			    ? #authentication.principal.name + 'さん'
+			    : '管理者用アカウント'}"></span>
 
 		</header>
 

@@ -127,12 +127,13 @@ public class AdminController {
     }
 
     // 商品編集画面
-    @GetMapping("/productEdit/{id}")
+    @GetMapping("/productEdit/{category}/{id}")
     public String productEdit(
+            @PathVariable("category") Integer category,
             @PathVariable("id") Integer id,
             Model model) {
-
-        ProductListDto product = adminService.getProductById(id);
+    	model.addAttribute("allergenList", adminService.getAllergenList());
+        ProductListDto product = adminService.getProductById(category, id);
 
         if (product == null) {
             return "redirect:/admin/productList";
@@ -149,6 +150,7 @@ public class AdminController {
         productFormDto.setComment(product.getComment());
 
         model.addAttribute("productFormDto", productFormDto);
+        model.addAttribute("allergenList", adminService.getAllergenList());
 
         return "admin/productEdit";
     }
@@ -179,12 +181,14 @@ public class AdminController {
             return "admin/productEdit";
         }
 
-        model.addAttribute(
-                "message",
-                "入力チェックが完了しました（未更新）"
-        );
+        String updateError = adminService.updateProduct(productFormDto);
 
-        return "admin/productEdit";
+        if (updateError != null) {
+            model.addAttribute("error", updateError);
+            return "admin/productEdit";
+        }
+
+        return "redirect:/admin/productList";
     }
 
     // 管理者登録画面

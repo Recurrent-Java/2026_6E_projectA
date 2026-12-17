@@ -34,10 +34,12 @@
 
 				<label for="category">カテゴリ</label>
 
-				<select id="category" th:field="*{category}">
-					<option value="1">スープ</option>
-					<option value="2">麺</option>
-					<option value="3">具材</option>
+				<input type="hidden" th:field="*{category}">
+
+				<select id="category" disabled>
+				    <option value="1" th:selected="${productFormDto.category == 1}">スープ</option>
+				    <option value="2" th:selected="${productFormDto.category == 2}">麺</option>
+				    <option value="3" th:selected="${productFormDto.category == 3}">具材</option>
 				</select>
 
 			</div>
@@ -50,12 +52,9 @@
 
 			</div>
 
-			<div class="formRow">
-
-				<label for="price">単価</label>
-
-				<input type="text" id="price" th:field="*{price}" inputmode="numeric" required>
-
+			<div class="formRow" th:if="${productFormDto.category != 1}">
+			    <label for="price">単価</label>
+			    <input type="text" id="price" th:field="*{price}" inputmode="numeric" required>
 			</div>
 
 			<div class="formRow">
@@ -87,45 +86,13 @@
 				<div class="fieldLabel">アレルゲン</div>
 
 				<div class="allergyBox">
-
-					<label>
-						<input type="checkbox" th:field="*{allergy}" value="えび">えび
-					</label>
-
-					<label>
-						<input type="checkbox" th:field="*{allergy}" value="かに">かに
-					</label>
-
-					<label>
-						<input type="checkbox" th:field="*{allergy}" value="くるみ">くるみ
-					</label>
-
-					<label>
-						<input type="checkbox" th:field="*{allergy}" value="小麦">小麦
-					</label>
-
-					<label>
-						<input type="checkbox" th:field="*{allergy}" value="そば">そば
-					</label>
-
-					<label>
-						<input type="checkbox" th:field="*{allergy}" value="卵">卵
-					</label>
-
-					<label>
-						<input type="checkbox" th:field="*{allergy}" value="乳">乳
-					</label>
-
-					<label>
-						<input type="checkbox" th:field="*{allergy}" value="落花生">落花生
-					</label>
-
-					<label>
-						<input type="checkbox" th:field="*{allergy}" value="カシューナッツ">カシューナッツ
-					</label>
-
+				    <label th:each="allergen : ${allergenList}">
+				        <input type="checkbox"
+				               th:field="*{allergy}"
+				               th:value="${allergen}">
+				        <span th:text="${allergen}"></span>
+				    </label>
 				</div>
-
 			</div>
 
 			<div class="buttonArea">

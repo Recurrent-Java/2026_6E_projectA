@@ -6,9 +6,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.recurrent.projectA.entity.SoupAllergen;
 
-public interface SoupAllergenRepository
-		extends JpaRepository<SoupAllergen, Integer> {
+public interface SoupAllergenRepository extends JpaRepository<SoupAllergen, Integer> {
 
- // スープIDから紐づくアレルゲンを取得
     List<SoupAllergen> findBySoup_SoupId(Integer soupId);
+
+    void deleteBySoup_SoupId(Integer soupId);
 }
