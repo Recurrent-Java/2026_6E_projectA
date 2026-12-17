@@ -2,164 +2,135 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <meta charset="UTF-8">
-    <title>会員詳細</title>
-    <link rel="stylesheet" th:href="@{/css/admin.css}">
+	<meta charset="UTF-8">
+	<title>会員詳細</title>
+	<link rel="stylesheet" th:href="@{/css/admin.css}">
 </head>
 
 <body class="memberPage">
 
-    <header>
-        <h1>管理者画面</h1>
-        <span>管理者用アカウント</span>
-    </header>
+	<!-- ヘッダー -->
+	<div th:replace="~{admin/fragment :: header}"></div>
 
-    <nav>
+	<!-- ナビゲーション -->
+	<div th:replace="~{admin/fragment :: nav('member')}"></div>
 
-        <a th:href="@{/admin/memberList}" class="active">会員一覧</a>
+	<main>
 
-        <a th:href="@{/admin/productList}">商品一覧</a>
+		<h2>会員詳細</h2>
 
-        <a th:href="@{/admin/register}">管理者登録</a>
+		<p th:if="${error != null}" th:text="${error}" class="errorMessage">
+		</p>
 
-        <a th:href="@{/admin/orderList}">直近の注文履歴</a>
+		<p th:if="${message != null}" th:text="${message}" class="successMessage">
+		</p>
 
-        <form th:action="@{/logout}" method="post" class="logoutForm">
-            <button type="submit" class="logoutButton">ログアウト</button>
-        </form>
+		<div th:if="${member != null}">
 
-    </nav>
+			<table class="detailTable">
 
-    <main>
+				<tr>
+					<th>会員ID</th>
+					<td th:text="${member.memberId}"></td>
+				</tr>
 
-        <h2>会員詳細</h2>
+				<tr>
+					<th>氏名</th>
+					<td th:text="${member.name}"></td>
+				</tr>
 
-        <p th:if="${error != null}"
-           th:text="${error}"
-           class="errorMessage">
-        </p>
+				<tr>
+					<th>メールアドレス</th>
+					<td th:text="${member.email}"></td>
+				</tr>
 
-        <p th:if="${message != null}"
-           th:text="${message}"
-           class="successMessage">
-        </p>
+				<tr>
+					<th>電話番号</th>
+					<td th:text="${member.phone}"></td>
+				</tr>
 
-        <div th:if="${member != null}">
+				<tr>
+					<th>住所</th>
+					<td th:text="${member.address}"></td>
+				</tr>
 
-            <table class="detailTable">
-
-                <tr>
-                    <th>会員ID</th>
-                    <td th:text="${member.memberId}"></td>
-                </tr>
-
-                <tr>
-                    <th>氏名</th>
-                    <td th:text="${member.name}"></td>
-                </tr>
-
-                <tr>
-                    <th>メールアドレス</th>
-                    <td th:text="${member.email}"></td>
-                </tr>
-
-                <tr>
-                    <th>電話番号</th>
-                    <td th:text="${member.phone}"></td>
-                </tr>
-
-                <tr>
-                    <th>住所</th>
-                    <td th:text="${member.address}"></td>
-                </tr>
-
-                <tr>
-                    <th>アレルギー情報</th>
-                    <td th:text="${member.allergy == null
+				<tr>
+					<th>アレルギー情報</th>
+					<td th:text="${member.allergy == null
                         ? '未設定'
                         : (#lists.isEmpty(member.allergy)
                         ? 'なし'
                         : #strings.listJoin(member.allergy, '・'))}">
-                    </td>
-                </tr>
+					</td>
+				</tr>
 
-                <tr>
-                    <th>登録日</th>
-                    <td th:text="${member.registeredDate != null
+				<tr>
+					<th>登録日</th>
+					<td th:text="${member.registeredDate != null
                         ? #temporals.format(member.registeredDate, 'yyyy/MM/dd')
                         : '未設定'}">
-                    </td>
-                </tr>
+					</td>
+				</tr>
 
-            </table>
+			</table>
 
-            <div class="buttonArea">
+			<div class="buttonArea">
 
-                <a th:href="@{/admin/memberList}"
-                   class="backButton">戻る</a>
+				<a th:href="@{/admin/memberList}" class="backButton">戻る</a>
 
-                <button type="button"
-                        class="actionButton"
-                        onclick="openModal()">
-                    削除
-                </button>
+				<button type="button" class="actionButton" onclick="openModal()">
+					削除
+				</button>
 
-            </div>
+			</div>
 
-            <!-- 削除確認モーダル -->
+			<!-- 削除確認モーダル -->
 
-            <dialog id="deleteModal">
+			<dialog id="deleteModal">
 
-                <p>本当に削除してもよろしいですか？</p>
+				<p>本当に削除してもよろしいですか？</p>
 
-                <form th:action="@{/admin/memberDelete}"
-                      method="post">
+				<form th:action="@{/admin/memberDelete}" method="post">
 
-                    <input type="hidden"
-                           name="memberId"
-                           th:value="${member.memberId}">
+					<input type="hidden" name="memberId" th:value="${member.memberId}">
 
-                    <div class="modalButtons">
+					<div class="modalButtons">
 
-                        <button type="button"
-                                class="actionButton"
-                                onclick="closeModal()">
-                            キャンセル
-                        </button>
+						<button type="button" class="actionButton" onclick="closeModal()">
+							キャンセル
+						</button>
 
-                        <button type="submit"
-                                class="actionButton">
-                            削除する
-                        </button>
+						<button type="submit" class="actionButton">
+							削除する
+						</button>
 
-                    </div>
+					</div>
 
-                </form>
+				</form>
 
-            </dialog>
+			</dialog>
 
-        </div>
+		</div>
 
-        <div th:if="${member == null}" class="buttonArea">
+		<div th:if="${member == null}" class="buttonArea">
 
-            <a th:href="@{/admin/memberList}"
-               class="backButton">会員一覧に戻る</a>
+			<a th:href="@{/admin/memberList}" class="backButton">会員一覧に戻る</a>
 
-        </div>
+		</div>
 
-    </main>
+	</main>
 
-    <script>
+	<script>
 
-        function openModal() {
-            document.getElementById("deleteModal").showModal();
-        }
+		function openModal() {
+			document.getElementById("deleteModal").showModal();
+		}
 
-        function closeModal() {
-            document.getElementById("deleteModal").close();
-        }
+		function closeModal() {
+			document.getElementById("deleteModal").close();
+		}
 
-    </script>
+	</script>
 
 </body>
 

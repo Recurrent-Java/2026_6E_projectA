@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class AuthController {
     
-    @GetMapping("/logins")
+    @GetMapping("/login")
     public String login() {
         return "login";
     }
