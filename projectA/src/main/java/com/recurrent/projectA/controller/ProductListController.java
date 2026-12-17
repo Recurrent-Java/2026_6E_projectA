@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.recurrent.projectA.entity.Ingredient;
 import com.recurrent.projectA.entity.IngredientAllergen;
@@ -42,8 +43,10 @@ public class ProductListController {
     /**
      * 商品一覧画面
      */
-    @GetMapping("/products")
-    public String productList(Model model) {
+	@GetMapping("/products")
+	public String productList(
+	        @RequestParam(required = false) String set,
+	        Model model) {
 
         // =========================
         // Step 1：スープ一覧
@@ -104,6 +107,20 @@ public class ProductListController {
         model.addAttribute(
                 "ingredientAllergenNames",
                 ingredientAllergenNames);
+        
+     // セット商品の初期選択具材
+        List<Integer> presetIngredientIds = List.of();
+
+        if ("standard".equals(set)) {
+            // 定番セット
+            presetIngredientIds = List.of(8, 5, 7, 10, 32, 31, 101);
+
+        } else if ("shrimp".equals(set)) {
+            // 海老セット
+            presetIngredientIds = List.of(104, 22, 101, 5, 8, 7, 11);
+        }
+
+        model.addAttribute("presetIngredientIds", presetIngredientIds);
 
         return "productList";
     }
