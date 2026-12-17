@@ -1,0 +1,212 @@
+<th:block th:fragment="content(editable)">
+
+    <!-- =========================
+         STEP 1 スープ選択
+    ========================== -->
+    <section class="step-section">
+
+        <div class="step-heading">
+            <strong>Step 1</strong>
+            <span>おすきなスープを選んでください</span>
+        </div>
+
+        <div class="soup-list">
+
+            <div class="soup-item"
+                 th:each="soup, stat : ${soupList}">
+
+                <!-- ログイン時：選択可能 -->
+                <label th:if="${editable}" class="soup-name">
+
+                    <input type="radio"
+                           name="soupId"
+                           th:value="${soup.soupId}"
+                           th:checked="${stat.first}">
+
+                    <span th:text="${soup.soupName}"></span>
+
+                </label>
+
+                <!-- 未ログイン時：名前のみ -->
+                <span th:unless="${editable}"
+                      th:text="${soup.soupName}">
+                </span>
+
+                <img th:src="@{/images/products/{file}(file=${soup.imageFileName})}"
+                     th:alt="${soup.soupName}">
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =========================
+         STEP 2 辛さ選択
+    ========================== -->
+    <section class="step-section">
+
+        <div class="step-heading">
+            <strong>Step 2</strong>
+            <span>辛さを選んでください</span>
+        </div>
+
+        <div class="spice-message">
+            <span>辛さが苦手な方はちょい辛がおすすめ！</span>
+            <span>辛さが得意な方は大辛がおすすめ！</span>
+        </div>
+
+        <div class="spice-list">
+
+            <div class="spice-item"
+                 th:each="spice : ${spiceList}">
+
+                <!-- ログイン時 -->
+                <label th:if="${editable}">
+
+                    <input type="radio"
+                           name="spicyLevel"
+                           th:value="${spice.level}"
+                           th:checked="${spice.level == 0}">
+
+                    <span th:text="${spice.name}"></span>
+
+                </label>
+
+                <!-- 未ログイン時 -->
+                <span th:unless="${editable}"
+                      th:text="${spice.name}">
+                </span>
+
+                <th:block th:each="i : ${#numbers.sequence(1, 5)}">
+
+                    <img th:if="${i <= spice.level}"
+                         th:src="@{/images/tougarasi.png}"
+                         alt="唐辛子"
+                         class="chili">
+
+                </th:block>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =========================
+         STEP 3 麺・具材選択
+    ========================== -->
+    <section class="step-section ingredient-section">
+
+        <div class="step-heading">
+            <strong>Step 3</strong>
+            <span>具材を選んでください</span>
+        </div>
+
+
+        <!-- 麺カテゴリ -->
+        <div class="ingredient-category">
+
+            <h3>麺</h3>
+
+            <div class="row row-cols-2 row-cols-md-4 ingredient-list">
+
+                <div class="col"
+                     th:each="ingredient : ${noodleList}">
+
+                    <div class="ingredient-item">
+
+                        <img th:src="@{/images/products/{file}(file=${ingredient.imageFileName})}"
+                             th:alt="${ingredient.ingredientName}">
+
+                        <p th:text="${ingredient.ingredientName}"></p>
+
+                        <p th:text="${ingredient.unitPrice + '円'}"
+                           class="ingredient-item-price">
+                        </p>
+
+                        <!-- ログイン時のみ数量変更 -->
+                        <div th:if="${editable}"
+                             class="quantity-control">
+
+                            <button type="button"
+                                    class="quantity-minus">-</button>
+
+                            <input type="number"
+                                   th:name="'ingredientQuantities[' + ${ingredient.ingredientId} + ']'"
+                                   value="0"
+                                   min="0"
+                                   readonly>
+
+                            <button type="button"
+                                    class="quantity-plus">+</button>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- 具材カテゴリ -->
+        <div class="ingredient-category">
+
+            <h3>具材</h3>
+
+            <div class="row row-cols-2 row-cols-md-4 ingredient-list">
+
+                <div class="col"
+                     th:each="ingredient : ${ingredientList}">
+
+                    <div class="ingredient-item">
+
+                        <img th:src="@{/images/products/{file}(file=${ingredient.imageFileName})}"
+                             th:alt="${ingredient.ingredientName}">
+
+                        <p th:text="${ingredient.ingredientName}"></p>
+
+                        <p th:text="${ingredient.unitPrice + '円'}"
+                           class="ingredient-item-price">
+                        </p>
+
+                        <!-- ログイン時のみ数量変更 -->
+                        <div th:if="${editable}"
+                             class="quantity-control">
+
+                            <button type="button"
+                                    class="quantity-minus">-</button>
+
+                            <input type="number"
+                                   th:name="'ingredientQuantities[' + ${ingredient.ingredientId} + ']'"
+                                   value="0"
+                                   min="0"
+                                   readonly>
+
+                            <button type="button"
+                                    class="quantity-plus">+</button>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ログイン時のみカートボタン表示 -->
+        <div th:if="${editable}" class="cart-buttons">
+
+            <button type="submit" class="btn btn-danger">
+                カートに入れる
+            </button>
+
+            <a th:href="@{/cart}" class="btn btn-outline-danger">
+                カートを見る
+            </a>
+
+        </div>
+
+    </section>
+
+</th:block>

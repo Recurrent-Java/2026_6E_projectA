@@ -38,7 +38,12 @@
 	<!-- ヘッダー -->
 	<div th:fragment="header" th:remove="tag">
 
+
 		<header class="site-header">
+	                    <a th:href="@{/logins}" class="header-menu-item">
+	                        <img th:src="@{/images/login.png}" alt="ログイン">
+	                    </a>
+
 
 			<div class="container header-inner">
 

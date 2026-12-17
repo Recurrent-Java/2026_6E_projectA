@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<!-- 共通META -->
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+
+	<title>商品一覧・麻辣湯カスタマイズ</title>
+
+	<!-- 共通CSS（Bootstrap含む） -->
+	<th:block th:replace="~{fragment :: styles}"></th:block>
+
+	<!-- 商品一覧専用CSS -->
+	<link rel="stylesheet" th:href="@{/css/productList.css}">
+</head>
+
+<body>
+
+	<!-- ヘッダー -->
+	<div th:replace="~{fragment :: header}"></div>
+
+	<!-- ナビゲーション -->
+	<div th:replace="~{fragment :: nav}"></div>
+
+
+	<!-- メインコンテンツ -->
+
+	<main class="product-page container">
+
+	    <!-- ログイン時：カスタマイズフォーム -->
+	    <form th:if="${isLoggedIn}"
+	          id="customOrderForm"
+	          th:action="@{/cart/add}"
+	          method="post">
+
+	        <th:block th:replace="~{productListContent :: content(true)}">
+	        </th:block>
+
+	    </form>
+
+	    <!-- 未ログイン時：商品一覧のみ -->
+	    <div th:unless="${isLoggedIn}">
+
+	        <th:block th:replace="~{productListContent :: content(false)}">
+	        </th:block>
+
+	    </div>
+
+	</main>
+
+
+
+	<!-- フッター -->
+	<div th:replace="~{fragment :: footer}"></div>
+
+	<!-- 共通JavaScript -->
+	<div th:replace="~{fragment :: scripts}"></div>
+
+	<!-- Bootstrap JavaScript -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+	<!-- 商品一覧JavaScript -->
+	<script th:src="@{/js/productList.js}"></script>
+
+</body>
+
+</html>
