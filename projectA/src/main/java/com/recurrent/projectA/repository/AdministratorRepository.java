@@ -7,10 +7,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.recurrent.projectA.entity.Administrator;
 
 public interface AdministratorRepository
-        extends JpaRepository<Administrator, Integer> {
+		extends JpaRepository<Administrator, Integer> {
 
-    Optional<Administrator> findByEmail(String email);
+	Optional<Administrator> findByEmail(String email);
 
-    boolean existsByEmail(String email);
+	boolean existsByEmail(String email);
 
 }

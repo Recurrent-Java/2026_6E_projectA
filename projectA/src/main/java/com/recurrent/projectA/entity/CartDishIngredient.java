@@ -23,34 +23,34 @@ import lombok.Setter;
 @Setter
 public class CartDishIngredient {
 
-    // カート料理食材ID
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "cart_dish_ingredient_id")
-    private Integer cartDishIngredientId;
+	// カート料理食材ID
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "cart_dish_ingredient_id")
+	private Integer cartDishIngredientId;
 
-    // カート料理ID
-    @ManyToOne
-    @JoinColumn(name = "cart_dish_id")
-    private CartDish cartDish;
+	// カート料理ID
+	@ManyToOne
+	@JoinColumn(name = "cart_dish_id")
+	private CartDish cartDish;
 
-    // 食材ID
-    @ManyToOne
-    @JoinColumn(name = "ingredient_id")
-    private Ingredient ingredient;
+	// 食材ID
+	@ManyToOne
+	@JoinColumn(name = "ingredient_id")
+	private Ingredient ingredient;
 
-    // 数量
-    private Integer quantity;
+	// 数量
+	private Integer quantity;
 
-    // 単価
-    @Column(name = "unit_price")
-    private Integer unitPrice;
+	// 単価
+	@Column(name = "unit_price")
+	private Integer unitPrice;
 
-    // 作成日時
-    @Column(name = "created_at", insertable = false, updatable = false)
-    private LocalDateTime createdAt;
+	// 作成日時
+	@Column(name = "created_at", insertable = false, updatable = false)
+	private LocalDateTime createdAt;
 
-    // 更新日時
-    @Column(name = "updated_at", insertable = false, updatable = false)
-    private LocalDateTime updatedAt;
+	// 更新日時
+	@Column(name = "updated_at", insertable = false, updatable = false)
+	private LocalDateTime updatedAt;
 }

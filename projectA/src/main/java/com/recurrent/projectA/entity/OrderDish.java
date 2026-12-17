@@ -23,45 +23,45 @@ import lombok.Setter;
 @Setter
 public class OrderDish {
 
-    // 注文料理ID
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "order_dish_id")
-    private Integer orderDishId;
+	// 注文料理ID
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "order_dish_id")
+	private Integer orderDishId;
 
-    // 注文ID
-    @ManyToOne
-    @JoinColumn(name = "order_id")
-    private Order order;
+	// 注文ID
+	@ManyToOne
+	@JoinColumn(name = "order_id")
+	private Order order;
 
-    // スープID
-    @ManyToOne
-    @JoinColumn(name = "soup_id")
-    private Soup soup;
+	// スープID
+	@ManyToOne
+	@JoinColumn(name = "soup_id")
+	private Soup soup;
 
-    // スープ名
-    @Column(name = "soup_name")
-    private String soupName;
+	// スープ名
+	@Column(name = "soup_name")
+	private String soupName;
 
-    // 辛さレベル
-    @Column(name = "spicy_level")
-    private Integer spicyLevel;
+	// 辛さレベル
+	@Column(name = "spicy_level")
+	private Integer spicyLevel;
 
-    // 単価
-    @Column(name = "total_price")
-    private Integer totalPrice;
+	// 単価
+	@Column(name = "total_price")
+	private Integer totalPrice;
 
-    // 数量
-    private Integer quantity;
+	// 数量
+	private Integer quantity;
 
-    // 小計金額
-    private Integer subtotal;
+	// 小計金額
+	private Integer subtotal;
 
-    // 作成日時
-    @Column(name = "created_at", insertable = false, updatable = false)
-    private LocalDateTime createdAt;
+	// 作成日時
+	@Column(name = "created_at", insertable = false, updatable = false)
+	private LocalDateTime createdAt;
 
-    // 更新日時
-    @Column(name = "updated_at", insertable = false, updatable = false)
-    private LocalDateTime updatedAt;
+	// 更新日時
+	@Column(name = "updated_at", insertable = false, updatable = false)
+	private LocalDateTime updatedAt;
 }

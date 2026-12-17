@@ -21,44 +21,44 @@ import lombok.Setter;
 @Setter
 public class User {
 
-    // ユーザーID
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "user_id")
-    private Integer userId;
+	// ユーザーID
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "user_id")
+	private Integer userId;
 
-    // ユーザー名
-    @Column(name = "user_name")
-    private String userName;
+	// ユーザー名
+	@Column(name = "user_name")
+	private String userName;
 
-    // メール
-    private String email;
+	// メール
+	private String email;
 
-    // パスワード
-    private String password;
+	// パスワード
+	private String password;
 
-    // 郵便番号
-    @Column(name = "postal_code")
-    private String postalCode;
+	// 郵便番号
+	@Column(name = "postal_code")
+	private String postalCode;
 
-    // 都道府県
-    private String prefecture;
+	// 都道府県
+	private String prefecture;
 
-    // 市町村
-    private String city;
+	// 市町村
+	private String city;
 
-    // 番地・建物名・部屋番号
-    @Column(name = "address_line")
-    private String addressLine;
+	// 番地・建物名・部屋番号
+	@Column(name = "address_line")
+	private String addressLine;
 
-    // 電話番号
-    private String phone;
+	// 電話番号
+	private String phone;
 
-    // 作成日時
-    @Column(name = "created_at", insertable = false, updatable = false)
-    private LocalDateTime createdAt;
+	// 作成日時
+	@Column(name = "created_at", insertable = false, updatable = false)
+	private LocalDateTime createdAt;
 
-    // 更新日時
-    @Column(name = "updated_at", insertable = false, updatable = false)
-    private LocalDateTime updatedAt;
+	// 更新日時
+	@Column(name = "updated_at", insertable = false, updatable = false)
+	private LocalDateTime updatedAt;
 }
