@@ -4,12 +4,13 @@
 
 /* メインエリア */
 .error-page {
-    padding: 24px;
-}
+		width: 100%;
+		max-width: 1120px;
+		margin: 20px auto 60px;}
 
 /* エラー画面の背景 */
 .error-area {
-    max-width: 1160px;
+    max-width: 1120px;
     margin: 0 auto;
     background-color: var(--bg-base2);
     border-radius: 20px;

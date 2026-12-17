@@ -2,185 +2,175 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <th:block th:replace="~{fragment :: meta}"></th:block>
-    <title>退会画面 | いただき麻辣湯</title>
-    <th:block th:replace="~{fragment :: styles}"></th:block>
-    <link rel="stylesheet" th:href="@{/css/cancelMembership.css}">
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+	<title>退会画面 | いただき麻辣湯</title>
+	<th:block th:replace="~{fragment :: styles}"></th:block>
+	<link rel="stylesheet" th:href="@{/css/cancelMembership.css}">
 </head>
 
 <body>
 
-    <!-- 共通ヘッダー -->
-    <div th:replace="~{fragment :: header}"></div>
+	<!-- 共通ヘッダー -->
+	<div th:replace="~{fragment :: header}"></div>
 
-    <main class="cancelMembership-main">
+	<main class="cancelMembership-main">
 
-        <div class="cancelMembership-container">
+		<div class="cancelMembership-container">
 
-            <h1 class="cancelMembership-title">会員退会</h1>
+			<h1 class="page-title">会員退会</h1>
 
-            <!-- 退会の注意事項 -->
-            <div class="cancelMembership-warning">
+			<div class="payment-content">
 
-                <div class="cancelMembership-warningIcon">
-                    !
-                </div>
+				<!-- 退会の注意事項 -->
+				<div class="cancelMembership-warning">
 
-                <div class="cancelMembership-warningText">
+					<div class="cancelMembership-warningIcon">
+						!
+					</div>
 
-                    <h2>本当に退会しますか？</h2>
+					<div class="cancelMembership-warningText">
 
-                    <p>退会すると、以下の内容が利用できなくなります。</p>
+						<h2>本当に退会しますか？</h2>
 
-                    <ul>
-                        <li>会員登録の閲覧・変更</li>
-                        <li>注文履歴の確認</li>
-                        <li>お気に入り商品の保存</li>
-                    </ul>
+						<p>退会すると、以下の内容が利用できなくなります。</p>
 
-                </div>
+						<ul>
+							<li>会員登録の閲覧・変更</li>
+							<li>注文履歴の確認</li>
+							<li>お気に入り商品の保存</li>
+						</ul>
 
-            </div>
+					</div>
 
-            <!-- 区切り線 -->
-            <hr class="cancelMembership-line">
+				</div>
 
-            <form id="cancelMembership-form">
+				<!-- 区切り線 -->
+				<hr class="cancelMembership-line">
 
-                <!-- 退会理由 -->
-                <div class="cancelMembership-reason">
+				<form id="cancelMembership-form">
 
-                    <label for="cancelReason">
-                        退会理由（任意）
-                    </label>
+					<!-- 退会理由 -->
+					<div class="cancelMembership-reason">
 
-                    <select id="cancelReason" name="cancelReason">
-                        <option value="">選択してください</option>
-                        <option value="frequency">利用する機会が少ないため</option>
-                        <option value="price">価格が合わないため</option>
-                        <option value="product">希望する商品がないため</option>
-                        <option value="service">サービスに満足できなかったため</option>
-                        <option value="other">その他</option>
-                    </select>
+						<label for="cancelReason">
+							退会理由（任意）
+						</label>
 
-                </div>
+						<select id="cancelReason" name="cancelReason">
+							<option value="">選択してください</option>
+							<option value="frequency">利用する機会が少ないため</option>
+							<option value="price">価格が合わないため</option>
+							<option value="product">希望する商品がないため</option>
+							<option value="service">サービスに満足できなかったため</option>
+							<option value="other">その他</option>
+						</select>
 
-                <!-- 同意チェック -->
-                <label class="cancelMembership-agreement">
+					</div>
 
-                    <input type="checkbox"
-                           name="agreement"
-                           required>
+					<!-- 同意チェック -->
+					<label class="cancelMembership-agreement">
 
-                    <span>
-                        上記の内容を理解し、退会することに同意します。
-                    </span>
+						<input type="checkbox" name="agreement" required>
 
-                </label>
+						<span>
+							上記の内容を理解し、退会することに同意します。
+						</span>
 
-                <!-- ボタン -->
-                <div class="cancelMembership-buttons">
+					</label>
 
-                    <a th:href="@{/mypage}"
-                       class="cancelMembership-back">
-                        キャンセル
-                    </a>
+					<!-- ボタン -->
+					<div class="cancelMembership-buttons">
 
-                    <button type="submit"
-                            class="cancelMembership-submit">
-                        退会する
-                    </button>
+						<a th:href="@{/mypage}" class="cancelMembership-back">
+							キャンセル
+						</a>
 
-                </div>
+						<button type="submit" class="cancelMembership-submit">
+							退会する
+						</button>
 
-            </form>
+					</div>
 
-            <!-- まーたん -->
-            <img th:src="@{/images/cancel-mascot.png}"
-                 alt="泣いているまーたん"
-                 class="cancelMembership-mascot">
+				</form>
+			</div>
 
-        </div>
+			<!-- まーたん -->
+			<img th:src="@{/images/cancel-mascot.png}" alt="泣いているまーたん" class="cancelMembership-mascot">
 
-    </main>
+		</div>
+
+	</main>
 	<!-- 退会確認モーダル -->
-	<div id="cancelMembership-modal"
-	     class="cancelMembership-modal"
-	     hidden>
+	<div id="cancelMembership-modal" class="cancelMembership-modal" hidden>
 
-	    <div class="cancelMembership-modalContent"
-	         role="dialog"
-	         aria-modal="true"
-	         aria-labelledby="cancelMembership-modalTitle">
+		<div class="cancelMembership-modalContent" role="dialog" aria-modal="true"
+			aria-labelledby="cancelMembership-modalTitle">
 
-	        <h2 id="cancelMembership-modalTitle">
-	            本当に退会しますか？
-	        </h2>
+			<h2 id="cancelMembership-modalTitle">
+				本当に退会しますか？
+			</h2>
 
-	        <h3>アカウントを削除しますか？</h3>
+			<h3>アカウントを削除しますか？</h3>
 
-	        <p>この操作は取り消しできません。</p>
+			<p>この操作は取り消しできません。</p>
 
-	        <div class="cancelMembership-modalButtons">
+			<div class="cancelMembership-modalButtons">
 
-	            <button type="button"
-	                    id="cancelMembership-modalClose"
-	                    class="cancelMembership-modalBack">
-	                キャンセル
-	            </button>
+				<button type="button" id="cancelMembership-modalClose" class="cancelMembership-modalBack">
+					キャンセル
+				</button>
 
-	            <button type="button"
-	                    id="cancelMembership-modalConfirm"
-	                    class="cancelMembership-modalSubmit">
-	                退会する
-	            </button>
+				<button type="button" id="cancelMembership-modalConfirm" class="cancelMembership-modalSubmit">
+					退会する
+				</button>
 
-	        </div>
+			</div>
 
-	    </div>
+		</div>
 
 	</div>
-    <!-- 共通フッター -->
-    <div th:replace="~{fragment :: footer}"></div>
+	<!-- 共通フッター -->
+	<div th:replace="~{fragment :: footer}"></div>
 
-    <div th:replace="~{fragment :: scripts}"></div>
+	<div th:replace="~{fragment :: scripts}"></div>
 
 	<script>
-	    const form = document.getElementById("cancelMembership-form");
-	    const modal = document.getElementById("cancelMembership-modal");
-	    const closeButton = document.getElementById("cancelMembership-modalClose");
-	    const confirmButton = document.getElementById("cancelMembership-modalConfirm");
+		const form = document.getElementById("cancelMembership-form");
+		const modal = document.getElementById("cancelMembership-modal");
+		const closeButton = document.getElementById("cancelMembership-modalClose");
+		const confirmButton = document.getElementById("cancelMembership-modalConfirm");
 
-	    // モーダルを閉じる
-	    function closeModal() {
-	        modal.hidden = true;
-	        document.querySelector(".cancelMembership-submit").focus();
-	    }
+		// モーダルを閉じる
+		function closeModal() {
+			modal.hidden = true;
+			document.querySelector(".cancelMembership-submit").focus();
+		}
 
-	    // 退会確認モーダルを表示
-	    form.addEventListener("submit", function(event) {
-	        event.preventDefault();
-	        modal.hidden = false;
-	        closeButton.focus();
-	    });
+		// 退会確認モーダルを表示
+		form.addEventListener("submit", function (event) {
+			event.preventDefault();
+			modal.hidden = false;
+			closeButton.focus();
+		});
 
-	    // キャンセル
-	    closeButton.addEventListener("click", function() {
-	        closeModal();
-	    });
+		// キャンセル
+		closeButton.addEventListener("click", function () {
+			closeModal();
+		});
 
-	    // 退会確定
-	    confirmButton.addEventListener("click", function() {
-	        closeModal();
-	        alert("退会処理は現在準備中です。");
-	    });
+		// 退会確定
+		confirmButton.addEventListener("click", function () {
+			closeModal();
+			alert("退会処理は現在準備中です。");
+		});
 
-	    // Escキーで閉じる
-	    document.addEventListener("keydown", function(event) {
-	        if (event.key === "Escape" && !modal.hidden) {
-	            closeModal();
-	        }
-	    });
+		// Escキーで閉じる
+		document.addEventListener("keydown", function (event) {
+			if (event.key === "Escape" && !modal.hidden) {
+				closeModal();
+			}
+		});
 	</script>
 </body>
+
 </html>

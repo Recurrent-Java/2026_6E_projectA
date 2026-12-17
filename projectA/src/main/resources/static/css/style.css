@@ -61,6 +61,15 @@ img {
     padding-bottom: 10px;
 }
 
+.site-header .header-inner {
+    width: 100%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px 24px;
+    box-sizing: border-box;
+}
+
 .site-logo {
     display: block;
 }
@@ -109,6 +118,7 @@ img {
     top: 0;
     z-index: 1020;
 }
+
 
 .site-nav .navbar-nav {
     gap: 30px;
@@ -505,12 +515,35 @@ a {
 	}
 }
 
+
+
+
 /* 各ページ共通の見出し */
 .page-title {
     color: var(--text-heading);
     font-size: 28px;
     font-weight: 700;
     text-align: center;
-    margin: 0 0 40px;
+    margin: 0 0 20px;
     padding-top: 20px;
+}
+
+/* ログアウトボタン */
+.header-logout {
+    margin: 0;
+}
+
+.logout-button {
+    background-color: transparent;
+    border: 1px solid var(--text-base);
+    color: var(--text-base);
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background-color: var(--text-base);
+    color: #fff;
 }
