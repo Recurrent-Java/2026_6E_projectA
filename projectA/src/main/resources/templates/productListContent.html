@@ -1,212 +1,247 @@
-<th:block th:fragment="content(editable)">
+<th:block th:fragment="content">
 
-    <!-- =========================
+	<!-- =========================
          STEP 1 スープ選択
     ========================== -->
-    <section class="step-section">
+	<section class="step-section">
 
-        <div class="step-heading">
-            <strong>Step 1</strong>
-            <span>おすきなスープを選んでください</span>
-        </div>
+		<div class="step-heading">
+			<strong>Step 1</strong>
+			<span>おすきなスープを選んでください</span>
+		</div>
 
-        <div class="soup-list">
+		<div class="soup-list">
 
-            <div class="soup-item"
-                 th:each="soup, stat : ${soupList}">
+			<div class="soup-item" th:each="soup : ${soupList}">
 
-                <!-- ログイン時：選択可能 -->
-                <label th:if="${editable}" class="soup-name">
+				<!-- スープ選択 -->
+				<label class="soup-name">
 
-                    <input type="radio"
-                           name="soupId"
-                           th:value="${soup.soupId}"
-                           th:checked="${stat.first}">
+					<input type="radio" name="soupId" th:value="${soup.soupId}" th:checked="${soupStat.first}">
 
-                    <span th:text="${soup.soupName}"></span>
+					<span th:text="${soup.soupName}"></span>
 
-                </label>
+				</label>
 
-                <!-- 未ログイン時：名前のみ -->
-                <span th:unless="${editable}"
-                      th:text="${soup.soupName}">
-                </span>
+				<!-- スープ画像 -->
+				<button type="button" class="product-image-button detail-trigger" th:attr="
+                            data-name=${soup.soupName},
+                            data-image=@{/images/products/{file}(file=${soup.imageFileName})},
+                            data-comment=${soup.comment},
+                            data-price='',
+                            data-allergens=${soupAllergenNames[soup.soupId]}">
 
-                <img th:src="@{/images/products/{file}(file=${soup.imageFileName})}"
-                     th:alt="${soup.soupName}">
+					<img th:src="@{/images/products/{file}(file=${soup.imageFileName})}" th:alt="${soup.soupName}">
 
-            </div>
+				</button>
 
-        </div>
-    </section>
+			</div>
+
+		</div>
+
+	</section>
 
 
-    <!-- =========================
+	<!-- =========================
          STEP 2 辛さ選択
     ========================== -->
-    <section class="step-section">
+	<section class="step-section">
 
-        <div class="step-heading">
-            <strong>Step 2</strong>
-            <span>辛さを選んでください</span>
-        </div>
+		<div class="step-heading">
+			<strong>Step 2</strong>
+			<span>辛さを選んでください</span>
+		</div>
 
-        <div class="spice-message">
-            <span>辛さが苦手な方はちょい辛がおすすめ！</span>
-            <span>辛さが得意な方は大辛がおすすめ！</span>
-        </div>
+		<div class="spice-message">
+			<span>辛さが苦手な方はちょい辛がおすすめ！</span>
+		</div>
 
-        <div class="spice-list">
+		<div class="spice-options">
 
-            <div class="spice-item"
-                 th:each="spice : ${spiceList}">
+			<!-- なし -->
+			<label class="spice-option">
+				<input type="radio" name="spicyLevel" value="0">
 
-                <!-- ログイン時 -->
-                <label th:if="${editable}">
+				<span class="spice-icons">
 
-                    <input type="radio"
-                           name="spicyLevel"
-                           th:value="${spice.level}"
-                           th:checked="${spice.level == 0}">
+				</span>
 
-                    <span th:text="${spice.name}"></span>
+				<span>なし</span>
+			</label>
 
-                </label>
+			<!-- ちょい辛 -->
+			<label class="spice-option">
+				<input type="radio" name="spicyLevel" value="1">
 
-                <!-- 未ログイン時 -->
-                <span th:unless="${editable}"
-                      th:text="${spice.name}">
-                </span>
+				<span class="spice-icons">
+					<img th:src="@{/images/tougarasi.png}" alt="唐辛子">
+				</span>
 
-                <th:block th:each="i : ${#numbers.sequence(1, 5)}">
+				<span>ちょい辛</span>
+			</label>
 
-                    <img th:if="${i <= spice.level}"
-                         th:src="@{/images/tougarasi.png}"
-                         alt="唐辛子"
-                         class="chili">
+			<!-- 普通 -->
+			<label class="spice-option">
+				<input type="radio" name="spicyLevel" value="2">
 
-                </th:block>
+				<span class="spice-icons">
+					<img th:src="@{/images/tougarasi.png}" alt="唐辛子">
+					<img th:src="@{/images/tougarasi.png}" alt="唐辛子">
+				</span>
 
-            </div>
+				<span>小辛</span>
+			</label>
 
-        </div>
-    </section>
+			<!-- 中辛 -->
+			<label class="spice-option">
+				<input type="radio" name="spicyLevel" value="3">
+
+				<span class="spice-icons">
+					<img th:src="@{/images/tougarasi.png}" alt="唐辛子">
+					<img th:src="@{/images/tougarasi.png}" alt="唐辛子">
+					<img th:src="@{/images/tougarasi.png}" alt="唐辛子">
+				</span>
+
+				<span>中辛</span>
+			</label>
+
+			<!-- 大辛 -->
+			<label class="spice-option">
+				<input type="radio" name="spicyLevel" value="4">
+
+				<span class="spice-icons">
+					<img th:src="@{/images/tougarasi.png}" alt="唐辛子">
+					<img th:src="@{/images/tougarasi.png}" alt="唐辛子">
+					<img th:src="@{/images/tougarasi.png}" alt="唐辛子">
+					<img th:src="@{/images/tougarasi.png}" alt="唐辛子">
+				</span>
+
+				<span>激辛</span>
+			</label>
+
+			<!-- 激辛 -->
+			<label class="spice-option">
+				<input type="radio" name="spicyLevel" value="5">
+
+				<span class="spice-icons">
+					<img th:src="@{/images/tougarasi.png}" alt="唐辛子">
+					<img th:src="@{/images/tougarasi.png}" alt="唐辛子">
+					<img th:src="@{/images/tougarasi.png}" alt="唐辛子">
+					<img th:src="@{/images/tougarasi.png}" alt="唐辛子">
+					<img th:src="@{/images/tougarasi.png}" alt="唐辛子">
+				</span>
+
+				<span>激辛</span>
+			</label>
+
+		</div>
+	</section>
 
 
-    <!-- =========================
+	<!-- =========================
          STEP 3 麺・具材選択
     ========================== -->
-    <section class="step-section ingredient-section">
+	<section class="step-section ingredient-section">
 
-        <div class="step-heading">
-            <strong>Step 3</strong>
-            <span>具材を選んでください</span>
-        </div>
+		<div class="step-heading">
+			<strong>Step 3</strong>
+			<span>麺・具材を選んでください</span>
+		</div>
 
+		<!-- DBのカテゴリを繰り返し表示 -->
+		<div th:each="category : ${categoryList}" class="ingredient-category">
 
-        <!-- 麺カテゴリ -->
-        <div class="ingredient-category">
+			<h3 th:text="${category.ingredientCategoryName}">
+			</h3>
 
-            <h3>麺</h3>
+			<div class="row row-cols-2 row-cols-md-4 ingredient-list">
 
-            <div class="row row-cols-2 row-cols-md-4 ingredient-list">
+				<!-- カテゴリに属する食材 -->
+				<div class="col" th:each="ingredient : ${ingredientsByCategory[category.ingredientCategoryId]}">
 
-                <div class="col"
-                     th:each="ingredient : ${noodleList}">
+					<div class="ingredient-item">
 
-                    <div class="ingredient-item">
+						<!-- 商品画像 -->
+						<button type="button" class="product-image-button detail-trigger" th:attr="
+                                    data-name=${ingredient.ingredientName},
+                                    data-image=@{/images/products/{file}(file=${ingredient.imageFileName})},
+                                    data-comment=${ingredient.comment},
+                                    data-price=${ingredient.unitPrice},
+                                    data-allergens=${ingredientAllergenNames[ingredient.ingredientId]}">
 
-                        <img th:src="@{/images/products/{file}(file=${ingredient.imageFileName})}"
-                             th:alt="${ingredient.ingredientName}">
+							<img th:src="@{/images/products/{file}(file=${ingredient.imageFileName})}"
+								th:alt="${ingredient.ingredientName}">
 
-                        <p th:text="${ingredient.ingredientName}"></p>
+						</button>
 
-                        <p th:text="${ingredient.unitPrice + '円'}"
-                           class="ingredient-item-price">
-                        </p>
+						<!-- 商品名 -->
+						<p class="ingredient-name" th:text="${ingredient.ingredientName}">
+						</p>
 
-                        <!-- ログイン時のみ数量変更 -->
-                        <div th:if="${editable}"
-                             class="quantity-control">
+						<!-- 価格 -->
+						<p class="ingredient-item-price" th:text="${ingredient.unitPrice + '円'}">
+						</p>
 
-                            <button type="button"
-                                    class="quantity-minus">-</button>
+					</div>
 
-                            <input type="number"
-                                   th:name="'ingredientQuantities[' + ${ingredient.ingredientId} + ']'"
-                                   value="0"
-                                   min="0"
-                                   readonly>
+				</div>
 
-                            <button type="button"
-                                    class="quantity-plus">+</button>
+			</div>
 
-                        </div>
+		</div>
 
-                    </div>
-                </div>
-            </div>
-        </div>
-
-
-        <!-- 具材カテゴリ -->
-        <div class="ingredient-category">
-
-            <h3>具材</h3>
-
-            <div class="row row-cols-2 row-cols-md-4 ingredient-list">
-
-                <div class="col"
-                     th:each="ingredient : ${ingredientList}">
-
-                    <div class="ingredient-item">
-
-                        <img th:src="@{/images/products/{file}(file=${ingredient.imageFileName})}"
-                             th:alt="${ingredient.ingredientName}">
-
-                        <p th:text="${ingredient.ingredientName}"></p>
-
-                        <p th:text="${ingredient.unitPrice + '円'}"
-                           class="ingredient-item-price">
-                        </p>
-
-                        <!-- ログイン時のみ数量変更 -->
-                        <div th:if="${editable}"
-                             class="quantity-control">
-
-                            <button type="button"
-                                    class="quantity-minus">-</button>
-
-                            <input type="number"
-                                   th:name="'ingredientQuantities[' + ${ingredient.ingredientId} + ']'"
-                                   value="0"
-                                   min="0"
-                                   readonly>
-
-                            <button type="button"
-                                    class="quantity-plus">+</button>
-
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </div>
+	</section>
 
 
-        <!-- ログイン時のみカートボタン表示 -->
-        <div th:if="${editable}" class="cart-buttons">
+	<!-- =========================
+         商品詳細モーダル
+    ========================== -->
+	<div class="modal fade" id="ingredientDetailModal" tabindex="-1" aria-hidden="true">
 
-            <button type="submit" class="btn btn-danger">
-                カートに入れる
-            </button>
+		<div class="modal-dialog modal-dialog-centered modal-lg">
 
-            <a th:href="@{/cart}" class="btn btn-outline-danger">
-                カートを見る
-            </a>
+			<div class="modal-content">
 
-        </div>
+				<div class="modal-body">
 
-    </section>
+					<div class="ingredient-modal-content">
+
+						<!-- 商品画像 -->
+						<div class="ingredient-modal-image">
+
+							<img id="modalImage" src="" alt="">
+
+							<small>※イメージ画像</small>
+
+						</div>
+
+						<!-- 商品情報 -->
+						<div class="ingredient-modal-info">
+
+							<h3 id="modalName"></h3>
+
+							<p id="modalComment"></p>
+
+							<div class="modal-detail-row">
+								<span>価格</span>
+								<span id="modalPrice"></span>
+							</div>
+
+							<div class="modal-detail-row">
+								<span>アレルギー</span>
+								<span id="modalAllergens"></span>
+							</div>
+
+						</div>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
 
 </th:block>
