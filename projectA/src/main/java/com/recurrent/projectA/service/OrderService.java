@@ -5,12 +5,15 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.recurrent.projectA.dto.DeliveryDto;
 import com.recurrent.projectA.dto.OrderDishDto;
 import com.recurrent.projectA.dto.OrderDishIngredientDto;
 import com.recurrent.projectA.dto.OrderDto;
+import com.recurrent.projectA.entity.Delivery;
 import com.recurrent.projectA.entity.Order;
 import com.recurrent.projectA.entity.OrderDish;
 import com.recurrent.projectA.entity.OrderDishIngredient;
+import com.recurrent.projectA.repository.DeliveryRepository;
 import com.recurrent.projectA.repository.OrderDishIngredientRepository;
 import com.recurrent.projectA.repository.OrderDishRepository;
 import com.recurrent.projectA.repository.OrderRepository;
@@ -21,20 +24,23 @@ public class OrderService {
 	private final OrderRepository orderRepository;
 	private final OrderDishRepository orderDishRepository;
 	private final OrderDishIngredientRepository orderDishIngredientRepository;
+	private final DeliveryRepository deliveryRepository;
 
 	/**
-	 * コンストラクタインジェクション
 	 * @param orderRepository
 	 * @param orderDishRepository
 	 * @param orderDishIngredientRepository
+	 * @param deliveryRepository
 	 */
 	public OrderService(
 			OrderRepository orderRepository,
 			OrderDishRepository orderDishRepository,
-			OrderDishIngredientRepository orderDishIngredientRepository) {
+			OrderDishIngredientRepository orderDishIngredientRepository,
+			DeliveryRepository deliveryRepository) {
 		this.orderRepository = orderRepository;
 		this.orderDishRepository = orderDishRepository;
 		this.orderDishIngredientRepository = orderDishIngredientRepository;
+		this.deliveryRepository = deliveryRepository;
 	}
 
 	/**
@@ -54,7 +60,7 @@ public class OrderService {
 			orderDto.setUserName(order.getUser().getUserName());
 			orderDto.setOrderDate(order.getOrderDateTime());
 			orderDto.setPaymentMethodName(order.getPaymentMethodName());
-			orderDto.setTotaAmount(order.getTotalAmount());
+			orderDto.setTotalAmount(order.getTotalAmount());
 			orderDto.setOrderStatusId(order.getOrderStatus().getOrderStatusId());
 			orderDto.setOrderStatusName(order.getOrderStatus().getOrderStatusName());
 
@@ -99,6 +105,25 @@ public class OrderService {
 			// 注文料理DTOリストを注文DTOに設定
 			orderDto.setOrderDishDtos(orderDishDtos);
 
+			Delivery delivery = deliveryRepository.findByOrder_OrderId(order.getOrderId());
+
+			DeliveryDto deliveryDto = new DeliveryDto();
+
+			deliveryDto.setDeliveryId(delivery.getDeliveryId());
+			deliveryDto.setOrderId(delivery.getOrder().getOrderId());
+			deliveryDto.setDeliveryStatusId(delivery.getDeliveryStatus().getDeliveryStatusId());
+			deliveryDto.setDeliveryStatusName(delivery.getDeliveryStatus().getDeliveryStatusName());
+			deliveryDto.setOrderUserName(delivery.getOrderUserName());
+			deliveryDto.setPostalCode(delivery.getPostalCode());
+			deliveryDto.setPrefecture(delivery.getPrefecture());
+			deliveryDto.setCity(delivery.getCity());
+			deliveryDto.setAddressLine(delivery.getAddressLine());
+			deliveryDto.setPhone(delivery.getPhone());
+			deliveryDto.setDepartureAt(delivery.getDepartureAt());
+			deliveryDto.setCompletedAt(delivery.getCompletedAt());
+
+			orderDto.setDeliveryDto(deliveryDto);
+
 			// 注文DTOをリストに追加
 			orderDtos.add(orderDto);
 		}
@@ -120,7 +145,7 @@ public class OrderService {
 		orderDto.setUserName(order.getUser().getUserName());
 		orderDto.setOrderDate(order.getOrderDateTime());
 		orderDto.setPaymentMethodName(order.getPaymentMethodName());
-		orderDto.setTotaAmount(order.getTotalAmount());
+		orderDto.setTotalAmount(order.getTotalAmount());
 		orderDto.setOrderStatusId(order.getOrderStatus().getOrderStatusId());
 		orderDto.setOrderStatusName(order.getOrderStatus().getOrderStatusName());
 
@@ -161,6 +186,25 @@ public class OrderService {
 
 			// 注文料理DTOをリストに追加
 			orderDishDtos.add(orderDishDto);
+
+			Delivery delivery = deliveryRepository.findByOrder_OrderId(order.getOrderId());
+
+			DeliveryDto deliveryDto = new DeliveryDto();
+
+			deliveryDto.setDeliveryId(delivery.getDeliveryId());
+			deliveryDto.setOrderId(delivery.getOrder().getOrderId());
+			deliveryDto.setDeliveryStatusId(delivery.getDeliveryStatus().getDeliveryStatusId());
+			deliveryDto.setDeliveryStatusName(delivery.getDeliveryStatus().getDeliveryStatusName());
+			deliveryDto.setOrderUserName(delivery.getOrderUserName());
+			deliveryDto.setPostalCode(delivery.getPostalCode());
+			deliveryDto.setPrefecture(delivery.getPrefecture());
+			deliveryDto.setCity(delivery.getCity());
+			deliveryDto.setAddressLine(delivery.getAddressLine());
+			deliveryDto.setPhone(delivery.getPhone());
+			deliveryDto.setDepartureAt(delivery.getDepartureAt());
+			deliveryDto.setCompletedAt(delivery.getCompletedAt());
+
+			orderDto.setDeliveryDto(deliveryDto);
 		}
 		// 注文料理DTOリストを注文DTOに設定
 		orderDto.setOrderDishDtos(orderDishDtos);

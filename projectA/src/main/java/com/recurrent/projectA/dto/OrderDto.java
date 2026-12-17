@@ -21,11 +21,13 @@ public class OrderDto {
     // 支払方法
     private String paymentMethodName;
     // 合計金額
-    private Integer totaAmount;
+    private Integer totalAmount;
     // 注文状況ID
     private Integer orderStatusId;
     // 注文状況名
     private String orderStatusName;
     // 注文料理DTO
     private List<OrderDishDto> orderDishDtos;
+    // 配達DTO
+    private DeliveryDto deliveryDto;
 }
