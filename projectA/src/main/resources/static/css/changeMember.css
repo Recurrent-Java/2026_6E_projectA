@@ -1,0 +1,197 @@
+/* ========================================
+   会員情報の修正画面
+======================================== */
+
+/* メインコンテンツ */
+.changeMember-page {
+    width: 90%;
+    max-width: 1100px;
+    margin: 20px auto 30px;
+    color: var(--text-base);
+}
+
+/* 背景コンテナ */
+.changeMember-container {
+    width: 100%;
+    padding: 35px 40px 20px;
+    background-color: var(--bg-base2);
+    border-radius: 20px;
+}
+
+/* 見出し */
+.changeMember-heading {
+    margin: 0 0 40px;
+    color: var(--text-heading);
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* 説明文 */
+.changeMember-description {
+    margin: 0 0 20px;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* ========================================
+   入力フォーム
+======================================== */
+
+.changeMember-form {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: var(--bg-base1);
+    border: 1px solid var(--border-gold);
+    border-radius: 10px;
+}
+
+/* 入力欄を2列にする */
+.changeMember-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 12px;
+}
+
+/* 入力項目 */
+.changeMember-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* 項目名 */
+.changeMember-field label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--text-heading);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* 必須マーク */
+.changeMember-required {
+    display: inline-block;
+    min-width: 68px;
+    padding: 2px 12px;
+    background-color: var(--bg-accent-pink);
+    color: var(--text-caution);
+    border: 1px solid var(--border-pink);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 400;
+    text-align: center;
+}
+
+/* 入力欄 */
+.changeMember-field input {
+    width: 100%;
+    height: 38px;
+    padding: 6px 12px;
+    background-color: var(--bg-base1);
+    color: var(--text-base);
+    border: 1px solid var(--border-gold);
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* 入力欄を選択したとき */
+.changeMember-field input:focus {
+    outline: none;
+    border-color: var(--bg-header-tab);
+}
+
+/* 番地・建物名を横幅いっぱいにする */
+.changeMember-fullWidth {
+    grid-column: 1 / -1;
+}
+
+/* ========================================
+   注意事項
+======================================== */
+
+.changeMember-notice {
+    margin-top: 30px;
+    padding: 10px 15px;
+    background-color: var(--bg-accent-pink);
+    border-radius: 8px;
+}
+
+/* 注意事項の見出し */
+.changeMember-notice h2 {
+    margin: 0 0 5px;
+    color: var(--text-caution);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* 注意事項の本文 */
+.changeMember-notice p {
+    margin: 0;
+    color: var(--text-base);
+    font-size: 14px;
+}
+
+/* ========================================
+   ボタン
+======================================== */
+
+.changeMember-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 24px;
+}
+
+/* ボタン共通 */
+.changeMember-cancel,
+.changeMember-save {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 240px;
+    min-height: 38px;
+    padding: 8px 16px;
+    border: 1px solid var(--bg-header-tab);
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: default;
+}
+
+/* 変更をやめるボタン */
+.changeMember-cancel {
+    background-color: var(--bg-base1);
+    color: var(--text-heading);
+}
+
+/* 保存ボタン */
+.changeMember-save {
+    background-color: var(--bg-header-tab);
+    color: #FFFFFF;
+}
+
+/* ========================================
+   装飾
+======================================== */
+
+.changeMember-decoration {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    max-width: 860px;
+    margin: 24px auto 0;
+}
+
+/* まーたん */
+.changeMember-mascot {
+    width: 130px;
+    height: auto;
+    object-fit: contain;
+}

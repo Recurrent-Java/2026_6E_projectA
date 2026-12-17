@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title>会員一覧</title>
@@ -18,7 +19,9 @@
         <a th:href="@{/admin/productList}">商品一覧</a>
         <a th:href="@{/admin/register}">管理者登録</a>
         <a th:href="@{/admin/orderList}">直近の注文履歴</a>
-        <a th:href="@{/admin/login}">ログアウト</a>
+		<form th:action="@{/logout}" method="post" class="logoutForm">
+		    <button type="submit" class="logoutButton">ログアウト</button>
+		</form>
     </nav>
 
     <main>
@@ -26,6 +29,7 @@
         <h2>会員一覧</h2>
 
         <table class="memberTable">
+
             <thead>
                 <tr>
                     <th>会員ID</th>
@@ -37,47 +41,37 @@
             </thead>
 
             <tbody>
-                <tr>
-                    <td>01</td>
-                    <td>田中太郎</td>
-                    <td>tanaka@example.com</td>
-                    <td>2026/06/01</td>
+
+                <tr th:each="member : ${memberList}">
+
+                    <td th:text="${member.memberId}"></td>
+
+                    <td th:text="${member.name}"></td>
+
+                    <td th:text="${member.email}"></td>
+
+                    <td>未設定</td>
+
                     <td>
-                        <a th:href="@{/admin/memberDetail}"
-                           class="editButton">詳細</a>
+						<a th:href="@{/admin/memberDetail/{id}(id=${member.memberId})}"
+						   class="editButton">詳細</a>
                     </td>
+
                 </tr>
 
-                <tr>
-                    <td>02</td>
-                    <td>山田花子</td>
-                    <td>yamada@example.com</td>
-                    <td>2026/06/02</td>
-                    <td>
-                        <a th:href="@{/admin/memberDetail}"
-                           class="editButton">詳細</a>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>03</td>
-                    <td>佐藤次郎</td>
-                    <td>sato@example.com</td>
-                    <td>2026/06/03</td>
-                    <td>
-                        <a th:href="@{/admin/memberDetail}"
-                           class="editButton">詳細</a>
-                    </td>
-                </tr>
             </tbody>
+
         </table>
 
         <div class="listBottom">
+
             <a th:href="@{/admin/home}"
                class="backButton">戻る</a>
+
         </div>
 
     </main>
 
 </body>
+
 </html>

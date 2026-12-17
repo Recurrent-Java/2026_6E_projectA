@@ -1,4 +1,5 @@
 @charset "UTF-8";
+
 /* ==========================
    全画面共通
 ========================== */
@@ -54,6 +55,7 @@ nav {
 
 nav a {
     flex: 1;
+    min-width: 0;
     text-align: center;
     padding: 15px 0;
     color: white;
@@ -73,6 +75,35 @@ nav a:hover {
 
 nav a.active {
     background-color: #00B8D4;
+}
+
+/* ログアウトフォーム */
+
+nav .logoutForm {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav .logoutButton {
+    width: 100%;
+    padding: 15px 0;
+    margin: 0;
+    background-color: #AD3D38;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+    border-radius: 0;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+nav .logoutButton:hover {
+    background-color: #801510;
 }
 
 /* ==========================
@@ -501,7 +532,10 @@ dialog p {
     font-size: 14px;
 }
 
-/* エラーメッセージ */
+/* ==========================
+   メッセージ表示
+========================== */
+
 .errorMessage {
     color: #D32F2F;
     font-weight: bold;
@@ -509,7 +543,6 @@ dialog p {
     margin: 20px 0;
 }
 
-/* 処理確認メッセージ */
 .successMessage {
     color: #27816D;
     font-weight: bold;

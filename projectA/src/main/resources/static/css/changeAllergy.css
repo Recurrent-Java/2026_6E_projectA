@@ -1,0 +1,191 @@
+/* ========================================
+   アレルギー変更画面
+======================================== */
+
+/* メインエリア */
+.changeAllergy-main {
+    padding: 25px 0 40px;
+}
+
+/* 背景コンテナ */
+.changeAllergy-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 50px 25px;
+    background-color: var(--bg-base2);
+    border-radius: 20px;
+}
+
+/* ========================================
+   タイトル
+======================================== */
+
+.changeAllergy-heading {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.changeAllergy-heading h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-heading);
+    white-space: nowrap;
+}
+
+.changeAllergy-heading p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-base);
+}
+
+/* 小見出し */
+.changeAllergy-container h2 {
+    margin: 0 0 15px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-heading);
+}
+
+/* ========================================
+   アレルギー食品一覧
+======================================== */
+
+.changeAllergy-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 25px;
+    margin: 0 15px 25px;
+}
+
+/* 食材選択ボックス */
+.changeAllergy-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 48px;
+    padding: 5px 12px;
+    background-color: var(--bg-base1);
+    border: 1px solid var(--border-gold);
+    border-radius: 5px;
+}
+
+/* チェックボックス */
+.changeAllergy-item input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--bg-header-tab);
+}
+
+/* 食材画像 */
+.changeAllergy-item img {
+    width: 45px;
+    height: 35px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* 食材名 */
+.changeAllergy-item span {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-base);
+    white-space: nowrap;
+}
+
+/* カシューナッツの文字サイズ */
+.changeAllergy-item:has(input[value="cashew"]) span {
+    font-size: 11px;
+}
+
+/* ========================================
+   その他・備考
+======================================== */
+
+.changeAllergy-note {
+    display: block;
+    width: calc(100% - 30px);
+    height: 80px;
+    margin: 0 15px;
+    padding: 12px 15px;
+    background-color: var(--bg-base1);
+    border: 1px solid var(--border-gold);
+    border-radius: 8px;
+    color: var(--text-base);
+    font-size: 14px;
+    resize: vertical;
+}
+
+/* 入力欄のフォーカス */
+.changeAllergy-note:focus {
+    outline: none;
+    border-color: var(--bg-header-tab);
+}
+
+/* ========================================
+   注意事項
+======================================== */
+
+.changeAllergy-caution {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.changeAllergy-caution i {
+    font-size: 20px;
+    color: var(--text-caution);
+}
+
+.changeAllergy-caution p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-base);
+}
+
+/* ========================================
+   ボタン
+======================================== */
+
+.changeAllergy-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+/* マイページに戻る */
+.changeAllergy-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 240px;
+    height: 38px;
+    background-color: var(--bg-base1);
+    border: 1px solid var(--bg-header-tab);
+    border-radius: 10px;
+    color: var(--text-heading);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* 修正して保存する */
+.changeAllergy-save {
+    width: 240px;
+    height: 38px;
+    background-color: var(--bg-header-tab);
+    border: 1px solid var(--bg-header-tab);
+    border-radius: 10px;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: default;
+}

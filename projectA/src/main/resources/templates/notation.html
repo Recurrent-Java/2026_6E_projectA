@@ -16,11 +16,11 @@
 
 <body>
 	<!-- ヘッダー -->
-	<div th:replace="~{fragment :: header}"></div>
-
 	<!-- ナビゲーション -->
-	<div th:replace="~{fragment :: nav}"></div>
-
+	<div class="sticky-header">
+	    <div th:replace="~{fragment :: header}"></div>
+	    <div th:replace="~{fragment :: nav}"></div>
+	</div>
 
 	<!-- メイン -->
 	<!-- メインコンテンツ -->
@@ -28,7 +28,7 @@
 
 		<div class="guide-container">
 
-			<h1 class="guide-title">特定商取引法に基づく表記</h1>
+			<h1 class="page-title">特定商取引法に基づく表記</h1>
 
 			<div class="guide-content">
 
