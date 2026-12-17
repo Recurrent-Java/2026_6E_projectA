@@ -148,6 +148,7 @@ public class AdminController {
         productFormDto.setStock(product.getStock());
         productFormDto.setAllergy(product.getAllergy());
         productFormDto.setComment(product.getComment());
+        productFormDto.setImageFileName(product.getImage());
 
         model.addAttribute("productFormDto", productFormDto);
         model.addAttribute("allergenList", adminService.getAllergenList());

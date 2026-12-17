@@ -8,7 +8,6 @@ import java.util.List;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.multipart.MultipartFile;
 
 import com.recurrent.projectA.dto.AdminRegisterDto;
 import com.recurrent.projectA.dto.MemberListDto;
@@ -90,26 +89,24 @@ public class AdminService {
                 || productFormDto.getStock() < 0) {
             return "在庫数を正しく入力してください";
         }
+        String imageFileName = productFormDto.getImageFileName();
 
-        MultipartFile image = productFormDto.getImage();
-
-        if (image != null && !image.isEmpty()) {
-
-            String contentType = image.getContentType();
-
-            if (!"image/jpeg".equals(contentType)
-                    && !"image/png".equals(contentType)
-                    && !"image/webp".equals(contentType)) {
-                return "画像はJPEG・PNG・WebP形式を選択してください";
-            }
-
-            if (image.getSize() > 5 * 1024 * 1024) {
-                return "画像のサイズは5MB以下にしてください";
-            }
+        if (imageFileName == null || imageFileName.isBlank()) {
+            return "画像ファイル名を入力してください";
         }
 
+        if (!imageFileName.matches("(?i)^[a-z0-9_-]+\\.(png|jpg|jpeg|webp)$")) {
+            return "画像ファイル名を正しく入力してください";
+        }
+
+        if (!new org.springframework.core.io.ClassPathResource(
+                "static/images/" + imageFileName).exists()) {
+            return "指定された画像ファイルが存在しません";
+        }
+        
         return null;
     }
+    
 
     // 管理者情報の入力チェック
     public String validateAdmin(AdminRegisterDto adminRegisterDto) {
@@ -149,6 +146,8 @@ public class AdminService {
         }
 
         return null;
+        
+        
     }
 
     // 管理者の登録
@@ -317,13 +316,12 @@ public class AdminService {
             if (soup == null) {
                 return "商品が見つかりません";
             }
-
             soup.setSoupName(dto.getName());
             soup.setStockQuantity(dto.getStock());
             soup.setComment(dto.getComment());
+            soup.setImageFileName(dto.getImageFileName()); // 追加
 
             soupRepository.save(soup);
-
             // 既存のアレルゲンを削除
             soupAllergenRepository.deleteBySoup_SoupId(soup.getSoupId());
             soupAllergenRepository.flush();
@@ -361,9 +359,9 @@ public class AdminService {
             ingredient.setUnitPrice(dto.getPrice());
             ingredient.setStockQuantity(dto.getStock());
             ingredient.setComment(dto.getComment());
+            ingredient.setImageFileName(dto.getImageFileName()); // 追加
 
             ingredientRepository.save(ingredient);
-
             // 既存のアレルゲンを削除
             ingredientAllergenRepository
                     .deleteByIngredient_IngredientId(ingredient.getIngredientId());
