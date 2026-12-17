@@ -13,4 +13,5 @@ public interface OrderDishRepository
     // 注文ごとの料理一覧を取得
     List<OrderDish> findByOrderOrderByOrderDishIdAsc(Order order);
 
+	List<OrderDish> findByOrder_OrderId(Integer orderId);
 }

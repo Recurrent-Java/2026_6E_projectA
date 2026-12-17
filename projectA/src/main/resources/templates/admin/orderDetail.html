@@ -39,8 +39,8 @@
 				<tr>
 					<th>氏名</th>
 					<td th:text="${order != null
-                        ? order.name
-                        : '未取得'}"></td>
+						? order.userName
+						: '未取得'}"></td>
 				</tr>
 
 				<tr>
@@ -61,25 +61,101 @@
 				<tr>
 					<th>注文日時</th>
 					<td th:text="${order != null and order.orderDate != null
-                        ? #temporals.format(order.orderDate, 'yyyy/MM/dd HH:mm')
-                        : '未取得'}"></td>
+						? #temporals.format(order.orderDate, 'yyyy/MM/dd HH:mm')
+						: '未取得'}"></td>
+				</tr>
+
+				<tr>
+					<th>支払方法</th>
+					<td th:text="${order != null
+						? order.paymentMethodName
+						: '未取得'}"></td>
 				</tr>
 
 				<tr>
 					<th>注文金額</th>
 					<td th:text="${order != null
-                        ? order.totalPrice + '円'
-                        : '未取得'}"></td>
+						? order.totaAmount + '円'
+						: '未取得'}"></td>
 				</tr>
 
 				<tr>
 					<th>注文内容</th>
-					<td>未設定</td>
+
+					<td>
+
+						<div th:if="${order != null}">
+
+							<!-- 注文料理一覧 -->
+							<div th:each="dish, dishStat : ${order.orderDishDtos}">
+
+								<h3 th:text="|料理 ${dishStat.count}|"></h3>
+
+								<p>
+									スープ：
+									<span th:text="${dish.soupName}"></span>
+								</p>
+
+								<p>
+									辛さ：
+									<span th:text="${dish.spyceLevel}"></span>
+								</p>
+
+								<p>
+									単価：
+									<span th:text="|${dish.totalPrice}円|"></span>
+								</p>
+
+								<p>
+									数量：
+									<span th:text="|${dish.quantity}杯|"></span>
+								</p>
+
+								<!-- 注文料理食材一覧 -->
+								<table>
+									<thead>
+										<tr>
+											<th>食材名</th>
+											<th>数量</th>
+											<th>単価</th>
+											<th>グラム数</th>
+										</tr>
+									</thead>
+
+									<tbody>
+										<tr th:each="ingredient : ${dish.orderDishIngredients}">
+
+											<td th:text="${ingredient.ingredientName}"></td>
+
+											<td th:text="${ingredient.quantity}"></td>
+
+											<td th:text="|${ingredient.unitPrice}円|"></td>
+
+											<td th:text="|${ingredient.weightGrams}g|"></td>
+
+										</tr>
+									</tbody>
+								</table>
+
+								<p>
+									小計：
+									<span th:text="|${dish.subtotal}円|"></span>
+								</p>
+
+								<hr th:unless="${dishStat.last}">
+
+							</div>
+
+						</div>
+
+						<span th:if="${order == null}">未取得</span>
+
+					</td>
 				</tr>
 
 				<tr>
 
-					<th>配送ステータス</th>
+					<th>注文ステータス</th>
 
 					<td>
 

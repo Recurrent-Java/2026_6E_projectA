@@ -1,7 +1,6 @@
 package com.recurrent.projectA.service;
 
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.recurrent.projectA.dto.AdminRegisterDto;
 import com.recurrent.projectA.dto.MemberListDto;
-import com.recurrent.projectA.dto.OrderListDto;
 import com.recurrent.projectA.dto.OrderStatusDto;
 import com.recurrent.projectA.dto.ProductFormDto;
 import com.recurrent.projectA.dto.ProductListDto;
@@ -478,52 +476,52 @@ public class AdminService {
         return member;
     }
 
-    // 注文一覧の取得
-    public List<OrderListDto> getOrderList() {
-
-        OrderListDto order1 = new OrderListDto();
-
-        order1.setOrderId(11);
-        order1.setMemberId(1);
-        order1.setName("田中太郎");
-        order1.setOrderDate(
-                LocalDateTime.of(2026, 12, 14, 12, 30));
-        order1.setTotalPrice(1350);
-        order1.setStatus(1);
-
-        OrderListDto order2 = new OrderListDto();
-
-        order2.setOrderId(12);
-        order2.setMemberId(2);
-        order2.setName("山田花子");
-        order2.setOrderDate(
-                LocalDateTime.of(2026, 12, 14, 13, 15));
-        order2.setTotalPrice(1600);
-        order2.setStatus(2);
-
-        OrderListDto order3 = new OrderListDto();
-
-        order3.setOrderId(13);
-        order3.setMemberId(3);
-        order3.setName("佐藤次郎");
-        order3.setOrderDate(
-                LocalDateTime.of(2026, 12, 14, 14, 20));
-        order3.setTotalPrice(1800);
-        order3.setStatus(3);
-
-        return List.of(order1, order2, order3);
-    }
-
-    // 注文IDから注文情報を取得
-    public OrderListDto getOrderById(Integer id) {
-
-        for (OrderListDto order : getOrderList()) {
-
-            if (order.getOrderId().equals(id)) {
-                return order;
-            }
-        }
-
-        return null;
-    }
+//    // 注文一覧の取得
+//    public List<OrderDto> getOrderList() {
+//
+//        OrderDto order1 = new OrderDto();
+//
+//        order1.setOrderId(11);
+//        order1.setMemberId(1);
+//        order1.setName("田中太郎");
+//        order1.setOrderDate(
+//                LocalDateTime.of(2026, 12, 14, 12, 30));
+//        order1.setTotalPrice(1350);
+//        order1.setStatus(1);
+//
+//        OrderDto order2 = new OrderDto();
+//
+//        order2.setOrderId(12);
+//        order2.setMemberId(2);
+//        order2.setName("山田花子");
+//        order2.setOrderDate(
+//                LocalDateTime.of(2026, 12, 14, 13, 15));
+//        order2.setTotalPrice(1600);
+//        order2.setStatus(2);
+//
+//        OrderDto order3 = new OrderDto();
+//
+//        order3.setOrderId(13);
+//        order3.setMemberId(3);
+//        order3.setName("佐藤次郎");
+//        order3.setOrderDate(
+//                LocalDateTime.of(2026, 12, 14, 14, 20));
+//        order3.setTotalPrice(1800);
+//        order3.setStatus(3);
+//
+//        return List.of(order1, order2, order3);
+//    }
+//
+//    // 注文IDから注文情報を取得
+//    public OrderDto findByOrderId(Integer id) {
+//
+//        for (OrderDto order : getOrderList()) {
+//
+//            if (order.getOrderId().equals(id)) {
+//                return order;
+//            }
+//        }
+//
+//        return null;
+//    }
 }

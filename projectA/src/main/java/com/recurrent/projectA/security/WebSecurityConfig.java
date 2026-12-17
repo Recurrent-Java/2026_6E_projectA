@@ -35,8 +35,7 @@ public class WebSecurityConfig {
 	 */
 	public WebSecurityConfig(
 			UserDetailsServiceImpl userDetailsService,
-			AdminDetailsServiceImpl adminDetailsService
-	) {
+			AdminDetailsServiceImpl adminDetailsService) {
 		this.userDetailsService = userDetailsService;
 		this.adminDetailsService = adminDetailsService;
 	}
@@ -53,8 +52,7 @@ public class WebSecurityConfig {
 			throws Exception {
 
 		// 管理者側の認証処理を設定
-		DaoAuthenticationProvider authenticationProvider =
-				new DaoAuthenticationProvider(adminDetailsService);
+		DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider(adminDetailsService);
 
 		// パスワードの照合方法を設定
 		authenticationProvider.setPasswordEncoder(passwordEncoder());
@@ -65,8 +63,7 @@ public class WebSecurityConfig {
 
 				// 管理者専用の認証処理を設定
 				.authenticationManager(
-						new ProviderManager(authenticationProvider)
-				)
+						new ProviderManager(authenticationProvider))
 
 				// アクセス許可に関する設定
 				.authorizeHttpRequests(
@@ -88,8 +85,7 @@ public class WebSecurityConfig {
 								// )
 
 								// 開発中のみすべてのアクセスを許可（ローカル・テストデータ限定）
-								.anyRequest().permitAll()
-				)
+								.anyRequest().permitAll())
 
 				// ログインに関する設定
 				.formLogin((form) -> form
@@ -106,8 +102,7 @@ public class WebSecurityConfig {
 						// パスワードのname属性
 						.passwordParameter("password")
 						// ログイン関連のURLへのアクセスを許可
-						.permitAll()
-				)
+						.permitAll())
 
 				// ログアウトに関する設定
 				.logout((logout) -> logout
@@ -116,8 +111,7 @@ public class WebSecurityConfig {
 						// ログアウト成功時のリダイレクト先URL
 						.logoutSuccessUrl("/admin/login?loggedOut")
 						// ログアウト関連のURLへのアクセスを許可
-						.permitAll()
-				);
+						.permitAll());
 
 		return http.build();
 	}
@@ -134,8 +128,7 @@ public class WebSecurityConfig {
 			throws Exception {
 
 		// ユーザー側の認証処理を設定
-		DaoAuthenticationProvider authenticationProvider =
-				new DaoAuthenticationProvider(userDetailsService);
+		DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider(userDetailsService);
 
 		// パスワードの照合方法を設定
 		authenticationProvider.setPasswordEncoder(passwordEncoder());
@@ -143,8 +136,7 @@ public class WebSecurityConfig {
 		http
 				// ユーザー専用の認証処理を設定
 				.authenticationManager(
-						new ProviderManager(authenticationProvider)
-				)
+						new ProviderManager(authenticationProvider))
 
 				// アクセス許可に関する設定
 				.authorizeHttpRequests(
@@ -164,7 +156,7 @@ public class WebSecurityConfig {
 								// 		"/login",
 								// 		"/userRegister",
 								// 		"/error",
-								// 		"/productList",
+								// 		"/products",
 								// 		"/aboutAllergy",
 								// 		"/guide",
 								// 		"/contact",
@@ -182,8 +174,7 @@ public class WebSecurityConfig {
 								// )
 
 								// 開発中のみすべてのアクセスを許可（ローカル・テストデータ限定）
-								.anyRequest().permitAll()
-				)
+								.anyRequest().permitAll())
 
 				// ログインに関する設定
 				.formLogin((form) -> form
@@ -200,8 +191,7 @@ public class WebSecurityConfig {
 						// パスワードのname属性
 						.passwordParameter("password")
 						// ログイン関連のURLへのアクセスを許可
-						.permitAll()
-				)
+						.permitAll())
 
 				// ログアウトに関する設定
 				.logout((logout) -> logout
@@ -210,8 +200,7 @@ public class WebSecurityConfig {
 						// ログアウト成功時のリダイレクト先URL
 						.logoutSuccessUrl("/login?loggedOut")
 						// ログアウト関連のURLへのアクセスを許可
-						.permitAll()
-				);
+						.permitAll());
 
 		return http.build();
 	}
