@@ -9,7 +9,7 @@
 
 			<div class="step-heading">
 				<strong>Step 1</strong>
-				<span>おすきなスープを選んでください</span>
+				<span><span sec:authorize="isAuthenticated()">お好きな</span>スープ<span sec:authorize="isAuthenticated()">を選んでください</span></span>
 			</div>
 
 			<div class="soup-list">
@@ -46,11 +46,11 @@
 
 			<div class="step-heading">
 				<strong>Step 2</strong>
-				<span>辛さを選んでください</span>
+				<span>辛さ<span sec:authorize="isAuthenticated()">を選んでください</span></span>
 			</div>
 
 			<div class="spice-message">
-				<span>辛さが苦手な方はちょい辛がおすすめ！</span>
+				<span>辛さが苦手な方はちょい辛がおすすめ！辛さが得意な方は大辛がおすすめ！</span>
 			</div>
 
 			<div class="spice-options">
@@ -130,10 +130,10 @@
 
 			<div class="step-heading">
 				<strong>Step 3</strong>
-				<span>麺・具材を選んでください</span>
-				<span class="text-danger">※具材は最低でも１個選択してください</span>
+				<span>麺・具材<span sec:authorize="isAuthenticated()">を選んでください</span></span>
+				<span class="text-danger" sec:authorize="isAuthenticated()">※具材は最低でも１個選択してください</span>
 			</div>
-			<span class="text-danger fw-bold m-3">
+			<span class="spice-message fw-bold" sec:authorize="isAuthenticated()">
 				１選択あたり50g・200円(税込)
 			</span>
 			<!-- DBのカテゴリを繰り返し表示 -->
