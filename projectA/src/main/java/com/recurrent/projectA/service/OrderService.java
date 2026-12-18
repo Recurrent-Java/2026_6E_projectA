@@ -1,3 +1,4 @@
+
 package com.recurrent.projectA.service;
 
 import java.util.ArrayList;
@@ -26,314 +27,269 @@ import com.recurrent.projectA.repository.OrderStatusMasterRepository;
 @Service
 public class OrderService {
 
-	private final OrderRepository orderRepository;
-	private final OrderDishRepository orderDishRepository;
-	private final OrderDishIngredientRepository orderDishIngredientRepository;
-	private final DeliveryRepository deliveryRepository;
-	private final OrderStatusMasterRepository orderStatusMasterRepository;
-	private final DeliveryStatusMasterRepository deliveryStatusMasterRepository;
+    private final OrderRepository orderRepository;
+    private final OrderDishRepository orderDishRepository;
+    private final OrderDishIngredientRepository orderDishIngredientRepository;
+    private final DeliveryRepository deliveryRepository;
+    private final OrderStatusMasterRepository orderStatusMasterRepository;
+    private final DeliveryStatusMasterRepository deliveryStatusMasterRepository;
 
-	/**
-	 * コンストラクタインジェクション
-	 * 
-	 * @param orderRepository
-	 * @param orderDishRepository
-	 * @param orderDishIngredientRepository
-	 * @param deliveryRepository
-	 */
-	public OrderService(
-			OrderRepository orderRepository,
-			OrderDishRepository orderDishRepository,
-			OrderDishIngredientRepository orderDishIngredientRepository,
-			DeliveryRepository deliveryRepository,
-			DeliveryStatusMasterRepository deliveryStatusMasterRepository,
-			OrderStatusMasterRepository orderStatusMasterRepository) {
+    /**
+     * コンストラクタインジェクション
+     */
+    public OrderService(
+            OrderRepository orderRepository,
+            OrderDishRepository orderDishRepository,
+            OrderDishIngredientRepository orderDishIngredientRepository,
+            DeliveryRepository deliveryRepository,
+            DeliveryStatusMasterRepository deliveryStatusMasterRepository,
+            OrderStatusMasterRepository orderStatusMasterRepository) {
 
-		this.orderRepository = orderRepository;
-		this.orderDishRepository = orderDishRepository;
-		this.orderDishIngredientRepository = orderDishIngredientRepository;
-		this.deliveryRepository = deliveryRepository;
-		this.deliveryStatusMasterRepository = deliveryStatusMasterRepository;
-		this.orderStatusMasterRepository = orderStatusMasterRepository;
-	}
+        this.orderRepository = orderRepository;
+        this.orderDishRepository = orderDishRepository;
+        this.orderDishIngredientRepository = orderDishIngredientRepository;
+        this.deliveryRepository = deliveryRepository;
+        this.deliveryStatusMasterRepository = deliveryStatusMasterRepository;
+        this.orderStatusMasterRepository = orderStatusMasterRepository;
+    }
 
-	/**
-	 * すべての注文情報をDTO化して取得
-	 * 
-	 * @return
-	 */
-	public List<OrderDto> findAll() {
+    /**
+     * すべての注文情報をDTO化して取得
+     */
+    public List<OrderDto> findAll() {
+        List<Order> orders = orderRepository.findAll();
+        return convertToOrderDtos(orders);
+    }
 
-		// 注文DTOリストを生成
-		List<OrderDto> orderDtos = new ArrayList<>();
+    /**
+     * ユーザーIDをもとに注文履歴DTOを取得
+     */
+    public List<OrderDto> findByUserId(Integer userId) {
+        List<Order> orders =
+                orderRepository.findByUserUserIdOrderByOrderDateTimeDesc(userId);
 
-		List<Order> orders = orderRepository.findAll();
-		for (Order order : orders) {
-			OrderDto orderDto = new OrderDto();
-			orderDto.setOrderId(order.getOrderId());
-			orderDto.setUserId(order.getUser().getUserId());
-			orderDto.setUserName(order.getUser().getUserName());
-			orderDto.setTotalCalories(order.getTotalCalories());
-			orderDto.setOrderDate(order.getOrderDateTime());
-			orderDto.setPaymentMethodName(order.getPaymentMethodName());
-			orderDto.setTotalAmount(order.getTotalAmount());
-			orderDto.setOrderStatusId(order.getOrderStatus().getOrderStatusId());
-			orderDto.setOrderStatusName(order.getOrderStatus().getOrderStatusName());
+        return convertToOrderDtos(orders);
+    }
 
-			// 注文料理DTOリストを生成
-			List<OrderDishDto> orderDishDtos = new ArrayList<>();
+    /**
+     * 注文Entityのリストを注文DTOのリストに変換
+     */
+    private List<OrderDto> convertToOrderDtos(List<Order> orders) {
 
-			List<OrderDish> orderDishs = orderDishRepository.findByOrder_OrderId(order.getOrderId());
-			for (OrderDish orderDish : orderDishs) {
-				OrderDishDto orderDishDto = new OrderDishDto();
-				orderDishDto.setOrderDishId(orderDish.getOrderDishId());
-				orderDishDto.setSoupId(orderDish.getSoup().getSoupId());
-				orderDishDto.setSoupName(orderDish.getSoup().getSoupName());
-				orderDishDto.setSoupCalories(orderDish.getSoupCalories());
-				orderDishDto.setSpyceLevel(orderDish.getSpicyLevel());
-				orderDishDto.setTotalPrice(orderDish.getTotalPrice());
-				orderDishDto.setBowlCalories(orderDish.getBowlCalories());
-				orderDishDto.setQuantity(orderDish.getQuantity());
-				orderDishDto.setSubtotal(orderDish.getSubtotal());
+        List<OrderDto> orderDtos = new ArrayList<>();
 
-				// 注文料理食材DTOリストを生成
-				List<OrderDishIngredientDto> orderDishIngredientDtos = new ArrayList<>();
+        for (Order order : orders) {
 
-				List<OrderDishIngredient> orderDishIngredients = orderDishIngredientRepository
-						.findByOrderDish_OrderDishId(orderDish.getOrderDishId());
-				for (OrderDishIngredient orderDishIngredient : orderDishIngredients) {
-					OrderDishIngredientDto orderDishIngredientDto = new OrderDishIngredientDto();
-					orderDishIngredientDto.setOrderDishIngredientId(orderDishIngredient.getOrderDishIngredientId());
-					orderDishIngredientDto.setIngredientId(orderDishIngredient.getIngredient().getIngredientId());
-					orderDishIngredientDto.setIngredientName(orderDishIngredient.getIngredient().getIngredientName());
-					orderDishIngredientDto.setCalories(orderDishIngredient.getCalories());
-					orderDishIngredientDto.setQuantity(orderDishIngredient.getQuantity());
-					orderDishIngredientDto.setUnitPrice(orderDishIngredient.getUnitPrice());
-					orderDishIngredientDto.setWeightGrams(orderDishIngredient.getWeightGrams());
+            OrderDto orderDto = new OrderDto();
 
-					// 注文料理食材DTOをリストに追加
-					orderDishIngredientDtos.add(orderDishIngredientDto);
-				}
+            orderDto.setOrderId(order.getOrderId());
+            orderDto.setUserId(order.getUser().getUserId());
+            orderDto.setUserName(order.getUser().getUserName());
+            orderDto.setTotalCalories(order.getTotalCalories());
+            orderDto.setOrderDate(order.getOrderDateTime());
+            orderDto.setPaymentMethodName(order.getPaymentMethodName());
+            orderDto.setTotalAmount(order.getTotalAmount());
+            orderDto.setOrderStatusId(order.getOrderStatus().getOrderStatusId());
+            orderDto.setOrderStatusName(order.getOrderStatus().getOrderStatusName());
 
-				// 注文料理食材DTOリストを注文料理DTOに設定
-				orderDishDto.setOrderDishIngredients(orderDishIngredientDtos);
+            // 注文料理DTOリストを生成
+            List<OrderDishDto> orderDishDtos = new ArrayList<>();
 
-				// 注文料理DTOをリストに追加
-				orderDishDtos.add(orderDishDto);
-			}
-			// 注文料理DTOリストを注文DTOに設定
-			orderDto.setOrderDishDtos(orderDishDtos);
+            List<OrderDish> orderDishs =
+                    orderDishRepository.findByOrder_OrderId(order.getOrderId());
 
-			Delivery delivery = deliveryRepository.findByOrder_OrderId(order.getOrderId());
+            for (OrderDish orderDish : orderDishs) {
 
-			DeliveryDto deliveryDto = new DeliveryDto();
+                OrderDishDto orderDishDto = new OrderDishDto();
 
-			deliveryDto.setDeliveryId(delivery.getDeliveryId());
-			deliveryDto.setOrderId(delivery.getOrder().getOrderId());
-			deliveryDto.setDeliveryStatusId(delivery.getDeliveryStatus().getDeliveryStatusId());
-			deliveryDto.setDeliveryStatusName(delivery.getDeliveryStatus().getDeliveryStatusName());
-			deliveryDto.setOrderUserName(delivery.getOrderUserName());
-			deliveryDto.setPostalCode(delivery.getPostalCode());
-			deliveryDto.setPrefecture(delivery.getPrefecture());
-			deliveryDto.setCity(delivery.getCity());
-			deliveryDto.setAddressLine(delivery.getAddressLine());
-			deliveryDto.setPhone(delivery.getPhone());
-			deliveryDto.setDepartureAt(delivery.getDepartureAt());
-			deliveryDto.setCompletedAt(delivery.getCompletedAt());
+                orderDishDto.setOrderDishId(orderDish.getOrderDishId());
+                orderDishDto.setSoupId(orderDish.getSoup().getSoupId());
+                orderDishDto.setSoupName(orderDish.getSoup().getSoupName());
+                orderDishDto.setSoupCalories(orderDish.getSoupCalories());
+                orderDishDto.setSpyceLevel(orderDish.getSpicyLevel());
+                orderDishDto.setTotalPrice(orderDish.getTotalPrice());
+                orderDishDto.setBowlCalories(orderDish.getBowlCalories());
+                orderDishDto.setQuantity(orderDish.getQuantity());
+                orderDishDto.setSubtotal(orderDish.getSubtotal());
 
-			orderDto.setDeliveryDto(deliveryDto);
+                // 注文料理食材DTOリストを生成
+                List<OrderDishIngredientDto> ingredientDtos = new ArrayList<>();
 
-			// 注文DTOをリストに追加
-			orderDtos.add(orderDto);
-		}
+                List<OrderDishIngredient> ingredients =
+                        orderDishIngredientRepository.findByOrderDish_OrderDishId(
+                                orderDish.getOrderDishId());
 
-		return orderDtos;
-	}
+                for (OrderDishIngredient ingredient : ingredients) {
 
-	/**
-	 * 注文IDを注文情報をDTO化して取得
-	 * 
-	 * @param Integer id
-	 * @return
-	 */
-	public OrderDto findByOrderId(Integer id) {
+                    OrderDishIngredientDto ingredientDto =
+                            new OrderDishIngredientDto();
 
-		Order order = orderRepository.findById(id).orElse(null);
+                    ingredientDto.setOrderDishIngredientId(
+                            ingredient.getOrderDishIngredientId());
+                    ingredientDto.setIngredientId(
+                            ingredient.getIngredient().getIngredientId());
+                    ingredientDto.setIngredientName(
+                            ingredient.getIngredient().getIngredientName());
+                    ingredientDto.setCalories(ingredient.getCalories());
+                    ingredientDto.setQuantity(ingredient.getQuantity());
+                    ingredientDto.setUnitPrice(ingredient.getUnitPrice());
+                    ingredientDto.setWeightGrams(ingredient.getWeightGrams());
 
-		OrderDto orderDto = new OrderDto();
-		orderDto.setOrderId(order.getOrderId());
-		orderDto.setUserId(order.getUser().getUserId());
-		orderDto.setUserName(order.getUser().getUserName());
-		orderDto.setTotalCalories(order.getTotalCalories());
-		orderDto.setOrderDate(order.getOrderDateTime());
-		orderDto.setPaymentMethodName(order.getPaymentMethodName());
-		orderDto.setTotalAmount(order.getTotalAmount());
-		orderDto.setOrderStatusId(order.getOrderStatus().getOrderStatusId());
-		orderDto.setOrderStatusName(order.getOrderStatus().getOrderStatusName());
+                    ingredientDtos.add(ingredientDto);
+                }
 
-		// 注文料理DTOリストを生成
-		List<OrderDishDto> orderDishDtos = new ArrayList<>();
+                orderDishDto.setOrderDishIngredients(ingredientDtos);
+                orderDishDtos.add(orderDishDto);
+            }
 
-		List<OrderDish> orderDishs = orderDishRepository.findByOrder_OrderId(order.getOrderId());
-		for (OrderDish orderDish : orderDishs) {
-			OrderDishDto orderDishDto = new OrderDishDto();
-			orderDishDto.setOrderDishId(orderDish.getOrderDishId());
-			orderDishDto.setSoupId(orderDish.getSoup().getSoupId());
-			orderDishDto.setSoupName(orderDish.getSoup().getSoupName());
-			orderDishDto.setSoupCalories(orderDish.getSoupCalories());
-			orderDishDto.setSpyceLevel(orderDish.getSpicyLevel());
-			orderDishDto.setTotalPrice(orderDish.getTotalPrice());
-			orderDishDto.setBowlCalories(orderDish.getBowlCalories());
-			orderDishDto.setQuantity(orderDish.getQuantity());
-			orderDishDto.setSubtotal(orderDish.getSubtotal());
+            orderDto.setOrderDishDtos(orderDishDtos);
 
-			// 注文料理食材DTOリストを生成
-			List<OrderDishIngredientDto> orderDishIngredientDtos = new ArrayList<>();
+            // 配達情報を取得
+            Delivery delivery =
+                    deliveryRepository.findByOrder_OrderId(order.getOrderId());
 
-			List<OrderDishIngredient> orderDishIngredients = orderDishIngredientRepository
-					.findByOrderDish_OrderDishId(orderDish.getOrderDishId());
-			for (OrderDishIngredient orderDishIngredient : orderDishIngredients) {
-				OrderDishIngredientDto orderDishIngredientDto = new OrderDishIngredientDto();
-				orderDishIngredientDto.setOrderDishIngredientId(orderDishIngredient.getOrderDishIngredientId());
-				orderDishIngredientDto.setIngredientId(orderDishIngredient.getIngredient().getIngredientId());
-				orderDishIngredientDto.setIngredientName(orderDishIngredient.getIngredient().getIngredientName());
-				orderDishIngredientDto.setCalories(orderDishIngredient.getCalories());
-				orderDishIngredientDto.setQuantity(orderDishIngredient.getQuantity());
-				orderDishIngredientDto.setUnitPrice(orderDishIngredient.getUnitPrice());
-				orderDishIngredientDto.setWeightGrams(orderDishIngredient.getWeightGrams());
+            if (delivery != null) {
 
-				// 注文料理食材DTOをリストに追加
-				orderDishIngredientDtos.add(orderDishIngredientDto);
-			}
+                DeliveryDto deliveryDto = new DeliveryDto();
 
-			// 注文料理食材DTOリストを注文料理DTOに設定
-			orderDishDto.setOrderDishIngredients(orderDishIngredientDtos);
+                deliveryDto.setDeliveryId(delivery.getDeliveryId());
+                deliveryDto.setOrderId(delivery.getOrder().getOrderId());
+                deliveryDto.setDeliveryStatusId(
+                        delivery.getDeliveryStatus().getDeliveryStatusId());
+                deliveryDto.setDeliveryStatusName(
+                        delivery.getDeliveryStatus().getDeliveryStatusName());
+                deliveryDto.setOrderUserName(delivery.getOrderUserName());
+                deliveryDto.setPostalCode(delivery.getPostalCode());
+                deliveryDto.setPrefecture(delivery.getPrefecture());
+                deliveryDto.setCity(delivery.getCity());
+                deliveryDto.setAddressLine(delivery.getAddressLine());
+                deliveryDto.setPhone(delivery.getPhone());
+                deliveryDto.setDepartureAt(delivery.getDepartureAt());
+                deliveryDto.setCompletedAt(delivery.getCompletedAt());
 
-			// 注文料理DTOをリストに追加
-			orderDishDtos.add(orderDishDto);
+                orderDto.setDeliveryDto(deliveryDto);
+            }
 
-			Delivery delivery = deliveryRepository.findByOrder_OrderId(order.getOrderId());
+            orderDtos.add(orderDto);
+        }
 
-			DeliveryDto deliveryDto = new DeliveryDto();
+        return orderDtos;
+    }
 
-			deliveryDto.setDeliveryId(delivery.getDeliveryId());
-			deliveryDto.setOrderId(delivery.getOrder().getOrderId());
-			deliveryDto.setDeliveryStatusId(delivery.getDeliveryStatus().getDeliveryStatusId());
-			deliveryDto.setDeliveryStatusName(delivery.getDeliveryStatus().getDeliveryStatusName());
-			deliveryDto.setOrderUserName(delivery.getOrderUserName());
-			deliveryDto.setPostalCode(delivery.getPostalCode());
-			deliveryDto.setPrefecture(delivery.getPrefecture());
-			deliveryDto.setCity(delivery.getCity());
-			deliveryDto.setAddressLine(delivery.getAddressLine());
-			deliveryDto.setPhone(delivery.getPhone());
-			deliveryDto.setDepartureAt(delivery.getDepartureAt());
-			deliveryDto.setCompletedAt(delivery.getCompletedAt());
+    /**
+     * 注文IDをもとに注文DTOを取得
+     */
+    public OrderDto findByOrderId(Integer id) {
 
-			orderDto.setDeliveryDto(deliveryDto);
-		}
-		// 注文料理DTOリストを注文DTOに設定
-		orderDto.setOrderDishDtos(orderDishDtos);
+        Order order = orderRepository.findById(id).orElse(null);
 
-		return orderDto;
-	}
+        if (order == null) {
+            return null;
+        }
 
-	/**
-	 * 配達ステータスと注文ステータスを更新する。
-	 *
-	 * @param deliveryDto 配達情報DTO
-	 * @return エラーメッセージ（正常終了時はnull）
-	 */
-	@Transactional
-	public String updateDeliveryStatus(DeliveryDto deliveryDto) {
+        List<OrderDto> orderDtos =
+                convertToOrderDtos(List.of(order));
 
-		// 注文IDを取得
-		Integer orderId = deliveryDto.getOrderId();
+        return orderDtos.get(0);
+    }
 
-		// 配達ステータスIDを取得
-		Integer deliveryStatusId = deliveryDto.getDeliveryStatusId();
+    /**
+     * 配達ステータスと注文ステータスを更新する。
+     *
+     * @param deliveryDto 配達情報DTO
+     * @return エラーメッセージ（正常終了時はnull）
+     */
+    @Transactional
+    public String updateDeliveryStatus(DeliveryDto deliveryDto) {
 
-		// 注文IDの入力チェック
-		if (orderId == null || orderId <= 0) {
-			return "注文IDが正しくありません。";
-		}
+        // 注文IDを取得
+        Integer orderId = deliveryDto.getOrderId();
 
-		// 配達ステータスIDの入力チェック
-		if (deliveryStatusId == null) {
-			return "配達ステータスを選択してください。";
-		}
+        // 配達ステータスIDを取得
+        Integer deliveryStatusId = deliveryDto.getDeliveryStatusId();
 
-		// 注文情報を取得
-		Order order = orderRepository.findById(orderId).orElse(null);
+        // 注文IDの入力チェック
+        if (orderId == null || orderId <= 0) {
+            return "注文IDが正しくありません。";
+        }
 
-		if (order == null) {
-			return "注文情報が存在しません。";
-		}
+        // 配達ステータスIDの入力チェック
+        if (deliveryStatusId == null) {
+            return "配達ステータスを選択してください。";
+        }
 
-		// 配達情報を取得
-		Delivery delivery = deliveryRepository.findByOrder_OrderId(orderId);
+        // 注文情報を取得
+        Order order = orderRepository.findById(orderId).orElse(null);
 
-		if (delivery == null) {
-			return "配達情報が存在しません。";
-		}
+        if (order == null) {
+            return "注文情報が存在しません。";
+        }
 
-		// 配達ステータスを取得
-		DeliveryStatusMaster deliveryStatus = deliveryStatusMasterRepository
-				.findById(deliveryStatusId)
-				.orElse(null);
+        // 配達情報を取得
+        Delivery delivery = deliveryRepository.findByOrder_OrderId(orderId);
 
-		if (deliveryStatus == null) {
-			return "配達ステータスが正しくありません。";
-		}
+        if (delivery == null) {
+            return "配達情報が存在しません。";
+        }
 
-		// 対応する注文ステータスIDを設定
-		Integer orderStatusId;
+        // 配達ステータスを取得
+        DeliveryStatusMaster deliveryStatus = deliveryStatusMasterRepository
+                .findById(deliveryStatusId)
+                .orElse(null);
 
-		switch (deliveryStatusId) {
-			case 1:
-				// 準備中 → 調理中
-				orderStatusId = 2;
-				break;
+        if (deliveryStatus == null) {
+            return "配達ステータスが正しくありません。";
+        }
 
-			case 2:
-				// 配達中 → 配達中
-				orderStatusId = 3;
-				break;
+        // 対応する注文ステータスIDを設定
+        Integer orderStatusId;
 
-			case 3:
-				// 配達完了 → 配達完了
-				orderStatusId = 4;
-				break;
+        switch (deliveryStatusId) {
+            case 1:
+                // 準備中 → 調理中
+                orderStatusId = 2;
+                break;
 
-			case 4:
-				// キャンセル → キャンセル
-				orderStatusId = 5;
-				break;
+            case 2:
+                // 配達中 → 配達中
+                orderStatusId = 3;
+                break;
 
-			default:
-				return "配達ステータスが正しくありません。";
-		}
+            case 3:
+                // 配達完了 → 配達完了
+                orderStatusId = 4;
+                break;
 
-		// 注文ステータスを取得
-		OrderStatusMaster orderStatus = orderStatusMasterRepository
-				.findById(orderStatusId)
-				.orElse(null);
+            case 4:
+                // キャンセル → キャンセル
+                orderStatusId = 5;
+                break;
 
-		if (orderStatus == null) {
-			return "注文ステータスが存在しません。";
-		}
+            default:
+                return "配達ステータスが正しくありません。";
+        }
 
-		// 配達ステータスを設定
-		delivery.setDeliveryStatus(deliveryStatus);
+        // 注文ステータスを取得
+        OrderStatusMaster orderStatus = orderStatusMasterRepository
+                .findById(orderStatusId)
+                .orElse(null);
 
-		// 注文ステータスを設定
-		order.setOrderStatus(orderStatus);
+        if (orderStatus == null) {
+            return "注文ステータスが存在しません。";
+        }
 
-		// 配達情報を更新
-		deliveryRepository.save(delivery);
+        // 配達ステータスを設定
+        delivery.setDeliveryStatus(deliveryStatus);
 
-		// 注文情報を更新
-		orderRepository.save(order);
+        // 注文ステータスを設定
+        order.setOrderStatus(orderStatus);
 
-		return null;
-	}
+        // 配達情報を更新
+        deliveryRepository.save(delivery);
+
+        // 注文情報を更新
+        orderRepository.save(order);
+
+        return null;
+    }
 }

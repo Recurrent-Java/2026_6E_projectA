@@ -3,32 +3,24 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-
     <!-- META要素 -->
     <th:block th:replace="~{fragment :: meta}"></th:block>
-
     <title>注文履歴 | いただき麻辣湯</title>
 
     <!-- CSS -->
     <th:block th:replace="~{fragment :: styles}"></th:block>
-
     <link rel="stylesheet" th:href="@{/css/orderHistory.css}">
-
 </head>
 
 <body>
 
     <!-- ヘッダー・ナビゲーション -->
     <div class="sticky-header">
-
         <div th:replace="~{fragment :: header}"></div>
-
         <div th:replace="~{fragment :: nav}"></div>
-
     </div>
 
     <main class="order-history-page">
-
         <div class="order-history-container">
 
             <!-- ページタイトル -->
@@ -37,9 +29,7 @@
             <!-- 注文履歴がない場合 -->
             <div class="order-history-empty"
                  th:if="${orderHistoryList == null or #lists.isEmpty(orderHistoryList)}">
-
                 <p>注文履歴はありません。</p>
-
             </div>
 
             <!-- 注文履歴がある場合 -->
@@ -48,17 +38,11 @@
 
                 <!-- 見出し -->
                 <div class="order-history-heading">
-
                     <span>日付</span>
-
                     <span>注文内容</span>
-
                     <span>価格</span>
-
                     <span>配達状況</span>
-
                     <span></span>
-
                 </div>
 
                 <!-- 注文履歴の繰り返し -->
@@ -69,12 +53,15 @@
 
                         <!-- 注文日 -->
                         <span class="order-date"
-                              th:text="${#temporals.format(order.orderDateTime, 'MM/dd')}">
+                              th:text="${#temporals.format(order.orderDate, 'MM/dd')}">
                         </span>
 
                         <!-- 注文内容 -->
-                        <span class="order-name"
-                              th:text="${order.orderContent}">
+                        <span class="order-name">
+                            <th:block th:each="dish, stat : ${order.orderDishDtos}">
+                                <span th:if="${stat.index > 0}">、</span>
+                                <span th:text="${dish.soupName}"></span>
+                            </th:block>
                         </span>
 
                         <!-- 価格 -->
@@ -84,7 +71,12 @@
 
                         <!-- 配達状況 -->
                         <span class="order-status"
-                              th:text="${order.deliveryStatusName}">
+                              th:if="${order.deliveryDto != null}"
+                              th:text="${order.deliveryDto.deliveryStatusName}">
+                        </span>
+                        <span class="order-status"
+                              th:if="${order.deliveryDto == null}">
+                            未登録
                         </span>
 
                     </div>
@@ -96,21 +88,17 @@
                     </a>
 
                 </div>
-
             </div>
 
             <!-- 戻るボタン -->
             <div class="order-history-actions">
-
-                <a th:href="@{/mypage}"
+                <a th:href="@{/myPage}"
                    class="order-history-back-button">
                     戻る
                 </a>
-
             </div>
 
         </div>
-
     </main>
 
     <!-- フッター -->
@@ -120,5 +108,4 @@
     <div th:replace="~{fragment :: scripts}"></div>
 
 </body>
-
 </html>

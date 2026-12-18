@@ -75,11 +75,7 @@ public class PageController {
             return "cart";
         }
         
-     // 注文履歴画面
-        @GetMapping("/orderHistory")
-        public String orderHistory() {
-            return "orderHistory";
-        }
+
         
      // 注文確認画面
         @GetMapping("/orderConfirm")
