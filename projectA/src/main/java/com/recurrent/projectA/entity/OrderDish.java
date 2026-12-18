@@ -43,6 +43,10 @@ public class OrderDish {
 	@Column(name = "soup_name")
 	private String soupName;
 
+	// スープカロリー
+	@Column(name = "soup_calories")
+	private Integer soupCalories;
+
 	// 辛さレベル
 	@Column(name = "spicy_level")
 	private Integer spicyLevel;
@@ -50,6 +54,10 @@ public class OrderDish {
 	// 単価
 	@Column(name = "total_price")
 	private Integer totalPrice;
+
+	// 料理1杯あたりカロリー
+	@Column(name = "bowl_calories")
+	private Integer bowlCalories;
 
 	// 数量
 	private Integer quantity;

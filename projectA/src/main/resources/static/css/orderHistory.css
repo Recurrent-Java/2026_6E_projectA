@@ -1,0 +1,249 @@
+
+/* =================================
+   注文履歴画面
+================================= */
+
+.order-history-page {
+    background-color: #FFFFFF;
+    color: #3A0705;
+    padding: 25px 80px 40px;
+    min-height: 70vh;
+    box-sizing: border-box;
+}
+
+.order-history-page * {
+    box-sizing: border-box;
+}
+
+/* コンテンツエリア */
+
+.order-history-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 30px 65px 45px;
+    background-color: #FAF5F0;
+    border-radius: 16px;
+    min-height: 600px;
+}
+
+/* ページタイトル */
+
+.order-history-title {
+    font-size: 26px;
+    font-weight: bold;
+    color: #570B08;
+    margin: 0 0 35px;
+}
+
+/* 注文履歴一覧 */
+
+.order-history-list {
+    width: 100%;
+}
+
+/* 見出し */
+
+.order-history-heading {
+    display: grid;
+    grid-template-columns: 27fr 34fr 17fr 22fr 125px;
+    align-items: center;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    column-gap: 0;
+}
+
+/* 注文履歴1件分 */
+
+.order-history-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 12px;
+}
+
+/* 白い注文情報エリア */
+
+.order-history-info {
+    display: grid;
+    grid-template-columns: 27fr 34fr 17fr 22fr;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    background-color: #FFFFFF;
+    border: 1px solid #E5D9D0;
+    border-radius: 8px;
+    padding: 12px 0;
+    min-height: 58px;
+}
+
+/* 注文情報の各項目 */
+
+.order-history-info > span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 35px;
+    padding: 5px 10px;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* 項目間の区切り線 */
+
+.order-history-info > span:not(:last-child) {
+    border-right: 1px solid #A89B95;
+}
+
+/* 詳細ボタン */
+
+.order-detail-button {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 125px;
+    padding: 7px 15px;
+    background-color: #570B08;
+    color: #FFFFFF;
+    border: 1px solid #570B08;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.order-detail-button:hover {
+    background-color: #B4413D;
+    color: #FFFFFF;
+}
+
+/* 注文履歴がない場合 */
+
+.order-history-empty {
+    background-color: #FFFFFF;
+    border: 1px solid #E5D9D0;
+    border-radius: 8px;
+    min-height: 400px;
+    padding: 35px;
+}
+
+.order-history-empty p {
+    font-size: 16px;
+    margin: 0;
+}
+
+/* 戻るボタンエリア */
+
+.order-history-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 45px;
+}
+
+/* 戻るボタン */
+
+.order-history-back-button {
+    display: inline-block;
+    width: 125px;
+    padding: 6px 15px;
+    background-color: #FFFFFF;
+    color: #570B08;
+    border: 1px solid #570B08;
+    border-radius: 30px;
+    font-size: 14px;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.order-history-back-button:hover {
+    background-color: #F0E3D8;
+    color: #570B08;
+}
+
+/* タブレット対応 */
+
+@media screen and (max-width: 1024px) {
+
+    .order-history-page {
+        padding: 25px 40px 35px;
+    }
+
+    .order-history-container {
+        padding: 30px;
+    }
+
+    .order-history-row {
+        gap: 15px;
+    }
+
+    .order-detail-button {
+        width: 100px;
+    }
+
+    .order-history-heading {
+        grid-template-columns: 27fr 34fr 17fr 22fr 100px;
+    }
+}
+
+/* スマートフォン対応 */
+
+@media screen and (max-width: 767px) {
+
+    .order-history-page {
+        padding: 20px 10px 30px;
+    }
+
+    .order-history-container {
+        padding: 20px 12px;
+        min-height: 450px;
+    }
+
+    .order-history-title {
+        font-size: 22px;
+        margin-bottom: 25px;
+    }
+
+    .order-history-heading {
+        grid-template-columns: 27fr 34fr 17fr 22fr;
+        font-size: 12px;
+    }
+
+    .order-history-heading > span:last-child {
+        display: none;
+    }
+
+    .order-history-row {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .order-history-info {
+        width: 100%;
+    }
+
+    .order-history-info > span {
+        font-size: 12px;
+        padding: 5px;
+    }
+
+    .order-detail-button {
+        width: 90px;
+        font-size: 12px;
+    }
+
+    .order-history-empty {
+        min-height: 300px;
+        padding: 20px;
+    }
+
+    .order-history-actions {
+        margin-top: 30px;
+    }
+}

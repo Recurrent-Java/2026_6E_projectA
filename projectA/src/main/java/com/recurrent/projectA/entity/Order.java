@@ -34,6 +34,10 @@ public class Order {
 	@JoinColumn(name = "user_id")
 	private User user;
 
+	// 合計カロリー
+	@Column(name = "total_calories")
+	private Integer totalCalories;
+
 	// 注文日時
 	@Column(name = "order_date_time")
 	private LocalDateTime orderDateTime;

@@ -43,6 +43,10 @@ public class OrderDishIngredient {
 	@Column(name = "ingredient_name")
 	private String ingredientName;
 
+	// カロリー
+	@Column(name = "calories")
+	private Integer calories;
+
 	// 数量
 	private Integer quantity;
 

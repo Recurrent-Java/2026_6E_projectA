@@ -35,6 +35,10 @@ public class Soup {
 	@Column(name = "stock_quantity")
 	private Integer stockQuantity;
 
+	// カロリー
+	@Column(name = "calories")
+	private Integer calories;
+
 	// 画像ファイル名
 	@Column(name = "image_file_name")
 	private String imageFileName;

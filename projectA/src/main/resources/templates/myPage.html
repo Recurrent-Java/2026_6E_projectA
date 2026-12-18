@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+	<!-- 共通META -->
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+
+	<title>マイページ｜いただき麻辣湯</title>
+
+	<!-- 共通CSS -->
+	<th:block th:replace="~{fragment :: styles}"></th:block>
+
+	<!-- マイページ専用CSS -->
+	<link rel="stylesheet" th:href="@{/css/myPage.css}">
+</head>
+
+<body>
+
+	<!-- ヘッダー・ナビゲーション -->
+	<div class="sticky-header">
+		<div th:replace="~{fragment :: header}"></div>
+		<div th:replace="~{fragment :: nav}"></div>
+	</div>
+
+	<!-- メイン -->
+	<main class="myPage">
+
+		<div class="mypage-container">
+
+			<!-- ページタイトル -->
+			<div class="mypage-header">
+				<h1 class="page-title">マイページ</h1>
+
+				<!-- ようこそ・ログアウト -->
+				<div class="welcome-area">
+
+					<p class="welcome-message">
+						ようこそ！
+						<span th:text="${memberName}">山田花子</span>
+						様
+					</p>
+
+					<form th:action="@{/logout}" method="post">
+						<button type="submit" class="logout-button">
+							ログアウト
+						</button>
+					</form>
+
+				</div>
+			</div>
+
+			<!-- 会員情報エリア -->
+			<section class="member-information">
+
+				<h2 class="section-title">会員情報</h2>
+
+				<div class="member-content">
+
+					<!-- 左側：会員情報 -->
+					<div class="member-details">
+
+						<dl class="member-list">
+
+							<div class="member-row">
+								<dt>お名前</dt>
+								<dd th:text="${memberName}">山田花子</dd>
+							</div>
+
+							<div class="member-row">
+								<dt>メールアドレス</dt>
+								<dd th:text="${memberEmail}">
+									sample@example.invalid
+								</dd>
+							</div>
+
+							<div class="member-row">
+								<dt>住所</dt>
+								<dd th:text="${memberAddress}">
+									福岡県福岡市〇〇区〇〇-〇〇
+								</dd>
+							</div>
+
+							<div class="member-row">
+								<dt>電話番号</dt>
+								<dd th:text="${memberPhone}">
+									090-XXXX-XXXX
+								</dd>
+							</div>
+
+						</dl>
+
+						<!-- 編集ボタン -->
+						<div class="edit-buttons">
+
+							<a th:href="@{/editInformation}" class="edit-button">
+								<img th:src="@{/images/pen.png}" alt="鉛筆のイメージ画像" class="button-icon"> 会員情報を編集する
+							</a>
+
+							<a th:href="@{/changePassword}" class="edit-button">
+								<img th:src="@{images/key.png}" alt="鍵のイメージ画像" class="button-icon">
+								パスワードを編集する
+							</a>
+
+							<a th:href="@{/changeAllergy}" class="edit-button">
+								<img th:src="@{/images/dengers.png}" alt="警告のイメージ画像" class="button-icon">
+								アレルギーを編集する
+							</a>
+
+						</div>
+
+					</div>
+
+					<!-- 右側：メッセージ・キャラクター -->
+					<div class="member-message-area">
+
+						<p class="member-message">
+							いつもご利用いただき<br>
+							ありがとうございます！<br><br>
+							今日も美味しい麻辣湯で<br>
+							幸せな１日を。
+						</p>
+
+						<!-- キャラクター画像 -->
+						<img th:src="@{/images/mypage-character.png}" alt="麻辣湯のキャラクター" class="mypage-character">
+
+					</div>
+
+				</div>
+			</section>
+
+
+			<!-- 下部ボタン -->
+			<div class="mypage-bottom-buttons">
+
+				<a th:href="@{/orderHistory}" class="bottom-button history-button">
+					注文履歴
+				</a>
+
+				<a th:href="@{/cancelMembership}" class="bottom-button cancel-button">
+					退会
+				</a>
+
+			</div>
+
+		</div>
+
+	</main>
+
+	<!-- フッター -->
+	<div th:replace="~{fragment :: footer}"></div>
+
+	<!-- JavaScript -->
+	<div th:replace="~{fragment :: scripts}"></div>
+
+</body>
+
+</html>

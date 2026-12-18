@@ -42,13 +42,9 @@ public class Ingredient {
 	@Column(name = "stock_quantity")
 	private Integer stockQuantity;
 
-	// 単価
-	@Column(name = "unit_price")
-	private Integer unitPrice;
-
-	// グラム数
-	@Column(name = "weight_grams")
-	private Integer weightGrams;
+	// カロリー
+	@Column(name = "calories")
+	private Integer calories;
 
 	// 画像ファイル名
 	@Column(name = "image_file_name")
