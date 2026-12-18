@@ -73,13 +73,15 @@ public class PageController {
         @GetMapping("/cart")
         public String cart() {
             return "cart";
-        }
-        
-
-        
+        }  
      // 注文確認画面
         @GetMapping("/orderConfirm")
         public String orderConfirm() {
             return "orderConfirm";
         }
- }
+     // アレルギー登録画面
+      //  @GetMapping("/allergyRegistration")
+       // public String allergyRegistration() {
+        //    return "allergyRegistration";
+        //}
+}
