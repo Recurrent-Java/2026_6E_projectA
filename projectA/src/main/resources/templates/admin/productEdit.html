@@ -2,156 +2,133 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-	<meta charset="UTF-8">
-	<title>商品編集</title>
-	<link rel="stylesheet" th:href="@{/css/admin.css}">
+    <meta charset="UTF-8">
+    <title>商品編集</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
 </head>
 
 <body class="productPage">
 
-	<!-- ヘッダー -->
-	<div th:replace="~{admin/fragment :: header}"></div>
+    <!-- ヘッダー -->
+    <div th:replace="~{admin/fragment :: header}"></div>
 
-	<!-- ナビゲーション -->
-	<div th:replace="~{admin/fragment :: nav('product')}"></div>
+    <!-- ナビゲーション -->
+    <div th:replace="~{admin/fragment :: nav('product')}"></div>
 
-	<main>
+    <main>
+        <h2>商品編集</h2>
 
-		<h2>商品編集</h2>
+        <p th:if="${error != null}" th:text="${error}" class="errorMessage"></p>
+        <p th:if="${message != null}" th:text="${message}" class="successMessage"></p>
 
-		<p th:if="${error != null}" th:text="${error}" class="errorMessage">
-		</p>
+        <form class="productForm"
+              th:action="@{/admin/productEdit}"
+              th:object="${productFormDto}"
+              method="post">
 
-		<p th:if="${message != null}" th:text="${message}" class="successMessage">
-		</p>
+            <input type="hidden" th:field="*{productId}">
 
-		<form class="productForm" th:action="@{/admin/productEdit}" th:object="${productFormDto}" method="post"
-			enctype="multipart/form-data">
+            <div class="formRow">
+                <label for="categoryDisplay">カテゴリ</label>
+                <input type="hidden" th:field="*{category}">
 
-			<input type="hidden" th:field="*{productId}">
+                <select id="categoryDisplay" disabled>
+                    <option value="1" th:selected="${productFormDto.category == 1}">スープ</option>
+                    <option value="2" th:selected="${productFormDto.category == 2}">麺</option>
+                    <option value="3" th:selected="${productFormDto.category == 3}">具材</option>
+                </select>
+            </div>
 
-			<div class="formRow">
+            <div class="formRow">
+                <label for="name">商品名</label>
+                <input type="text" id="name" th:field="*{name}" required>
+            </div>
 
-				<label for="category">カテゴリ</label>
+            <div class="formRow">
+                <label for="calories">カロリー（kcal）</label>
+                <input type="number" id="calories"
+                       th:field="*{calories}" min="0" required>
+            </div>
 
-				<input type="hidden" th:field="*{category}">
+            <div class="formRow">
+                <label for="stock">在庫数</label>
+                <input type="number" id="stock"
+                       th:field="*{stock}" min="0" required>
+            </div>
 
-				<select id="category" disabled>
-				    <option value="1" th:selected="${productFormDto.category == 1}">スープ</option>
-				    <option value="2" th:selected="${productFormDto.category == 2}">麺</option>
-				    <option value="3" th:selected="${productFormDto.category == 3}">具材</option>
-				</select>
+            <div class="formRow">
+                <label for="imageFileName">商品画像</label>
+                <input type="text" id="imageFileName"
+                       th:field="*{imageFileName}"
+                       placeholder="例：bok-choy.png">
+            </div>
 
-			</div>
+            <div class="formRow">
+                <label for="comment">コメント</label>
+                <textarea id="comment" th:field="*{comment}"></textarea>
+            </div>
 
-			<div class="formRow">
+            <div class="formRow">
+                <div class="fieldLabel">アレルゲン</div>
 
-				<label for="name">商品名</label>
+                <div class="allergyBox">
+                    <label th:each="allergen : ${allergenList}">
+                        <input type="checkbox"
+                               th:field="*{allergy}"
+                               th:value="${allergen}">
+                        <span th:text="${allergen}"></span>
+                    </label>
+                </div>
+            </div>
 
-				<input type="text" id="name" th:field="*{name}" required>
+            <div class="buttonArea">
+                <a th:href="@{/admin/productList}" class="backButton">戻る</a>
 
-			</div>
+                <button type="button" class="actionButton" onclick="openModal()">
+                    削除
+                </button>
 
-			<div class="formRow" th:if="${productFormDto.category != 1}">
-			    <label for="price">単価</label>
-			    <input type="text" id="price" th:field="*{price}" inputmode="numeric" required>
-			</div>
+                <button type="submit" class="actionButton">
+                    更新
+                </button>
+            </div>
 
-			<div class="formRow">
+        </form>
 
-				<label for="stock">在庫数</label>
+        <!-- 削除確認モーダル -->
+        <dialog id="deleteModal">
+            <p>本当に削除してもよろしいですか？</p>
 
-				<input type="number" id="stock" th:field="*{stock}" min="0" required>
+            <form th:action="@{/admin/productDelete}" method="post">
 
-			</div>
+                <input type="hidden" name="productId"
+                       th:value="${productFormDto.productId}">
 
-			<div class="formRow">
+                <div class="modalButtons">
 
-				<label for="image">商品画像</label>
+                    <button type="button" class="actionButton" onclick="closeModal()">
+                        キャンセル
+                    </button>
 
-				<input type="text" id="imageFileName"
-				       th:field="*{imageFileName}"
-				       placeholder="例：bok-choy.png">
-			</div>
+                    <button type="submit" class="actionButton">
+                        削除する
+                    </button>
 
-			<div class="formRow">
+                </div>
+            </form>
+        </dialog>
 
-				<label for="comment">コメント</label>
+    </main>
 
-				<textarea id="comment" th:field="*{comment}"></textarea>
+    <script>
+        function openModal() {
+            document.getElementById("deleteModal").showModal();
+        }
 
-			</div>
-
-			<div class="formRow">
-
-				<div class="fieldLabel">アレルゲン</div>
-
-				<div class="allergyBox">
-				    <label th:each="allergen : ${allergenList}">
-				        <input type="checkbox"
-				               th:field="*{allergy}"
-				               th:value="${allergen}">
-				        <span th:text="${allergen}"></span>
-				    </label>
-				</div>
-			</div>
-
-			<div class="buttonArea">
-
-				<a th:href="@{/admin/productList}" class="backButton">戻る</a>
-
-				<button type="button" class="actionButton" onclick="openModal()">
-					削除
-				</button>
-
-				<button type="submit" class="actionButton">
-					更新
-				</button>
-
-			</div>
-
-		</form>
-
-		<!-- 削除確認モーダル -->
-
-		<dialog id="deleteModal">
-
-			<p>本当に削除してもよろしいですか？</p>
-
-			<form th:action="@{/admin/productDelete}" method="post">
-
-				<input type="hidden" name="productId" th:value="${productFormDto.productId}">
-
-				<div class="modalButtons">
-
-					<button type="button" class="actionButton" onclick="closeModal()">
-						キャンセル
-					</button>
-
-					<button type="submit" class="actionButton">
-						削除する
-					</button>
-
-				</div>
-
-			</form>
-
-		</dialog>
-
-	</main>
-
-	<script>
-
-		function openModal() {
-			document.getElementById("deleteModal").showModal();
-		}
-
-		function closeModal() {
-			document.getElementById("deleteModal").close();
-		}
-
-	</script>
+        function closeModal() {
+            document.getElementById("deleteModal").close();
+        }
+    </script>
 
 </body>
-
 </html>

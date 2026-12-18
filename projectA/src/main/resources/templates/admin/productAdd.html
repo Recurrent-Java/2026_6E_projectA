@@ -2,146 +2,116 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-	<meta charset="UTF-8">
-	<title>商品の追加</title>
-	<link rel="stylesheet" th:href="@{/css/admin.css}">
+    <meta charset="UTF-8">
+    <title>商品の追加</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
 </head>
 
 <body class="productPage">
 
-	<!-- ヘッダー -->
-	<div th:replace="~{admin/fragment :: header}"></div>
+    <!-- ヘッダー -->
+    <div th:replace="~{admin/fragment :: header}"></div>
 
-	<!-- ナビゲーション -->
-	<div th:replace="~{admin/fragment :: nav('product')}"></div>
+    <!-- ナビゲーション -->
+    <div th:replace="~{admin/fragment :: nav('product')}"></div>
 
-	<main>
+    <main>
+        <h2>商品の追加</h2>
 
-		<h2>商品の追加</h2>
+        <p th:if="${error != null}" th:text="${error}" class="errorMessage"></p>
+        <p th:if="${message != null}" th:text="${message}" class="successMessage"></p>
 
-		<p th:if="${error != null}" th:text="${error}" class="errorMessage">
-		</p>
+        <form class="productForm"
+              th:action="@{/admin/productAdd}"
+              th:object="${productFormDto}"
+              method="post">
 
-		<p th:if="${message != null}" th:text="${message}" class="successMessage">
-		</p>
+            <div class="formRow">
+                <label for="category">カテゴリ</label>
+                <select id="category" th:field="*{category}">
+                    <option value="1">スープ</option>
+                    <option value="2">麺</option>
+                    <option value="3">具材</option>
+                </select>
+            </div>
 
-		<form class="productForm" th:action="@{/admin/productAdd}" th:object="${productFormDto}" method="post"
-			enctype="multipart/form-data">
+            <div class="formRow" id="ingredientCategoryRow">
+                <label for="ingredientCategoryId">食材カテゴリ</label>
+                <select id="ingredientCategoryId" th:field="*{ingredientCategoryId}">
+                    <option value="">選択してください</option>
+                    <option th:each="category : ${ingredientCategoryList}"
+                            th:value="${category.ingredientCategoryId}"
+                            th:text="${category.ingredientCategoryName}">
+                    </option>
+                </select>
+            </div>
 
-			<div class="formRow">
+            <div class="formRow">
+                <label for="name">商品名</label>
+                <input type="text" id="name" th:field="*{name}" required>
+            </div>
 
-				<label for="category">カテゴリ</label>
+            <div class="formRow">
+                <label for="calories">カロリー（kcal）</label>
+                <input type="number" id="calories"
+                       th:field="*{calories}" min="0" required>
+            </div>
 
-				<select id="category" th:field="*{category}">
-					<option value="1">スープ</option>
-					<option value="2">麺</option>
-					<option value="3">具材</option>
-				</select>
+            <div class="formRow">
+                <label for="stock">在庫数</label>
+                <input type="number" id="stock"
+                       th:field="*{stock}" min="0" required>
+            </div>
 
-			</div>
+            <div class="formRow">
+                <label for="imageFileName">商品画像</label>
+                <input type="text" id="imageFileName"
+                       th:field="*{imageFileName}"
+                       placeholder="例：napa_cabbage.png">
+            </div>
 
-			<div class="formRow">
+            <div class="formRow">
+                <label for="comment">コメント</label>
+                <textarea id="comment" th:field="*{comment}"
+                          placeholder="コメントを入力してください"></textarea>
+            </div>
 
-				<label for="name">商品名</label>
+            <div class="formRow">
+                <div class="fieldLabel">アレルゲン</div>
+                <div class="allergyBox">
+                    <label th:each="allergen : ${allergenList}">
+                        <input type="checkbox"
+                               th:field="*{allergy}"
+                               th:value="${allergen}">
+                        <span th:text="${allergen}"></span>
+                    </label>
+                </div>
+            </div>
 
-				<input type="text" id="name" th:field="*{name}" required>
+            <div class="buttonArea">
+                <a th:href="@{/admin/productList}" class="backButton">戻る</a>
+                <button type="submit" class="actionButton">登録</button>
+            </div>
 
-			</div>
+        </form>
+    </main>
 
-			<div class="formRow">
+    <script>
+        function toggleProductFields() {
+            const isSoup = document.getElementById("category").value === "1";
 
-				<label for="price">単価</label>
+            document.getElementById("ingredientCategoryRow").style.display =
+                isSoup ? "none" : "";
 
-				<input type="text" id="price" th:field="*{price}" inputmode="numeric" required>
+            document.getElementById("ingredientCategoryId").disabled = isSoup;
+            document.getElementById("ingredientCategoryId").required = !isSoup;
+        }
 
-			</div>
+        document.getElementById("category")
+            .addEventListener("change", toggleProductFields);
 
-			<div class="formRow">
-
-				<label for="stock">在庫数</label>
-
-				<input type="number" id="stock" th:field="*{stock}" min="0" required>
-
-			</div>
-
-			<div class="formRow">
-
-				<label for="imageFileName">商品画像</label>
-
-				<input type="text" id="imageFileName"
-				       th:field="*{imageFileName}"
-				       placeholder="例：napa_cabbage.png">
-
-				</div>
-
-			<div class="formRow">
-
-				<label for="comment">コメント</label>
-
-				<textarea id="comment" th:field="*{comment}" placeholder="コメントを入力してください"></textarea>
-
-			</div>
-
-			<div class="formRow">
-
-				<div class="fieldLabel">アレルゲン</div>
-
-				<div class="allergyBox">
-
-					<label>
-						<input type="checkbox" th:field="*{allergy}" value="えび">えび
-					</label>
-
-					<label>
-						<input type="checkbox" th:field="*{allergy}" value="かに">かに
-					</label>
-
-					<label>
-						<input type="checkbox" th:field="*{allergy}" value="くるみ">くるみ
-					</label>
-
-					<label>
-						<input type="checkbox" th:field="*{allergy}" value="小麦">小麦
-					</label>
-
-					<label>
-						<input type="checkbox" th:field="*{allergy}" value="そば">そば
-					</label>
-
-					<label>
-						<input type="checkbox" th:field="*{allergy}" value="卵">卵
-					</label>
-
-					<label>
-						<input type="checkbox" th:field="*{allergy}" value="乳">乳
-					</label>
-
-					<label>
-						<input type="checkbox" th:field="*{allergy}" value="落花生">落花生
-					</label>
-
-					<label>
-						<input type="checkbox" th:field="*{allergy}" value="カシューナッツ">カシューナッツ
-					</label>
-
-				</div>
-
-			</div>
-
-			<div class="buttonArea">
-
-				<a th:href="@{/admin/productList}" class="backButton">戻る</a>
-
-				<button type="submit" class="actionButton">
-					登録
-				</button>
-
-			</div>
-
-		</form>
-
-	</main>
+        toggleProductFields();
+    </script>
 
 </body>
-
 </html>

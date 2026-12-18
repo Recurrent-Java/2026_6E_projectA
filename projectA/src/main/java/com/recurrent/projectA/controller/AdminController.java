@@ -98,7 +98,8 @@ public class AdminController {
                 "productFormDto",
                 new ProductFormDto()
         );
-
+        model.addAttribute("ingredientCategoryList", adminService.getIngredientCategoryList());
+        model.addAttribute("allergenList", adminService.getAllergenList());
         return "admin/productAdd";
     }
 
@@ -109,24 +110,25 @@ public class AdminController {
             BindingResult bindingResult,
             Model model) {
 
+        model.addAttribute("ingredientCategoryList",
+                adminService.getIngredientCategoryList());
+
+        model.addAttribute("allergenList",
+                adminService.getAllergenList());
+
         if (bindingResult.hasErrors()) {
             model.addAttribute("error", "入力内容を確認してください");
             return "admin/productAdd";
         }
 
-        String error = adminService.validateProduct(productFormDto);
+        String error = adminService.registerProduct(productFormDto);
 
         if (error != null) {
             model.addAttribute("error", error);
             return "admin/productAdd";
         }
 
-        model.addAttribute(
-                "message",
-                "入力チェックが完了しました（未保存）"
-        );
-
-        return "admin/productAdd";
+        return "redirect:/admin/productList";
     }
 
     // 商品編集画面
@@ -147,7 +149,7 @@ public class AdminController {
         productFormDto.setProductId(product.getProductId());
         productFormDto.setCategory(product.getCategory());
         productFormDto.setName(product.getName());
-        productFormDto.setPrice(product.getPrice());
+        productFormDto.setCalories(product.getCalories());
         productFormDto.setStock(product.getStock());
         productFormDto.setAllergy(product.getAllergy());
         productFormDto.setComment(product.getComment());

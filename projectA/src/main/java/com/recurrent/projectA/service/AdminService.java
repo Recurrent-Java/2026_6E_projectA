@@ -16,6 +16,8 @@ import com.recurrent.projectA.dto.ProductListDto;
 import com.recurrent.projectA.entity.Administrator;
 import com.recurrent.projectA.entity.Ingredient;
 import com.recurrent.projectA.entity.IngredientAllergen;
+import com.recurrent.projectA.entity.IngredientCategoryMaster;
+import com.recurrent.projectA.entity.IngredientUnitSetting;
 import com.recurrent.projectA.entity.Soup;
 import com.recurrent.projectA.entity.SoupAllergen;
 import com.recurrent.projectA.entity.User;
@@ -23,13 +25,13 @@ import com.recurrent.projectA.entity.UserAllergen;
 import com.recurrent.projectA.repository.AdministratorRepository;
 import com.recurrent.projectA.repository.AllergenMasterRepository;
 import com.recurrent.projectA.repository.IngredientAllergenRepository;
+import com.recurrent.projectA.repository.IngredientCategoryMasterRepository;
 import com.recurrent.projectA.repository.IngredientRepository;
+import com.recurrent.projectA.repository.IngredientUnitSettingRepository;
 import com.recurrent.projectA.repository.SoupAllergenRepository;
 import com.recurrent.projectA.repository.SoupRepository;
 import com.recurrent.projectA.repository.UserAllergenRepository;
 import com.recurrent.projectA.repository.UserRepository;
-
-
 @Service
 public class AdminService {
 
@@ -42,6 +44,8 @@ public class AdminService {
     private final IngredientAllergenRepository ingredientAllergenRepository;
     private final SoupRepository soupRepository;
     private final SoupAllergenRepository soupAllergenRepository;
+    private final IngredientCategoryMasterRepository ingredientCategoryMasterRepository;
+    private final IngredientUnitSettingRepository ingredientUnitSettingRepository;
 
     public AdminService(
             UserRepository userRepository,
@@ -52,7 +56,9 @@ public class AdminService {
             IngredientRepository ingredientRepository,
             IngredientAllergenRepository ingredientAllergenRepository,
             SoupRepository soupRepository,
-            SoupAllergenRepository soupAllergenRepository) {
+            SoupAllergenRepository soupAllergenRepository,
+            IngredientCategoryMasterRepository ingredientCategoryMasterRepository,
+            IngredientUnitSettingRepository ingredientUnitSettingRepository) {
 
         this.userRepository = userRepository;
         this.allergenMasterRepository = allergenMasterRepository;
@@ -63,6 +69,8 @@ public class AdminService {
         this.ingredientAllergenRepository = ingredientAllergenRepository;
         this.soupRepository = soupRepository;
         this.soupAllergenRepository = soupAllergenRepository;
+        this.ingredientCategoryMasterRepository = ingredientCategoryMasterRepository;
+        this.ingredientUnitSettingRepository = ingredientUnitSettingRepository;
     }
     // 商品情報の入力チェック
     public String validateProduct(ProductFormDto productFormDto) {
@@ -77,12 +85,11 @@ public class AdminService {
                 || productFormDto.getName().isBlank()) {
             return "商品名を入力してください";
         }
-        if (productFormDto.getCategory() != 1) {
-            if (productFormDto.getPrice() == null || productFormDto.getPrice() < 0) {
-                return "単価を正しく入力してください";
-            }
+        if (productFormDto.getCalories() == null
+                || productFormDto.getCalories() < 0) {
+            return "カロリーを正しく入力してください";
         }
-
+        
         if (productFormDto.getStock() == null
                 || productFormDto.getStock() < 0) {
             return "在庫数を正しく入力してください";
@@ -238,9 +245,9 @@ public class AdminService {
             product.setProductId(ingredient.getIngredientId());
             product.setName(ingredient.getIngredientName());
             product.setStock(ingredient.getStockQuantity());
+            product.setCalories(ingredient.getCalories());
             product.setImage(ingredient.getImageFileName());
             product.setComment(ingredient.getComment());
-
             // 麺とトッピングの分類
             if ("麺類".equals(ingredient.getIngredientCategory()
                     .getIngredientCategoryName())) {
@@ -286,7 +293,102 @@ public class AdminService {
 
         return null;
     }
-    
+ // 新商品の登録
+    @Transactional
+    public String registerProduct(ProductFormDto dto) {
+
+        String error = validateProduct(dto);
+
+        if (error != null) {
+            return error;
+        }
+
+        // 選択されたアレルゲンを取得
+        var allergens = allergenMasterRepository.findAll()
+                .stream()
+                .filter(a -> dto.getAllergy() != null
+                        && dto.getAllergy().contains(a.getAllergenName()))
+                .toList();
+
+        if (dto.getAllergy() != null
+                && allergens.size() != dto.getAllergy().size()) {
+            return "アレルゲンが正しくありません";
+        }
+
+        // スープの登録
+        if (dto.getCategory() == 1) {
+
+            Soup soup = new Soup();
+            soup.setCalories(dto.getCalories());
+
+            soup.setSoupName(dto.getName());
+            soup.setStockQuantity(dto.getStock());
+            soup.setImageFileName(dto.getImageFileName());
+            soup.setComment(dto.getComment());
+
+            soupRepository.save(soup);
+
+            for (var allergen : allergens) {
+
+                SoupAllergen soupAllergen = new SoupAllergen();
+
+                soupAllergen.setSoup(soup);
+                soupAllergen.setAllergen(allergen);
+
+                soupAllergenRepository.save(soupAllergen);
+            }
+
+        } else {
+
+            // 食材カテゴリの確認
+            if (dto.getIngredientCategoryId() == null) {
+                return "食材カテゴリを選択してください";
+            }
+
+            IngredientCategoryMaster category =
+                    ingredientCategoryMasterRepository
+                            .findById(dto.getIngredientCategoryId())
+                            .orElse(null);
+
+            if (category == null) {
+                return "食材カテゴリが正しくありません";
+            }
+
+            int productCategory =
+                    "麺類".equals(category.getIngredientCategoryName()) ? 2 : 3;
+
+            if (!dto.getCategory().equals(productCategory)) {
+                return "カテゴリと食材カテゴリが一致していません";
+            }
+
+          
+            // 食材の登録
+            Ingredient ingredient = new Ingredient();
+
+            ingredient.setIngredientName(dto.getName());
+            ingredient.setIngredientCategory(category);
+            ingredient.setStockQuantity(dto.getStock());
+            ingredient.setCalories(dto.getCalories());
+            ingredient.setImageFileName(dto.getImageFileName());
+            ingredient.setComment(dto.getComment());
+
+            ingredientRepository.save(ingredient);
+
+            // アレルゲンの登録
+            for (var allergen : allergens) {
+
+                IngredientAllergen ingredientAllergen =
+                        new IngredientAllergen();
+
+                ingredientAllergen.setIngredient(ingredient);
+                ingredientAllergen.setAllergen(allergen);
+
+                ingredientAllergenRepository.save(ingredientAllergen);
+            }
+        }
+
+        return null;
+    }
     
  // 商品情報の更新
  // 商品情報の更新
@@ -315,6 +417,7 @@ public class AdminService {
             }
             soup.setSoupName(dto.getName());
             soup.setStockQuantity(dto.getStock());
+            soup.setCalories(dto.getCalories());
             soup.setComment(dto.getComment());
             soup.setImageFileName(dto.getImageFileName()); // 追加
 
@@ -354,6 +457,7 @@ public class AdminService {
 
             ingredient.setIngredientName(dto.getName());
             ingredient.setStockQuantity(dto.getStock());
+            ingredient.setCalories(dto.getCalories());
             ingredient.setComment(dto.getComment());
             ingredient.setImageFileName(dto.getImageFileName()); // 追加
 
@@ -380,6 +484,16 @@ public class AdminService {
         }
 
         return null;
+    }
+ // 食材の基本単位設定を取得
+    public IngredientUnitSetting getIngredientUnitSetting() {
+        return ingredientUnitSettingRepository.findById(1)
+                .orElseThrow(() ->
+                        new IllegalStateException("食材基本単位設定が存在しません"));
+    }
+ // 食材カテゴリ一覧の取得
+    public List<IngredientCategoryMaster> getIngredientCategoryList() {
+        return ingredientCategoryMasterRepository.findAll();
     }
  // アレルゲンマスタから全アレルゲン名を取得
     public List<String> getAllergenList() {

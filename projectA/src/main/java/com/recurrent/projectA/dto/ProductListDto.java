@@ -17,4 +17,5 @@ public class ProductListDto {
     private String image;
     private List<String> allergy;
     private String comment;
+    private Integer calories;
 }

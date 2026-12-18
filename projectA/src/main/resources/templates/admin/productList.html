@@ -35,7 +35,7 @@
                     <tr>
                         <th>商品ID</th>
                         <th>商品名</th>
-                        <th>単価</th>
+                       <th>カロリー（kcal）</th>
                         <th>在庫数</th>
                         <th>アレルギー</th>
                         <th>編集</th>
@@ -46,7 +46,7 @@
                     <tr th:each="product : ${productList}" th:if="${product.category == 1}">
                         <td th:text="${product.productId}"></td>
                         <td th:text="${product.name}"></td>
-                        <td th:text="${product.price}"></td>
+                        <td th:text="${product.calories}"></td>
                         <td th:text="${product.stock}"></td>
 
                         <td th:text="${product.allergy == null
@@ -73,7 +73,7 @@
                     <tr>
                         <th>商品ID</th>
                         <th>商品名</th>
-                        <th>単価</th>
+                     <th>カロリー（kcal）</th>
                         <th>在庫数</th>
                         <th>アレルギー</th>
                         <th>編集</th>
@@ -84,7 +84,7 @@
                     <tr th:each="product : ${productList}" th:if="${product.category == 2}">
                         <td th:text="${product.productId}"></td>
                         <td th:text="${product.name}"></td>
-                        <td th:text="${product.price}"></td>
+                        <td th:text="${product.calories}"></td>
                         <td th:text="${product.stock}"></td>
 
                         <td th:text="${product.allergy == null
@@ -111,7 +111,7 @@
                     <tr>
                         <th>商品ID</th>
                         <th>商品名</th>
-                        <th>単価</th>
+						<th>カロリー（kcal）</th>
                         <th>在庫数</th>
                         <th>アレルギー</th>
                         <th>編集</th>
@@ -122,7 +122,7 @@
                     <tr th:each="product : ${productList}" th:if="${product.category == 3}">
                         <td th:text="${product.productId}"></td>
                         <td th:text="${product.name}"></td>
-                        <td th:text="${product.price}"></td>
+                        <td th:text="${product.calories}"></td>
                         <td th:text="${product.stock}"></td>
 
                         <td th:text="${product.allergy == null
