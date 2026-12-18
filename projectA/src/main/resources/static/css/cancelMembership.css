@@ -1,23 +1,44 @@
 /* メイン */
 .cancelMembership-main {
-    padding: 25px 0;
+    width: 90%;
+    max-width: 1120px;
+    margin: 30px auto 40px;
+    color: var(--text-base);
+    font-family: "Noto Sans JP", sans-serif;
+}
+
+/* サイズ計算 */
+.cancelMembership-main,
+.cancelMembership-main *,
+.cancelMembership-modal,
+.cancelMembership-modal * {
+    box-sizing: border-box;
 }
 
 /* 背景コンテナ */
 .cancelMembership-container {
     position: relative;
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 35px 130px 65px;
+    width: 100%;
+    padding: 35px 40px 25px;
     background-color: var(--bg-base2);
     border-radius: 20px;
 }
 
+/* ページ見出し */
+.cancelMembership-container .page-title {
+    margin: 0 0 25px;
+    color: var(--text-heading);
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+}
+
 /* 白いコンテンツ枠 */
-.payment-content {
+.cancelMembership-content {
+    width: 100%;
     max-width: 850px;
     margin: 0 auto;
-    padding: 20px 30px 16px;
+    padding: 30px 40px;
     background-color: var(--bg-base1);
     border: 2px solid #CDA65C;
     border-radius: 20px;
@@ -28,8 +49,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 40px;
-    margin-bottom: 45px;
+    gap: 30px;
+    margin-bottom: 25px;
 }
 
 /* 注意アイコン */
@@ -37,12 +58,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 85px;
-    height: 85px;
+    width: 75px;
+    height: 75px;
     background-color: var(--bg-accent-pink);
     border-radius: 50%;
     color: var(--bg-header-tab);
-    font-size: 65px;
+    font-size: 50px;
     font-weight: 700;
     flex-shrink: 0;
 }
@@ -51,15 +72,15 @@
 .cancelMembership-warningText h2 {
     margin: 0 0 10px;
     color: var(--text-heading);
-    font-size: 28px;
+    font-size: 24px;
     font-weight: 700;
 }
 
 /* 注意事項の本文 */
 .cancelMembership-warningText p {
     margin: 0 0 5px;
-    font-size: 14px;
     color: var(--text-base);
+    font-size: 14px;
 }
 
 .cancelMembership-warningText ul {
@@ -79,25 +100,27 @@
 
 /* 退会理由 */
 .cancelMembership-reason {
-    margin: 0 10px 30px;
+    margin: 0 0 25px;
 }
 
 .cancelMembership-reason label {
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
+    color: var(--text-heading);
     font-size: 16px;
+    font-weight: 700;
 }
 
 .cancelMembership-reason select {
     width: 100%;
-    height: 36px;
+    height: 45px;
     padding: 0 15px;
     background-color: var(--bg-base1);
     border: 1px solid var(--border-pink);
-    border-radius: 10px;
+    border-radius: 8px;
     color: var(--text-base);
     font-size: 14px;
-    cursor: default;
+    cursor: pointer;
 }
 
 /* 同意チェック */
@@ -105,9 +128,9 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    margin: 0 10px 45px;
+    margin: 0 0 30px;
     font-size: 14px;
-    cursor: default;
+    cursor: pointer;
 }
 
 .cancelMembership-agreement input {
@@ -115,55 +138,77 @@
     height: 18px;
     margin: 0;
     accent-color: var(--bg-header-tab);
-    cursor: default;
+    cursor: pointer;
+    flex-shrink: 0;
 }
 
 /* ボタン配置 */
 .cancelMembership-buttons {
     display: flex;
     justify-content: center;
-    gap: 35px;
+    gap: 40px;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
 }
 
-/* キャンセルボタン */
-.cancelMembership-back {
+/* ボタン共通 */
+.cancelMembership-back,
+.cancelMembership-submit,
+.cancelMembership-modalBack,
+.cancelMembership-modalSubmit {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 230px;
-    height: 42px;
-    background-color: var(--bg-base1);
+    width: 45%;
+    min-height: 45px;
+    padding: 10px 12px;
     border: 1px solid var(--bg-header-tab);
     border-radius: 10px;
-    color: var(--text-heading);
+    font-family: inherit;
     font-size: 16px;
     font-weight: 700;
+    text-align: center;
     text-decoration: none;
-    cursor: default;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+/* キャンセルボタン */
+.cancelMembership-back,
+.cancelMembership-modalBack {
+    background-color: var(--bg-base1);
+    color: var(--text-heading);
 }
 
 /* 退会ボタン */
-.cancelMembership-submit {
-    width: 230px;
-    height: 42px;
+.cancelMembership-submit,
+.cancelMembership-modalSubmit {
     background-color: var(--bg-header-tab);
-    border: 1px solid var(--bg-header-tab);
-    border-radius: 10px;
     color: #FFFFFF;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: default;
+}
+
+/* ホバー */
+.cancelMembership-back:hover,
+.cancelMembership-submit:hover,
+.cancelMembership-modalBack:hover,
+.cancelMembership-modalSubmit:hover {
+    opacity: 0.75;
+}
+
+.cancelMembership-back:hover {
+    color: var(--text-heading);
 }
 
 /* 泣いているまーたん */
 .cancelMembership-mascot {
-    position: absolute;
-    right: 0;
-    bottom: 25px;
-    width: 190px;
+    display: block;
+    width: 100px;
     height: auto;
+    margin: 20px 0 0 auto;
     pointer-events: none;
 }
+
 /* =========================
    退会確認モーダル
 ========================= */
@@ -175,7 +220,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgba(255, 255, 255, 0.25);
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.45);
     z-index: 2000;
 }
 
@@ -189,20 +235,21 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    width: 600px;
-    min-height: 450px;
-    padding: 40px;
+    width: 100%;
+    max-width: 520px;
+    padding: 40px 30px;
     background-color: var(--bg-base1);
+    border: 2px solid #CDA65C;
     border-radius: 20px;
-    box-shadow: 0 3px 5px var(--border-gold);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
     text-align: center;
 }
 
 /* メイン見出し */
 .cancelMembership-modalContent h2 {
-    margin: 0 0 25px;
+    margin: 0 0 20px;
     color: var(--bg-header-tab);
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 700;
 }
 
@@ -210,7 +257,7 @@
 .cancelMembership-modalContent h3 {
     margin: 0 0 12px;
     color: var(--text-base);
-    font-size: 26px;
+    font-size: 20px;
     font-weight: 700;
 }
 
@@ -218,38 +265,78 @@
 .cancelMembership-modalContent p {
     margin: 0;
     color: var(--text-base);
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 14px;
 }
 
-/* ボタン配置 */
+/* モーダルボタン配置 */
 .cancelMembership-modalButtons {
     display: flex;
     justify-content: center;
-    gap: 40px;
-    margin-top: 45px;
+    gap: 20px;
+    margin-top: 30px;
 }
 
-/* キャンセルボタン */
-.cancelMembership-modalBack {
-    width: 240px;
-    height: 44px;
-    background-color: var(--bg-base1);
-    border: 1px solid var(--bg-header-tab);
-    border-radius: 10px;
-    color: var(--text-heading);
-    font-size: 16px;
-    cursor: default;
-}
+/* =========================
+   スマートフォン対応
+========================= */
 
-/* 退会ボタン */
-.cancelMembership-modalSubmit {
-    width: 240px;
-    height: 44px;
-    background-color: var(--bg-header-tab);
-    border: 1px solid var(--bg-header-tab);
-    border-radius: 10px;
-    color: #FFFFFF;
-    font-size: 16px;
-    cursor: default;
+@media screen and (max-width: 767px) {
+
+    .cancelMembership-main {
+        width: 94%;
+        margin: 20px auto 30px;
+    }
+
+    .cancelMembership-container {
+        padding: 25px 14px 20px;
+        border-radius: 16px;
+    }
+
+    .cancelMembership-container .page-title {
+        font-size: 22px;
+    }
+
+    .cancelMembership-content {
+        padding: 20px 16px;
+    }
+
+    .cancelMembership-warning {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .cancelMembership-warningText h2 {
+        font-size: 20px;
+        text-align: center;
+    }
+
+    .cancelMembership-buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .cancelMembership-back,
+    .cancelMembership-submit {
+        width: 100%;
+    }
+
+    .cancelMembership-mascot {
+        width: 80px;
+    }
+
+    .cancelMembership-modalContent {
+        padding: 30px 20px;
+    }
+
+    .cancelMembership-modalContent h2 {
+        font-size: 22px;
+    }
+
+    .cancelMembership-modalContent h3 {
+        font-size: 18px;
+    }
+
+    .cancelMembership-modalButtons {
+        gap: 12px;
+    }
 }
