@@ -25,7 +25,7 @@
 		<p th:if="${message != null}" th:text="${message}" class="successMessage">
 		</p>
 
-		<form th:action="@{/admin/orderDetail}" th:object="${orderStatusDto}" method="post">
+		<form th:action="@{/admin/orderDetail}" th:object="${deliveryDto}" method="post">
 
 			<input type="hidden" th:field="*{orderId}">
 
@@ -45,17 +45,25 @@
 
 				<tr>
 					<th>電話番号</th>
-					<td>未設定</td>
+					<td th:text="${order != null and order.deliveryDto != null
+						? order.deliveryDto.phone
+						: '未設定'}"></td>
 				</tr>
 
 				<tr>
 					<th>郵便番号</th>
-					<td>未設定</td>
+					<td th:text="${order != null and order.deliveryDto != null
+						? order.deliveryDto.postalCode
+						: '未設定'}"></td>
 				</tr>
 
 				<tr>
 					<th>配送先</th>
-					<td>未設定</td>
+					<td th:text="${order != null and order.deliveryDto != null
+						? order.deliveryDto.prefecture
+							+ order.deliveryDto.city
+							+ order.deliveryDto.addressLine
+						: '未設定'}"></td>
 				</tr>
 
 				<tr>
@@ -87,37 +95,74 @@
 						<div th:if="${order != null}">
 
 							<!-- 注文料理一覧 -->
-							<div th:each="dish, dishStat : ${order.orderDishDtos}">
+							<div class="dishBlock" th:each="dish, dishStat : ${order.orderDishDtos}">
 
 								<h3 th:text="|料理 ${dishStat.count}|"></h3>
 
-								<p>
-									スープ：
-									<span th:text="${dish.soupName}"></span>
-								</p>
+								<!-- 注文料理基本情報 -->
+								<div class="dishInfo">
 
-								<p>
-									辛さ：
-									<span th:text="${dish.spyceLevel}"></span>
-								</p>
+									<!-- 1行目：料理情報 -->
+									<div class="dishInfoRow">
 
-								<p>
-									単価：
-									<span th:text="|${dish.totalPrice}円|"></span>
-								</p>
+										<!-- スープ -->
+										<span>
+											スープ：
+											<span th:text="${dish.soupName}"></span>
+										</span>
 
-								<p>
-									数量：
-									<span th:text="|${dish.quantity}杯|"></span>
-								</p>
+										<!-- 辛さ -->
+										<span>
+											辛さ：
+											<span th:switch="${dish.spyceLevel}">
+												<span th:case="0">なし</span>
+												<span th:case="1">ちょい辛</span>
+												<span th:case="2">小辛</span>
+												<span th:case="3">中辛</span>
+												<span th:case="4">大辛</span>
+												<span th:case="5">激辛</span>
+												<span th:case="*">未設定</span>
+											</span>
+										</span>
 
-								<p>
-									小計：
-									<span th:text="|${dish.subtotal}円|"></span>
-								</p>
+										<!-- 1杯の総カロリー -->
+										<span>
+											1杯の総カロリー：
+											<span th:text="|${dish.bowlCalories}kcal|"></span>
+										</span>
+
+									</div>
+
+									<!-- 2行目：金額・数量情報 -->
+									<div class="dishInfoRow">
+
+										<!-- 1杯の値段 -->
+										<span>
+											1杯の値段：
+											<span
+												th:text="|${#numbers.formatInteger(dish.totalPrice, 1, 'COMMA')}円|"></span>
+										</span>
+
+										<!-- 数量 -->
+										<span>
+											数量：
+											<span th:text="|${dish.quantity}杯|"></span>
+										</span>
+
+										<!-- 小計 -->
+										<span>
+											小計：
+											<span
+												th:text="|${#numbers.formatInteger(dish.subtotal, 1, 'COMMA')}円|"></span>
+										</span>
+
+									</div>
+
+								</div>
 
 								<!-- 注文料理食材一覧 -->
-								<table>
+								<table class="dishIngredientTable">
+
 									<thead>
 										<tr>
 											<th>食材名</th>
@@ -127,6 +172,7 @@
 									</thead>
 
 									<tbody>
+
 										<tr th:each="ingredient : ${dish.orderDishIngredients}">
 
 											<td th:text="${ingredient.ingredientName}"></td>
@@ -136,10 +182,13 @@
 											<td th:text="|${ingredient.unitPrice}円|"></td>
 
 										</tr>
+
 									</tbody>
+
 								</table>
 
-								<hr th:unless="${dishStat.last}">
+								<!-- 料理ごとの区切り線 -->
+								<hr class="dishDivider" th:unless="${dishStat.last}">
 
 							</div>
 
@@ -152,33 +201,37 @@
 
 				<tr>
 
-					<th>注文ステータス</th>
+					<th>配達ステータス</th>
 
 					<td>
 
-						<div class="statusBox">
+						<div class="statusBox" th:if="${order != null and order.deliveryDto != null}">
 
 							<label>
-								<input type="radio" th:field="*{status}" value="1">
+								<input type="radio" th:field="*{deliveryStatusId}" value="1">
 								準備中
 							</label>
 
 							<label>
-								<input type="radio" th:field="*{status}" value="2">
-								配送中
+								<input type="radio" th:field="*{deliveryStatusId}" value="2">
+								配達中
 							</label>
 
 							<label>
-								<input type="radio" th:field="*{status}" value="3">
+								<input type="radio" th:field="*{deliveryStatusId}" value="3">
 								配達完了
 							</label>
 
 							<label>
-								<input type="radio" th:field="*{status}" value="4">
+								<input type="radio" th:field="*{deliveryStatusId}" value="4">
 								キャンセル
 							</label>
 
 						</div>
+
+						<span th:if="${order == null or order.deliveryDto == null}">
+							未設定
+						</span>
 
 					</td>
 
