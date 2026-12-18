@@ -22,6 +22,7 @@
 
 	<main class="cart-page">
 
+
 		<div class="cart-container">
 
 			<div class="cart-panel">
@@ -43,27 +44,35 @@
 					<div th:if="${cartItems != null and not #lists.isEmpty(cartItems)}">
 
 						<!-- 注文内容の繰り返し -->
-						<div class="cart-order" th:each="order : ${cartItems}">
+						<!-- 注文内容の繰り返し（iterStat を追加して何番目の注文か取得） -->
+						<div class="cart-order" th:each="order, iterStat : ${cartItems}">
 
 							<!-- スープ名・辛さ・注文数量 -->
 							<div class="cart-order-header">
-
 								<h2>
 									<span th:text="${order.soupName}"></span>
 									（<span th:text="${order.spicyLevel}"></span>）
 								</h2>
 
-								<div class="cart-quantity">
-
-									<button type="button">－</button>
+								<div class="cart-quantity d-flex align-items-center gap-2">
+									<!-- マイナスボタン -->
+									<form th:action="@{/cart/updateQuantity}" method="post" class="m-0">
+										<input type="hidden" name="index" th:value="${iterStat.index}">
+										<input type="hidden" name="delta" value="-1">
+										<button type="submit" th:disabled="${order.quantity <= 1}">－</button>
+									</form>
 
 									<span th:text="${order.quantity}"></span>
 
-									<button type="button">＋</button>
-
+									<!-- プラスボタン -->
+									<form th:action="@{/cart/updateQuantity}" method="post" class="m-0">
+										<input type="hidden" name="index" th:value="${iterStat.index}">
+										<input type="hidden" name="delta" value="1">
+										<button type="submit">＋</button>
+									</form>
 								</div>
-
 							</div>
+
 
 							<!-- 食材一覧 -->
 							<table class="cart-table">
@@ -98,7 +107,7 @@
 								<div>
 									<span>1杯あたりの金額</span>
 									<span>
-										<span th:text="${order.totalPrice}"></span>円
+										<span class="unit-price" th:text="${order.totalPrice}"></span>円
 									</span>
 								</div>
 
@@ -110,13 +119,13 @@
 								</div>
 								<div>
 									<span>注文数量</span>
-									<span th:text="${order.quantity}"></span>
+									<span class="summary-qty-value" th:text="${order.quantity}"></span>
 								</div>
 
 								<div class="cart-subtotal">
 									<span>小計</span>
 									<span>
-										<span th:text="${order.subtotal}"></span>円
+										<span class="subtotal-value" th:text="${order.subtotal}"></span>円
 									</span>
 								</div>
 
@@ -124,12 +133,12 @@
 
 							<!-- 内容修正 -->
 							<div class="cart-edit-area">
-
-								<button type="button" class="cart-edit-button">
+								<a th:href="@{/cart/edit(index=${iterStat.index})}"
+									class="cart-edit-button text-center text-decoration-none d-inline-flex justify-content-center align-items-center">
 									内容を修正する
-								</button>
-
+								</a>
 							</div>
+
 
 						</div>
 
@@ -139,58 +148,139 @@
 							<span>支払合計</span>
 
 							<strong>
-								<span th:text="${totalPrice}"></span>円
+								<span class="grand-total-value" th:text="${totalPrice}"></span>円
 							</strong>
 
 						</div>
 
 						<!-- 注文取消 -->
-						<button type="button" class="cart-cancel-button">
-							注文取消
-						</button>
+						<form th:action="@{/cart/clear}" method="post" class="m-0">
+							<button type="submit" class="cart-cancel-button"
+								onclick="return confirm('カート内の注文をすべて取り消しますか？');">
+								注文取消
+							</button>
+						</form>
+
+
+					</div>
+
+					<!-- 注意事項：常に表示 -->
+					<div class="cart-notice">
+
+						<strong>★ご注文時の注意事項</strong>
+
+						<p>
+							注文確定後のキャンセルはできませんので、ご注意ください。
+						</p>
 
 					</div>
 
 				</div>
 
-				<!-- 注意事項：常に表示 -->
-				<div class="cart-notice">
+				<!-- 下部ボタン -->
+				<div class="cart-actions">
 
-					<strong>★ご注文時の注意事項</strong>
+					<!-- 注文追加：常に表示 -->
+					<a th:href="@{/products}" class="cart-add-button">
+						注文を追加する
+					</a>
 
-					<p>
-						注文確定後のキャンセルはできませんので、ご注意ください。
-					</p>
+					<!-- 商品がある場合のみ表示 -->
+					<a th:href="@{/order/confirm}" id="confirmOrderBtn"
+						class="cart-confirm-button text-center text-decoration-none d-inline-flex justify-content-center align-items-center"
+						th:if="${cartItems != null and not #lists.isEmpty(cartItems)}"
+						th:data-allergy-status="${allergyCheck != null ? allergyCheck.status : 'NONE'}">
+						注文内容を確認する
+					</a>
+
+
 
 				</div>
 
 			</div>
 
-			<!-- 下部ボタン -->
-			<div class="cart-actions">
+			<!-- =========================
+		         モーダル①：該当アレルギー食材がある場合
+		    ========================== -->
+			<div class="modal fade" id="allergyMatchModal" tabindex="-1" aria-hidden="true">
+				<div class="modal-dialog modal-dialog-centered modal-lg">
+					<div class="modal-content border-0 shadow" style="border-radius: 20px; padding: 30px 20px;">
+						<div class="modal-body text-center" th:if="${allergyCheck != null}">
 
-				<!-- 注文追加：常に表示 -->
-				<a th:href="@{/products}" class="cart-add-button">
-					注文を追加する
-				</a>
+							<h4 class="fw-bold mb-4" style="color: #801717;">
+								該当アレルギー食材がありますがよろしいですか？
+							</h4>
 
-				<!-- 商品がある場合のみ表示 -->
-				<button type="button" class="cart-confirm-button"
-					th:if="${cartItems != null and not #lists.isEmpty(cartItems)}">
-					注文内容を確認する
-				</button>
+							<!-- 一致した料理と食材のリスト -->
+							<div class="d-inline-block text-start mb-4" style="color: #351313; font-weight: bold;">
+								<div th:each="dish : ${allergyCheck.matchedDishes}" class="mb-3">
+									<div th:text="${dish.dishTitle}">麻辣スープ（小辛）</div>
+									<ul class="list-unstyled ps-2 mb-0">
+										<li th:each="item : ${dish.matchedItems}">
+											・<span th:text="${item}">豚肉</span>
+										</li>
+									</ul>
+								</div>
+							</div>
 
+							<!-- ボタンエリア -->
+							<div class="d-flex justify-content-center gap-4 mt-2">
+								<button type="button" class="btn btn-outline-custom px-4 py-2"
+									style="min-width: 220px; border-radius: 10px;" data-bs-dismiss="modal">
+									注文内容を変更する
+								</button>
+								<a th:href="@{/order/confirm}" class="btn btn-custom px-4 py-2"
+									style="min-width: 220px; border-radius: 10px;">
+									確定する
+								</a>
+							</div>
+
+						</div>
+					</div>
+				</div>
 			</div>
 
-		</div>
+			<!-- =========================
+		         モーダル②：アレルギー未登録の場合
+		    ========================== -->
+			<div class="modal fade" id="allergyUnregisteredModal" tabindex="-1" aria-hidden="true">
+				<div class="modal-dialog modal-dialog-centered modal-lg">
+					<div class="modal-content border-0 shadow" style="border-radius: 20px; padding: 30px 20px;">
+						<div class="modal-body text-center">
+
+							<h4 class="fw-bold mb-4" style="color: #801717;">
+								アレルギー情報が未登録ですが、<br>注文を確定してもよろしいですか？
+							</h4>
+
+							<!-- ボタンエリア -->
+							<div class="d-flex justify-content-center gap-4 mt-4">
+								<a th:href="@{/changeAllergy}" class="btn btn-outline-custom px-4 py-2"
+									style="min-width: 220px; border-radius: 10px;">
+									アレルギーを登録する
+								</a>
+								<a th:href="@{/order/confirm}" class="btn btn-custom px-4 py-2"
+									style="min-width: 220px; border-radius: 10px;">
+									確定する
+								</a>
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+	</main>
+
 
 	</main>
 
 	<!-- フッター -->
 	<div th:replace="~{fragment :: footer}"></div>
 
-	<!-- JavaScript -->
+
 	<div th:replace="~{fragment :: scripts}"></div>
+	<!-- カートJavaScript -->
+	<script th:src="@{/js/cart.js}"></script>
+
 
 </body>
 
