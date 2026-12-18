@@ -34,7 +34,11 @@
 
 			</div>
 
-			<form id="allergyRegistration-form">
+			<form id="allergyRegistration-form" th:action="@{/allergyRegistration}" method="post">
+
+				<!-- エラーメッセージ -->
+				<p th:if="${error != null}" th:text="${error}" style="color: red;">
+				</p>
 
 				<!-- アレルギーの有無 -->
 				<h2>■ アレルギーの有無（任意）</h2>
@@ -56,120 +60,49 @@
 
 				</div>
 
-				<input type="hidden" id="allergyStatus" name="allergyStatus" value="unanswered">
+				<input type="hidden" id="allergyStatus" name="allergyStatus"
+					th:value="${allergyStatus != null ? allergyStatus : 'unanswered'}">
 
 				<!-- アレルギー情報 -->
 				<h2>■ アレルギー情報</h2>
 
-				<div class="allergyRegistration-grid">
+				<div class="allergyRegistration-grid" th:with="imageMap=${ {
+				        1: 'shrimp.png',
+				        2: 'crab.png',
+				        3: 'wheat.png',
+				        4: 'soba.png',
+				        5: 'egg.png',
+				        6: 'milk.png',
+				        7: 'peanut.png',
+				        8: 'walnut.png',
+				        9: 'cashew.png',
+				        10: 'sesame.png',
+				        11: 'soybean.png',
+				        12: 'pork.png',
+				        13: 'beef.png',
+				        14: 'chicken.png',
+				        15: 'fish.png'
+				    } }">
 
-					<!-- えび -->
-					<label class="allergyRegistration-item">
-						<input type="checkbox" name="allergies" value="shrimp">
-						<img th:src="@{/images/shrimp.png}" alt="">
-						<span>えび</span>
-					</label>
+					<!-- アレルゲンマスタから一覧を表示 -->
+					<label class="allergyRegistration-item" th:each="allergen : ${allergenList}">
 
-					<!-- かに -->
-					<label class="allergyRegistration-item">
-						<input type="checkbox" name="allergies" value="crab">
-						<img th:src="@{/images/crab.png}" alt="">
-						<span>かに</span>
-					</label>
+						<input type="checkbox" name="allergies" th:value="${allergen.allergenId}" th:checked="${selectedAllergenIds != null
+								and selectedAllergenIds.contains(allergen.allergenId)}">
 
-					<!-- 小麦 -->
-					<label class="allergyRegistration-item">
-						<input type="checkbox" name="allergies" value="wheat">
-						<img th:src="@{/images/wheat.png}" alt="">
-						<span>小麦</span>
-					</label>
+						<img th:if="${imageMap[allergen.allergenId] != null}"
+							th:src="@{/images/{fileName}(fileName=${imageMap[allergen.allergenId]})}" alt="">
 
-					<!-- そば -->
-					<label class="allergyRegistration-item">
-						<input type="checkbox" name="allergies" value="soba">
-						<img th:src="@{/images/soba.png}" alt="">
-						<span>そば</span>
-					</label>
+						<span th:text="${allergen.allergenId == 5
+							? 'たまご'
+							: allergen.allergenId == 6
+								? '乳製品'
+								: allergen.allergenName}">
+						</span>
 
-					<!-- たまご -->
-					<label class="allergyRegistration-item">
-						<input type="checkbox" name="allergies" value="egg">
-						<img th:src="@{/images/egg.png}" alt="">
-						<span>たまご</span>
-					</label>
-
-					<!-- 乳製品 -->
-					<label class="allergyRegistration-item">
-						<input type="checkbox" name="allergies" value="milk">
-						<img th:src="@{/images/milk.png}" alt="">
-						<span>乳製品</span>
-					</label>
-
-					<!-- 落花生 -->
-					<label class="allergyRegistration-item">
-						<input type="checkbox" name="allergies" value="peanut">
-						<img th:src="@{/images/peanut.png}" alt="">
-						<span>落花生</span>
-					</label>
-
-					<!-- くるみ -->
-					<label class="allergyRegistration-item">
-						<input type="checkbox" name="allergies" value="walnut">
-						<img th:src="@{/images/walnut.png}" alt="">
-						<span>くるみ</span>
-					</label>
-
-					<!-- カシューナッツ -->
-					<label class="allergyRegistration-item">
-						<input type="checkbox" name="allergies" value="cashew">
-						<img th:src="@{/images/cashew.png}" alt="">
-						<span>カシューナッツ</span>
-					</label>
-
-					<!-- ごま -->
-					<label class="allergyRegistration-item">
-						<input type="checkbox" name="allergies" value="sesame">
-						<img th:src="@{/images/sesame.png}" alt="">
-						<span>ごま</span>
-					</label>
-
-					<!-- 大豆 -->
-					<label class="allergyRegistration-item">
-						<input type="checkbox" name="allergies" value="soybean">
-						<img th:src="@{/images/soybean.png}" alt="">
-						<span>大豆</span>
-					</label>
-
-					<!-- 豚肉 -->
-					<label class="allergyRegistration-item">
-						<input type="checkbox" name="allergies" value="pork">
-						<img th:src="@{/images/pork.png}" alt="">
-						<span>豚肉</span>
-					</label>
-
-					<!-- 牛肉 -->
-					<label class="allergyRegistration-item">
-						<input type="checkbox" name="allergies" value="beef">
-						<img th:src="@{/images/beef.png}" alt="">
-						<span>牛肉</span>
-					</label>
-
-					<!-- 鶏肉 -->
-					<label class="allergyRegistration-item">
-						<input type="checkbox" name="allergies" value="chicken">
-						<img th:src="@{/images/chicken.png}" alt="">
-						<span>鶏肉</span>
-					</label>
-
-					<!-- 魚類 -->
-					<label class="allergyRegistration-item">
-						<input type="checkbox" name="allergies" value="fish">
-						<img th:src="@{/images/fish.png}" alt="">
-						<span>魚類</span>
 					</label>
 
 				</div>
-
 
 				<!-- 注意事項 -->
 				<div class="allergyRegistration-caution">
@@ -185,7 +118,7 @@
 				<!-- ボタン -->
 				<div class="allergyRegistration-buttons">
 
-					<a th:href="@{/mypage}" class="allergyRegistration-back">
+					<a th:href="@{/login}" class="allergyRegistration-back">
 						戻る
 					</a>
 
@@ -278,27 +211,26 @@
 		});
 
 
-		// 初期状態は未回答
-		updateAllergyStatus("unanswered");
+		// 初期状態またはエラー発生前の選択状態を反映
+		updateAllergyStatus(allergyStatus.value);
 
 
 		// 保存ボタンを押したとき
 		form.addEventListener("submit", function (event) {
 
-			event.preventDefault();
-
 			const checkedFood = form.querySelector(
 				'input[name="allergies"]:checked'
 			);
 
+			// アレルギーありで食品が未選択の場合
 			if (allergyStatus.value === "yes" && !checkedFood) {
+
+				event.preventDefault();
 
 				alert("該当する食品を1つ以上選択してください。");
 				return;
 
 			}
-
-			alert("保存処理は現在準備中です。");
 
 		});
 

@@ -1,5 +1,7 @@
 package com.recurrent.projectA.controller;
 
+import jakarta.servlet.http.HttpSession;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -7,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.recurrent.projectA.dto.UserDto;
 import com.recurrent.projectA.entity.User;
 import com.recurrent.projectA.repository.AdministratorRepository;
 import com.recurrent.projectA.repository.UserRepository;
@@ -40,7 +43,7 @@ public class AuthController {
         return "register";
     }
 
-    // 新規会員登録処理
+ // 新規会員登録処理
     @PostMapping("/register")
     public String registerUser(
             @RequestParam String name,
@@ -53,7 +56,8 @@ public class AuthController {
             @RequestParam String city,
             @RequestParam String address,
             @RequestParam(required = false) String agreement,
-            Model model) {
+            Model model,
+            HttpSession session) {
 
         // 必須項目の確認
         if (name.isBlank() || email.isBlank()
@@ -102,9 +106,24 @@ public class AuthController {
         user.setAddressLine(address);
 
         // DBに保存
-        userRepository.save(user);
+        User savedUser = userRepository.save(user);
 
-     // 登録完了後はアレルギー登録画面へ
+        // 登録後のユーザーDTOを生成
+        UserDto userDto = new UserDto();
+
+        userDto.setUserId(savedUser.getUserId());
+        userDto.setUserName(savedUser.getUserName());
+        userDto.setEmail(savedUser.getEmail());
+        userDto.setPhone(savedUser.getPhone());
+        userDto.setPostalCode(savedUser.getPostalCode());
+        userDto.setPrefecture(savedUser.getPrefecture());
+        userDto.setCity(savedUser.getCity());
+        userDto.setAddressLine(savedUser.getAddressLine());
+
+        // ユーザーDTOをセッションに保存
+        session.setAttribute("registrationUserDto", userDto);
+
+        // 登録完了後はアレルギー登録画面へ
         return "redirect:/allergyRegistration";
     }
 }

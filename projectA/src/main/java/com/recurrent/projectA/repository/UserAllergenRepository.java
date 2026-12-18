@@ -7,8 +7,12 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.recurrent.projectA.entity.UserAllergen;
 
 public interface UserAllergenRepository
-        extends JpaRepository<UserAllergen, Integer> {
+		extends JpaRepository<UserAllergen, Integer> {
 
-    List<UserAllergen> findByUser_UserId(Integer userId);
+	// ユーザーIDからアレルギー情報を取得
+	List<UserAllergen> findByUser_UserId(Integer userId);
+
+	// ユーザーIDに紐づくアレルギー情報を削除
+	void deleteByUser_UserId(Integer userId);
 
 }

@@ -1,0 +1,110 @@
+package com.recurrent.projectA.service;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.recurrent.projectA.dto.UserDto;
+import com.recurrent.projectA.entity.User;
+import com.recurrent.projectA.repository.UserRepository;
+
+/**
+ * ユーザー情報を管理するServiceクラス。
+ */
+@Service
+public class UserService {
+
+	private final UserRepository userRepository;
+	private final PasswordEncoder passwordEncoder;
+
+	/**
+	 * コンストラクタインジェクション
+	 *
+	 * @param userRepository
+	 * @param passwordEncoder
+	 */
+	public UserService(
+			UserRepository userRepository,
+			PasswordEncoder passwordEncoder) {
+
+		this.userRepository = userRepository;
+		this.passwordEncoder = passwordEncoder;
+	}
+
+	/**
+	 * 会員登録時の入力チェックを行う。
+	 *
+	 * @param userDto ユーザーDTO
+	 * @return エラーメッセージ（正常時はnull）
+	 */
+	public String validateUser(UserDto userDto) {
+
+		// メールアドレスの入力チェック
+		if (userDto.getEmail() == null
+				|| userDto.getEmail().isBlank()) {
+			return "メールアドレスを入力してください。";
+		}
+
+		// メールアドレスの重複チェック
+		if (userRepository.existsByEmail(userDto.getEmail())) {
+			return "このメールアドレスは既に登録されています。";
+		}
+
+		// パスワードの入力チェック
+		if (userDto.getPassword() == null
+				|| userDto.getPassword().isBlank()) {
+			return "パスワードを入力してください。";
+		}
+
+		// パスワードの一致チェック
+		if (!userDto.getPassword().equals(
+				userDto.getPasswordConfirmation())) {
+			return "パスワードが一致していません。";
+		}
+
+		return null;
+	}
+
+	/**
+	 * ユーザー情報を登録する。
+	 *
+	 * @param userDto ユーザーDTO
+	 * @return 登録後のユーザーDTO
+	 */
+	@Transactional
+	public UserDto registerUser(UserDto userDto) {
+
+		// ユーザーEntityを生成
+		User user = new User();
+
+		// DTOからEntityへ情報を設定
+		user.setUserName(userDto.getUserName());
+		user.setEmail(userDto.getEmail());
+		user.setPassword(
+				passwordEncoder.encode(userDto.getPassword()));
+		user.setPostalCode(userDto.getPostalCode());
+		user.setPrefecture(userDto.getPrefecture());
+		user.setCity(userDto.getCity());
+		user.setAddressLine(userDto.getAddressLine());
+		user.setPhone(userDto.getPhone());
+
+		// ユーザー情報をDBに登録
+		User savedUser = userRepository.save(user);
+
+		// 登録後のユーザーDTOを生成
+		UserDto registeredUserDto = new UserDto();
+
+		// EntityからDTOへ情報を設定
+		registeredUserDto.setUserId(savedUser.getUserId());
+		registeredUserDto.setUserName(savedUser.getUserName());
+		registeredUserDto.setEmail(savedUser.getEmail());
+		registeredUserDto.setPostalCode(savedUser.getPostalCode());
+		registeredUserDto.setPrefecture(savedUser.getPrefecture());
+		registeredUserDto.setCity(savedUser.getCity());
+		registeredUserDto.setAddressLine(savedUser.getAddressLine());
+		registeredUserDto.setPhone(savedUser.getPhone());
+
+		// 登録後のユーザーDTOを返却
+		return registeredUserDto;
+	}
+}

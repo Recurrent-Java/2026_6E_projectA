@@ -4,6 +4,11 @@
    全画面共通
 ========================== */
 
+/* スクロールバーの表示領域を常に確保 */
+html {
+	scrollbar-gutter: stable;
+}
+
 body {
 	margin: 0;
 	min-height: 100vh;
@@ -445,15 +450,15 @@ th {
 
 /* 注文詳細テーブル */
 .orderPage .detailTable {
-    width: 95%;
-    max-width: 700px;
-    margin: 50px auto;
+	width: 95%;
+	max-width: 700px;
+	margin: 50px auto;
 }
 
 /* 注文詳細テーブルの項目名 */
-.orderPage .detailTable > tbody > tr > th {
-    background-color: white;
-    width: 20%;
+.orderPage .detailTable>tbody>tr>th {
+	background-color: white;
+	width: 20%;
 }
 
 /* 注文料理 */
