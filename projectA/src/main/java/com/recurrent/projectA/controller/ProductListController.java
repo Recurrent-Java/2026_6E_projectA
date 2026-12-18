@@ -1,4 +1,3 @@
-
 package com.recurrent.projectA.controller;
 
 import java.util.List;
@@ -18,6 +17,7 @@ import com.recurrent.projectA.entity.SoupAllergen;
 import com.recurrent.projectA.repository.IngredientAllergenRepository;
 import com.recurrent.projectA.repository.IngredientCategoryMasterRepository;
 import com.recurrent.projectA.repository.IngredientRepository;
+import com.recurrent.projectA.repository.IngredientUnitSettingRepository;
 import com.recurrent.projectA.repository.SoupAllergenRepository;
 import com.recurrent.projectA.repository.SoupRepository;
 
@@ -39,6 +39,8 @@ public class ProductListController {
 	private final IngredientAllergenRepository ingredientAllergenRepository;
 
 	private final SoupAllergenRepository soupAllergenRepository;
+	
+	private final IngredientUnitSettingRepository ingredientUnitSettingRepository;
 
 	/**
 	 * 商品一覧画面
@@ -86,6 +88,11 @@ public class ProductListController {
 		model.addAttribute(
 				"ingredientsByCategory",
 				ingredientsByCategory);
+		
+		model.addAttribute(
+				"ingredientUnitSetting",
+				ingredientUnitSettingRepository.findFirstByOrderBySettingIdAsc()
+				);
 
 		// 全食材一覧
 		List<Ingredient> ingredientList = ingredientRepository.findAll();

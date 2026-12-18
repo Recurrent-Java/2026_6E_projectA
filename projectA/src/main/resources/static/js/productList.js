@@ -2,7 +2,7 @@
  * productList
  */
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function() {
 
     // 商品詳細モーダルを取得
     const modalElement =
@@ -21,8 +21,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const modalComment =
         document.getElementById("modalComment");
 
-    const modalPrice =
-        document.getElementById("modalPrice");
+    const modalCalories =
+        document.getElementById("modalCalories");
 
     const modalAllergens =
         document.getElementById("modalAllergens");
@@ -30,15 +30,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // 商品画像のクリックイベント
     document.querySelectorAll(".detail-trigger")
-        .forEach(function (button) {
+        .forEach(function(button) {
 
-            button.addEventListener("click", function () {
+            button.addEventListener("click", function() {
 
                 // クリックした商品の情報を取得
                 const name = this.dataset.name;
                 const image = this.dataset.image;
                 const comment = this.dataset.comment;
-                const price = this.dataset.price;
+                const calories = this.dataset.calories;
                 const allergens = this.dataset.allergens;
 
                 // モーダルに商品情報を設定
@@ -50,8 +50,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 modalComment.textContent =
                     comment || "";
 
-                modalPrice.textContent =
-                    price ? price + "円" : "別途設定";
+                // カロリー情報を設定
+                modalCalories.textContent =
+                    calories ? calories + "kcal" : "未設定";
 
                 modalAllergens.textContent =
                     allergens || "登録なし";
@@ -66,7 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 // 具材の数量変更
-document.addEventListener("click", function (event) {
+document.addEventListener("click", function(event) {
 
     const minusButton = event.target.closest(".quantity-minus");
     const plusButton = event.target.closest(".quantity-plus");

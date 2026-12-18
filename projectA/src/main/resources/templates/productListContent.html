@@ -157,7 +157,7 @@
 						                data-name=${ingredient.ingredientName},
 						                data-image=@{/images/{file}(file=${ingredient.imageFileName})},
 						                data-comment=${ingredient.comment},
-						                data-price=${ingredient.unitPrice},
+										data-calories=${ingredient.calories},
 						                data-allergens=${ingredientAllergenNames[ingredient.ingredientId]}">
 
 								<img th:src="@{/images/{file}(file=${ingredient.imageFileName})}"
@@ -169,7 +169,7 @@
 							</p>
 
 							<!-- 価格 -->
-							<p class="ingredient-item-price" th:text="${ingredient.unitPrice + '円'}">
+							<p class="ingredient-item-price" th:text="${ingredientUnitSetting.unitPrice + '円'}">
 							</p>
 
 							<!-- 数量選択 -->
@@ -246,8 +246,8 @@
 							<p id="modalComment"></p>
 
 							<div class="modal-detail-row">
-								<span>価格</span>
-								<span id="modalPrice"></span>
+							    <span>カロリー</span>
+							    <span id="modalCalories">/50g</span>
 							</div>
 
 							<div class="modal-detail-row">
