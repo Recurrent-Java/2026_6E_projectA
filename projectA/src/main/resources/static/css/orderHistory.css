@@ -43,17 +43,21 @@
 }
 
 /* 見出し */
-
 .order-history-heading {
     display: grid;
-    grid-template-columns: 27fr 34fr 17fr 22fr 125px;
+    width: calc(100% - 149px);
+    grid-template-columns: 27fr 34fr 17fr 22fr;
     align-items: center;
     text-align: center;
     font-size: 15px;
     font-weight: bold;
     margin-bottom: 15px;
-    column-gap: 0;
 }
+
+.order-history-heading > span:last-child {
+    display: none;
+}
+
 
 /* 注文履歴1件分 */
 
