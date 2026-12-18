@@ -13,10 +13,14 @@ public class OrderDishDto {
 	private Integer soupId;
 	// スープ名
 	private String soupName;
+	// スープカロリー
+	private Integer soupCalories;
 	// 辛さレベル
 	private Integer spyceLevel;
 	// 単価
 	private Integer totalPrice;
+	// 1杯あたりカロリー
+	private Integer bowlCalories;
 	// 数量
 	private Integer quantity;
 	// 小計

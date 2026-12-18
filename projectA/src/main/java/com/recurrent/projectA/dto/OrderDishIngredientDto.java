@@ -11,6 +11,8 @@ public class OrderDishIngredientDto {
 	private Integer ingredientId;
 	// 食材名
 	private String ingredientName;
+	// カロリー
+	private Integer calories;
 	// 数量
 	private Integer quantity;
 	// 単価

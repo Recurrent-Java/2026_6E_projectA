@@ -16,6 +16,8 @@ public class OrderDto {
     private Integer userId;
     // ユーザー名
     private String userName;
+	// 合計カロリー
+	private Integer totalCalories;
     // 注文日時
     private LocalDateTime orderDate;
     // 支払方法

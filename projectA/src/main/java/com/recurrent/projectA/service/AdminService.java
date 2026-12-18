@@ -238,7 +238,6 @@ public class AdminService {
             product.setProductId(ingredient.getIngredientId());
             product.setName(ingredient.getIngredientName());
             product.setStock(ingredient.getStockQuantity());
-            product.setPrice(ingredient.getUnitPrice());
             product.setImage(ingredient.getImageFileName());
             product.setComment(ingredient.getComment());
 
@@ -354,7 +353,6 @@ public class AdminService {
             }
 
             ingredient.setIngredientName(dto.getName());
-            ingredient.setUnitPrice(dto.getPrice());
             ingredient.setStockQuantity(dto.getStock());
             ingredient.setComment(dto.getComment());
             ingredient.setImageFileName(dto.getImageFileName()); // 追加

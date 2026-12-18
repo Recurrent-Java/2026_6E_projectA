@@ -32,7 +32,7 @@
 			<table class="detailTable">
 
 				<tr>
-					<th>注文番号</th>
+					<th>注文ID</th>
 					<td th:text="*{orderId}"></td>
 				</tr>
 
@@ -111,6 +111,11 @@
 									<span th:text="|${dish.quantity}杯|"></span>
 								</p>
 
+								<p>
+									小計：
+									<span th:text="|${dish.subtotal}円|"></span>
+								</p>
+
 								<!-- 注文料理食材一覧 -->
 								<table>
 									<thead>
@@ -118,7 +123,6 @@
 											<th>食材名</th>
 											<th>数量</th>
 											<th>単価</th>
-											<th>グラム数</th>
 										</tr>
 									</thead>
 
@@ -131,16 +135,9 @@
 
 											<td th:text="|${ingredient.unitPrice}円|"></td>
 
-											<td th:text="|${ingredient.weightGrams}g|"></td>
-
 										</tr>
 									</tbody>
 								</table>
-
-								<p>
-									小計：
-									<span th:text="|${dish.subtotal}円|"></span>
-								</p>
 
 								<hr th:unless="${dishStat.last}">
 

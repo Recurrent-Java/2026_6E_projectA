@@ -58,6 +58,7 @@ public class OrderService {
 			orderDto.setOrderId(order.getOrderId());
 			orderDto.setUserId(order.getUser().getUserId());
 			orderDto.setUserName(order.getUser().getUserName());
+			orderDto.setTotalCalories(order.getTotalCalories());
 			orderDto.setOrderDate(order.getOrderDateTime());
 			orderDto.setPaymentMethodName(order.getPaymentMethodName());
 			orderDto.setTotalAmount(order.getTotalAmount());
@@ -73,8 +74,10 @@ public class OrderService {
 				orderDishDto.setOrderDishId(orderDish.getOrderDishId());
 				orderDishDto.setSoupId(orderDish.getSoup().getSoupId());
 				orderDishDto.setSoupName(orderDish.getSoup().getSoupName());
+				orderDishDto.setSoupCalories(orderDish.getSoupCalories());
 				orderDishDto.setSpyceLevel(orderDish.getSpicyLevel());
 				orderDishDto.setTotalPrice(orderDish.getTotalPrice());
+				orderDishDto.setBowlCalories(orderDish.getBowlCalories());
 				orderDishDto.setQuantity(orderDish.getQuantity());
 				orderDishDto.setSubtotal(orderDish.getSubtotal());
 
@@ -88,6 +91,7 @@ public class OrderService {
 					orderDishIngredientDto.setOrderDishIngredientId(orderDishIngredient.getOrderDishIngredientId());
 					orderDishIngredientDto.setIngredientId(orderDishIngredient.getIngredient().getIngredientId());
 					orderDishIngredientDto.setIngredientName(orderDishIngredient.getIngredient().getIngredientName());
+					orderDishIngredientDto.setCalories(orderDishIngredient.getCalories());
 					orderDishIngredientDto.setQuantity(orderDishIngredient.getQuantity());
 					orderDishIngredientDto.setUnitPrice(orderDishIngredient.getUnitPrice());
 					orderDishIngredientDto.setWeightGrams(orderDishIngredient.getWeightGrams());
