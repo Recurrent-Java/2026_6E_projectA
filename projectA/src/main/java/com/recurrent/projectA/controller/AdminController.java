@@ -9,11 +9,12 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.recurrent.projectA.dto.AdminRegisterDto;
+import com.recurrent.projectA.dto.DeliveryDto;
 import com.recurrent.projectA.dto.MemberListDto;
 import com.recurrent.projectA.dto.OrderDto;
-import com.recurrent.projectA.dto.OrderStatusDto;
 import com.recurrent.projectA.dto.ProductFormDto;
 import com.recurrent.projectA.dto.ProductListDto;
 import com.recurrent.projectA.service.AdminService;
@@ -49,8 +50,7 @@ public class AdminController {
 
         model.addAttribute(
                 "memberList",
-                adminService.getMemberList()
-        );
+                adminService.getMemberList());
 
         return "admin/memberList";
     }
@@ -84,8 +84,7 @@ public class AdminController {
 
         model.addAttribute(
                 "productList",
-                adminService.getProductList()
-        );
+                adminService.getProductList());
 
         return "admin/productList";
     }
@@ -96,10 +95,14 @@ public class AdminController {
 
         model.addAttribute(
                 "productFormDto",
-                new ProductFormDto()
-        );
-        model.addAttribute("ingredientCategoryList", adminService.getIngredientCategoryList());
-        model.addAttribute("allergenList", adminService.getAllergenList());
+                new ProductFormDto());
+
+        model.addAttribute("ingredientCategoryList",
+                adminService.getIngredientCategoryList());
+
+        model.addAttribute("allergenList",
+                adminService.getAllergenList());
+
         return "admin/productAdd";
     }
 
@@ -137,7 +140,7 @@ public class AdminController {
             @PathVariable("category") Integer category,
             @PathVariable("id") Integer id,
             Model model) {
-    	model.addAttribute("allergenList", adminService.getAllergenList());
+
         ProductListDto product = adminService.getProductById(category, id);
 
         if (product == null) {
@@ -167,6 +170,9 @@ public class AdminController {
             @ModelAttribute ProductFormDto productFormDto,
             BindingResult bindingResult,
             Model model) {
+
+        model.addAttribute("allergenList",
+                adminService.getAllergenList());
 
         if (bindingResult.hasErrors()) {
             model.addAttribute("error", "入力内容を確認してください");
@@ -203,8 +209,7 @@ public class AdminController {
 
         model.addAttribute(
                 "adminRegisterDto",
-                new AdminRegisterDto()
-        );
+                new AdminRegisterDto());
 
         return "admin/adminRegister";
     }
@@ -243,8 +248,7 @@ public class AdminController {
 
         model.addAttribute(
                 "orderList",
-                orderService.findAll()
-        );
+                orderService.findAll());
 
         return "admin/orderList";
     }
@@ -255,71 +259,95 @@ public class AdminController {
             @PathVariable("id") Integer id,
             Model model) {
 
+        // 注文情報を取得
         OrderDto order = orderService.findByOrderId(id);
 
+        // 注文情報の存在チェック
         if (order == null) {
             return "redirect:/admin/orderList";
         }
 
-        OrderStatusDto orderStatusDto = new OrderStatusDto();
+        // 注文DTOから配達DTOを取得
+        DeliveryDto deliveryDto = order.getDeliveryDto();
 
-        orderStatusDto.setOrderId(order.getOrderId());
-        orderStatusDto.setStatus(order.getOrderStatusId());
+        // 配達情報が存在しない場合
+        if (deliveryDto == null) {
+            deliveryDto = new DeliveryDto();
+            deliveryDto.setOrderId(order.getOrderId());
+        }
 
+        // 画面表示用データを設定
         model.addAttribute("order", order);
-        model.addAttribute("orderStatusDto", orderStatusDto);
+        model.addAttribute("deliveryDto", deliveryDto);
 
         return "admin/orderDetail";
     }
 
-    // 注文ステータス更新処理
+    // 配達・注文ステータス更新処理
     @PostMapping("/orderDetail")
     public String orderDetail(
-            @ModelAttribute OrderStatusDto orderStatusDto,
+            @ModelAttribute DeliveryDto deliveryDto,
             BindingResult bindingResult,
-            Model model) {
+            RedirectAttributes redirectAttributes) {
 
+        // 注文IDを取得
+        Integer orderId = deliveryDto.getOrderId();
+
+        // 注文IDの入力チェック
+        if (orderId == null || orderId <= 0) {
+            return "redirect:/admin/orderList";
+        }
+
+        // バインディングエラーチェック
         if (bindingResult.hasErrors()) {
-            model.addAttribute("error", "入力内容を確認してください");
-            return "admin/orderDetail";
+
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    "入力内容を確認してください。");
+
+            return "redirect:/admin/orderDetail/" + orderId;
         }
 
-        String error = adminService.validateOrderStatus(orderStatusDto);
+        // 配達・注文ステータス更新処理
+        String error = orderService.updateDeliveryStatus(deliveryDto);
 
+        // 更新エラーチェック
         if (error != null) {
-            model.addAttribute("error", error);
-            return "admin/orderDetail";
+
+            redirectAttributes.addFlashAttribute("error", error);
+
+            return "redirect:/admin/orderDetail/" + orderId;
         }
 
-        model.addAttribute(
+        // 更新完了メッセージ
+        redirectAttributes.addFlashAttribute(
                 "message",
-                "入力チェックが完了しました（未更新）"
-        );
+                "配達ステータスと注文ステータスを更新しました。");
 
-        return "admin/orderDetail";
+        // 注文詳細画面にリダイレクト
+        return "redirect:/admin/orderDetail/" + orderId;
     }
 
     // 商品削除処理
     @PostMapping("/productDelete")
     public String productDelete(
-            @RequestParam(name = "productId", required = false)
-            Integer productId,
+            @RequestParam(name = "productId", required = false) Integer productId,
             Model model) {
 
         model.addAttribute(
                 "productList",
-                adminService.getProductList()
-        );
+                adminService.getProductList());
 
         if (productId == null || productId <= 0) {
+
             model.addAttribute("error", "商品IDが正しくありません");
+
             return "admin/productList";
         }
 
         model.addAttribute(
                 "message",
-                "削除対象の確認が完了しました（未削除）"
-        );
+                "削除対象の確認が完了しました（未削除）");
 
         return "admin/productList";
     }
@@ -327,8 +355,7 @@ public class AdminController {
     // 会員削除処理
     @PostMapping("/memberDelete")
     public String memberDelete(
-            @RequestParam(name = "memberId", required = false)
-            Integer memberId,
+            @RequestParam(name = "memberId", required = false) Integer memberId,
             Model model) {
 
         if (memberId == null || memberId <= 0) {
@@ -345,8 +372,7 @@ public class AdminController {
 
         model.addAttribute(
                 "message",
-                "削除対象の確認が完了しました（未削除）"
-        );
+                "削除対象の確認が完了しました（未削除）");
 
         return "admin/memberDetail";
     }

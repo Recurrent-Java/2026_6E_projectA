@@ -28,30 +28,10 @@
 		<div class="mypage-container">
 
 			<!-- ページタイトル -->
-			<div class="mypage-header">
 				<h1 class="page-title">マイページ</h1>
-
-				<!-- ようこそ・ログアウト -->
-				<div class="welcome-area">
-
-					<p class="welcome-message">
-						ようこそ！
-						<span th:text="${memberName}">山田花子</span>
-						様
-					</p>
-
-					<form th:action="@{/logout}" method="post">
-						<button type="submit" class="logout-button">
-							ログアウト
-						</button>
-					</form>
-
-				</div>
-			</div>
 
 			<!-- 会員情報エリア -->
 			<section class="member-information">
-
 				<h2 class="section-title">会員情報</h2>
 
 				<div class="member-content">

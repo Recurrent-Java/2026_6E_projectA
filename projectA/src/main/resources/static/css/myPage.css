@@ -13,7 +13,7 @@
     max-width: 1120px;
     min-height: 600px;
     margin: 0 auto;
-    padding: 20px 63px 35px;
+    padding: 0px 63px 35px;
     background-color: #faf5f1;
     border-radius: 22px;
     position: relative;
@@ -30,13 +30,6 @@
     margin-bottom: 8px;
 }
 
-.page-title {
-    color: #801717;
-    font-size: 28px;
-    font-weight: bold;
-    margin: 0;
-}
-
 .welcome-area {
     display: flex;
     align-items: center;
@@ -50,20 +43,7 @@
     font-size: 18px;
 }
 
-.logout-button {
-    width: 182px;
-    height: 37px;
-    border: 2px solid #721515;
-    border-radius: 25px;
-    background-color: #ffffff;
-    color: #351313;
-    font-size: 15px;
-    cursor: pointer;
-}
 
-.logout-button:hover {
-    background-color: #f6e8e3;
-}
 
 /* ==============================
    会員情報の白い枠
@@ -281,12 +261,8 @@
         font-size: 15px;
     }
 
-    .logout-button {
-        width: 120px;
-    }
-
     .member-information {
-        padding: 20px;
+        padding: 0px;
     }
 
     .member-content {

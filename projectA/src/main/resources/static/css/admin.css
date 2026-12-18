@@ -5,26 +5,29 @@
 ========================== */
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: sans-serif;
-    background-color: white;
-    display: flex;
-    flex-direction: column;
+	margin: 0;
+	min-height: 100vh;
+	font-family: sans-serif;
+	background-color: white;
+	display: flex;
+	flex-direction: column;
 }
 
 main {
-    flex: 1;
+	flex: 1;
 }
 
 h2 {
-    color: #8D2525;
-    font-size: 24px;
-    margin: 30px 25px;
+	color: #8D2525;
+	font-size: 24px;
+	margin: 30px 25px;
 }
 
-input, select, textarea, button {
-    font-family: inherit;
+input,
+select,
+textarea,
+button {
+	font-family: inherit;
 }
 
 /* ==========================
@@ -32,78 +35,78 @@ input, select, textarea, button {
 ========================== */
 
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 25px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 15px 25px;
 }
 
 header h1 {
-    font-size: 24px;
-    color: #8D2525;
-    margin: 0;
+	font-size: 24px;
+	color: #8D2525;
+	margin: 0;
 }
 
 header span {
-    font-size: 14px;
+	font-size: 14px;
 }
 
 nav {
-    display: flex;
-    background-color: #AD3D38;
+	display: flex;
+	background-color: #AD3D38;
 }
 
 nav a {
-    flex: 1;
-    min-width: 0;
-    text-align: center;
-    padding: 15px 0;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    text-decoration: none;
-    border-right: 1px solid white;
+	flex: 1;
+	min-width: 0;
+	text-align: center;
+	padding: 15px 0;
+	color: white;
+	font-size: 16px;
+	font-weight: bold;
+	text-decoration: none;
+	border-right: 1px solid white;
 }
 
 nav a:last-child {
-    border-right: none;
+	border-right: none;
 }
 
 nav a:hover {
-    background-color: #801510;
+	background-color: #801510;
 }
 
 nav a.active {
-    background-color: #00B8D4;
+	background-color: #00B8D4;
 }
 
 /* ログアウトフォーム */
 
 nav .logoutForm {
-    flex: 1;
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-    display: flex;
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	display: flex;
 }
 
 nav .logoutButton {
-    width: 100%;
-    padding: 15px 0;
-    margin: 0;
-    background-color: #AD3D38;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    text-align: center;
-    border: none;
-    border-radius: 0;
-    box-sizing: border-box;
-    cursor: pointer;
+	width: 100%;
+	padding: 15px 0;
+	margin: 0;
+	background-color: #AD3D38;
+	color: white;
+	font-size: 16px;
+	font-weight: bold;
+	text-align: center;
+	border: none;
+	border-radius: 0;
+	box-sizing: border-box;
+	cursor: pointer;
 }
 
 nav .logoutButton:hover {
-    background-color: #801510;
+	background-color: #801510;
 }
 
 /* ==========================
@@ -112,50 +115,50 @@ nav .logoutButton:hover {
 
 .backButton,
 .actionButton {
-    display: inline-block;
-    width: 150px;
-    padding: 10px 0;
-    border-radius: 5px;
-    text-decoration: none;
-    text-align: center;
-    font-size: 16px;
-    box-sizing: border-box;
-    cursor: pointer;
+	display: inline-block;
+	width: 150px;
+	padding: 10px 0;
+	border-radius: 5px;
+	text-decoration: none;
+	text-align: center;
+	font-size: 16px;
+	box-sizing: border-box;
+	cursor: pointer;
 }
 
 .backButton {
-    background-color: #DDDDDD;
-    color: black;
-    border: 1px solid #AAAAAA;
+	background-color: #DDDDDD;
+	color: black;
+	border: 1px solid #AAAAAA;
 }
 
 .backButton:hover {
-    background-color: #CCCCCC;
+	background-color: #CCCCCC;
 }
 
 .actionButton {
-    background-color: #801510;
-    color: white;
-    border: none;
+	background-color: #801510;
+	color: white;
+	border: none;
 }
 
 .actionButton:hover {
-    background-color: #AD3D38;
+	background-color: #AD3D38;
 }
 
 .editButton {
-    display: inline-block;
-    min-width: 70px;
-    padding: 4px 10px;
-    background-color: #55CFC5;
-    color: black;
-    border-radius: 5px;
-    text-decoration: none;
-    font-size: 14px;
+	display: inline-block;
+	min-width: 70px;
+	padding: 4px 10px;
+	background-color: #55CFC5;
+	color: black;
+	border-radius: 5px;
+	text-decoration: none;
+	font-size: 14px;
 }
 
 .editButton:hover {
-    background-color: #35B5AA;
+	background-color: #35B5AA;
 }
 
 /* ==========================
@@ -163,34 +166,35 @@ nav .logoutButton:hover {
 ========================== */
 
 table {
-    border-collapse: collapse;
-    text-align: center;
+	border-collapse: collapse;
+	text-align: center;
 }
 
-th, td {
-    border: 1px solid #999999;
-    padding: 10px;
-    font-size: 16px;
+th,
+td {
+	border: 1px solid #999999;
+	padding: 10px;
+	font-size: 16px;
 }
 
 th {
-    background-color: #DDDDDD;
+	background-color: #DDDDDD;
 }
 
 .detailTable th {
-    width: 35%;
-    font-weight: normal;
+	width: 35%;
+	font-weight: normal;
 }
 
 .buttonArea {
-    display: flex;
-    justify-content: space-between;
-    width: 70%;
-    margin: 40px auto;
+	display: flex;
+	justify-content: space-between;
+	width: 70%;
+	margin: 40px auto;
 }
 
 .listBottom {
-    margin: 150px 3% 30px;
+	margin: 150px 3% 30px;
 }
 
 /* ==========================
@@ -199,57 +203,57 @@ th {
 
 .loginPage header,
 .loginPage footer {
-    height: 65px;
-    background-color: #AD3D38;
-    padding: 0;
-    flex-shrink: 0;
+	height: 65px;
+	background-color: #AD3D38;
+	padding: 0;
+	flex-shrink: 0;
 }
 
 .loginPage main {
-    text-align: center;
+	text-align: center;
 }
 
 .loginPage h1 {
-    font-size: 48px;
-    font-weight: normal;
-    margin: 40px 0 80px;
+	font-size: 48px;
+	font-weight: normal;
+	margin: 40px 0 80px;
 }
 
 .loginForm {
-    width: 320px;
-    margin: 0 auto;
+	width: 320px;
+	margin: 0 auto;
 }
 
 .loginPage .formGroup {
-    margin-bottom: 50px;
-    text-align: left;
+	margin-bottom: 50px;
+	text-align: left;
 }
 
 .formGroup label {
-    display: block;
-    font-size: 16px;
-    margin-bottom: 3px;
+	display: block;
+	font-size: 16px;
+	margin-bottom: 3px;
 }
 
 .formGroup input {
-    width: 100%;
-    height: 34px;
-    border: 1px solid #666666;
-    box-sizing: border-box;
-    padding: 5px 10px;
-    font-size: 16px;
+	width: 100%;
+	height: 34px;
+	border: 1px solid #666666;
+	box-sizing: border-box;
+	padding: 5px 10px;
+	font-size: 16px;
 }
 
 .loginPage .actionButton {
-    width: 160px;
-    height: 48px;
-    font-weight: bold;
+	width: 160px;
+	height: 48px;
+	font-weight: bold;
 }
 
 .character {
-    width: 200px;
-    height: auto;
-    margin: 45px auto;
+	width: 200px;
+	height: auto;
+	margin: 45px auto;
 }
 
 /* ==========================
@@ -257,13 +261,13 @@ th {
 ========================== */
 
 .homePage footer {
-    padding: 25px 60px;
+	padding: 25px 60px;
 }
 
 .logo {
-    width: 250px;
-    height: auto;
-    display: block;
+	width: 250px;
+	height: auto;
+	display: block;
 }
 
 /* ==========================
@@ -271,13 +275,13 @@ th {
 ========================== */
 
 .memberTable {
-    width: 94%;
-    margin: 40px auto;
+	width: 94%;
+	margin: 40px auto;
 }
 
 .memberPage .detailTable {
-    width: 70%;
-    margin: 60px auto;
+	width: 70%;
+	margin: 60px auto;
 }
 
 /* ==========================
@@ -285,120 +289,120 @@ th {
 ========================== */
 
 .pageTitle {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-right: 25px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding-right: 25px;
 }
 
 .category {
-    width: 94%;
-    margin: 20px auto;
+	width: 94%;
+	margin: 20px auto;
 }
 
 .category h3 {
-    display: inline-block;
-    background-color: #AD3D38;
-    color: white;
-    font-size: 16px;
-    padding: 5px 10px;
-    margin: 0 0 10px;
+	display: inline-block;
+	background-color: #AD3D38;
+	color: white;
+	font-size: 16px;
+	padding: 5px 10px;
+	margin: 0 0 10px;
 }
 
 .productTable {
-    width: 100%;
-    table-layout: fixed;
+	width: 100%;
+	table-layout: fixed;
 }
 
 .productTable th,
 .productTable td {
-    padding: 8px;
+	padding: 8px;
 }
 
 .productTable th:nth-child(1) {
-    width: 10%;
+	width: 10%;
 }
 
 .productTable th:nth-child(2) {
-    width: 25%;
+	width: 25%;
 }
 
 .productTable th:nth-child(3),
 .productTable th:nth-child(4) {
-    width: 12%;
+	width: 12%;
 }
 
 .productTable th:nth-child(5) {
-    width: 29%;
+	width: 29%;
 }
 
 .productTable th:nth-child(6) {
-    width: 12%;
+	width: 12%;
 }
 
 .productForm {
-    width: 70%;
-    max-width: 900px;
-    margin: 40px auto;
+	width: 70%;
+	max-width: 900px;
+	margin: 40px auto;
 }
 
 .formRow {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    margin-bottom: 15px;
-    align-items: start;
+	display: grid;
+	grid-template-columns: 1fr 2fr;
+	margin-bottom: 15px;
+	align-items: start;
 }
 
-.formRow > label,
+.formRow>label,
 .fieldLabel {
-    text-align: center;
-    border: 1px solid #DDDDDD;
-    border-radius: 5px;
-    padding: 8px;
+	text-align: center;
+	border: 1px solid #DDDDDD;
+	border-radius: 5px;
+	padding: 8px;
 }
 
-.formRow > input,
-.formRow > select,
-.formRow > textarea {
-    width: 100%;
-    padding: 8px 12px;
-    border: 1px solid #999999;
-    border-radius: 5px;
-    box-sizing: border-box;
-    font-size: 16px;
+.formRow>input,
+.formRow>select,
+.formRow>textarea {
+	width: 100%;
+	padding: 8px 12px;
+	border: 1px solid #999999;
+	border-radius: 5px;
+	box-sizing: border-box;
+	font-size: 16px;
 }
 
 .formRow textarea {
-    height: 150px;
-    resize: vertical;
+	height: 150px;
+	resize: vertical;
 }
 
 .allergyBox {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    border: 1px solid #999999;
-    border-radius: 5px;
-    padding: 15px;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 10px;
+	border: 1px solid #999999;
+	border-radius: 5px;
+	padding: 15px;
 }
 
 .allergyBox label {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 14px;
-    border: 1px solid #DDDDDD;
-    padding: 4px;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 14px;
+	border: 1px solid #DDDDDD;
+	padding: 4px;
 }
 
 .allergyBox input {
-    accent-color: #AD3D38;
+	accent-color: #AD3D38;
 }
 
 .productForm .buttonArea {
-    justify-content: center;
-    width: 100%;
-    gap: 60px;
+	justify-content: center;
+	width: 100%;
+	gap: 60px;
 }
 
 /* ==========================
@@ -406,77 +410,159 @@ th {
 ========================== */
 
 .registerForm {
-    width: 300px;
-    margin: 30px auto;
+	width: 300px;
+	margin: 30px auto;
 }
 
 .registerForm .formGroup {
-    margin-bottom: 20px;
+	margin-bottom: 20px;
 }
 
 .registerForm .buttonArea {
-    width: 550px;
-    max-width: 90vw;
-    position: relative;
-    left: 50%;
-    transform: translateX(-50%);
-    margin: 40px 0;
+	width: 550px;
+	max-width: 90vw;
+	position: relative;
+	left: 50%;
+	transform: translateX(-50%);
+	margin: 40px 0;
 }
 
 /* ==========================
    注文管理
 ========================== */
 
+/* 注文一覧テーブル */
 .orderTable {
-    width: 70%;
-    margin: 40px auto;
+	width: 70%;
+	margin: 40px auto;
 }
 
 .orderTable th,
 .orderTable td {
-    font-size: 14px;
-    padding: 8px 10px;
+	font-size: 14px;
+	padding: 8px 10px;
 }
 
+/* 注文詳細テーブル */
 .orderPage .detailTable {
-    width: 500px;
+    width: 95%;
+    max-width: 700px;
     margin: 50px auto;
 }
 
-.orderPage .detailTable th {
+/* 注文詳細テーブルの項目名 */
+.orderPage .detailTable > tbody > tr > th {
     background-color: white;
-    width: 40%;
+    width: 20%;
+}
+
+/* 注文料理 */
+.dishBlock {
+	padding: 10px 0;
+}
+
+/* 料理番号 */
+.dishBlock h3 {
+	font-size: 18px;
+	margin: 5px 0 15px;
+}
+
+/* 注文料理基本情報 */
+.dishInfo {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-bottom: 20px;
+	font-size: 14px;
+}
+
+/* 注文料理基本情報の各行 */
+.dishInfoRow {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px 20px;
+}
+
+/* 各表示項目の途中改行を防止 */
+.dishInfoRow>span {
+	white-space: nowrap;
+}
+
+/* 注文料理食材一覧テーブル */
+.orderPage .dishIngredientTable {
+	width: 65%;
+	max-width: 400px;
+	margin: 10px auto;
+	border-collapse: collapse;
+}
+
+/* 食材一覧テーブルの共通設定 */
+.orderPage .dishIngredientTable th,
+.orderPage .dishIngredientTable td {
+	border: 1px solid #999999;
+	padding: 6px 10px;
+	font-size: 14px;
+	text-align: center;
+	white-space: nowrap;
+}
+
+/* 食材一覧テーブルの見出し */
+.orderPage .dishIngredientTable th {
+	background-color: #DDDDDD;
+	font-weight: normal;
+}
+
+/* 食材名の横幅 */
+.orderPage .dishIngredientTable th:nth-child(1) {
+	width: 50%;
+}
+
+/* 数量・単価の横幅 */
+.orderPage .dishIngredientTable th:nth-child(2),
+.orderPage .dishIngredientTable th:nth-child(3) {
+	width: 25%;
+}
+
+/* 料理ごとの区切り線 */
+.dishDivider {
+	border: none;
+	border-top: 1px solid #999999;
+	margin: 25px 0 10px;
 }
 
 .orderPage .listBottom {
-    text-align: center;
-    margin: 50px 0;
+	text-align: center;
+	margin: 50px 0;
 }
 
 .orderPage .buttonArea {
-    width: 550px;
+	width: 550px;
+	max-width: 90%;
 }
 
+/* 注文ステータス */
 .statusBox {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    width: fit-content;
-    margin: 0 auto;
-    gap: 8px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	width: fit-content;
+	margin: 0 auto;
+	gap: 8px;
 }
 
 .statusBox label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
 }
 
 .statusBox input {
-    width: 16px;
-    height: 16px;
-    accent-color: #AD3D38;
+	width: 16px;
+	height: 16px;
+	accent-color: #AD3D38;
 }
 
 /* ==========================
@@ -484,19 +570,19 @@ th {
 ========================== */
 
 .complete {
-    text-align: center;
-    margin-top: 180px;
+	text-align: center;
+	margin-top: 180px;
 }
 
 .complete p {
-    color: #8D2525;
-    font-size: 24px;
-    font-weight: bold;
-    margin-bottom: 100px;
+	color: #8D2525;
+	font-size: 24px;
+	font-weight: bold;
+	margin-bottom: 100px;
 }
 
 .registerPage .complete .backButton {
-    width: 300px;
+	width: 300px;
 }
 
 /* ==========================
@@ -504,32 +590,32 @@ th {
 ========================== */
 
 dialog {
-    width: 420px;
-    padding: 40px;
-    border: none;
-    background-color: white;
-    text-align: center;
+	width: 420px;
+	padding: 40px;
+	border: none;
+	background-color: white;
+	text-align: center;
 }
 
 dialog::backdrop {
-    background-color: rgba(0, 0, 0, 0.5);
+	background-color: rgba(0, 0, 0, 0.5);
 }
 
 dialog p {
-    color: #8D2525;
-    font-weight: bold;
-    margin-bottom: 40px;
+	color: #8D2525;
+	font-weight: bold;
+	margin-bottom: 40px;
 }
 
 .modalButtons {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
+	display: flex;
+	justify-content: center;
+	gap: 30px;
 }
 
 .modalButtons .actionButton {
-    width: 140px;
-    font-size: 14px;
+	width: 140px;
+	font-size: 14px;
 }
 
 /* ==========================
@@ -537,15 +623,15 @@ dialog p {
 ========================== */
 
 .errorMessage {
-    color: #D32F2F;
-    font-weight: bold;
-    text-align: center;
-    margin: 20px 0;
+	color: #D32F2F;
+	font-weight: bold;
+	text-align: center;
+	margin: 20px 0;
 }
 
 .successMessage {
-    color: #27816D;
-    font-weight: bold;
-    text-align: center;
-    margin: 20px 0;
+	color: #27816D;
+	font-weight: bold;
+	text-align: center;
+	margin: 20px 0;
 }
