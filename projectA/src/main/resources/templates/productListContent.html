@@ -9,7 +9,8 @@
 
 			<div class="step-heading">
 				<strong>Step 1</strong>
-				<span><span sec:authorize="isAuthenticated()">お好きな</span>スープ<span sec:authorize="isAuthenticated()">を選んでください</span></span>
+				<span><span sec:authorize="isAuthenticated()">お好きな</span>スープ<span
+						sec:authorize="isAuthenticated()">を選んでください</span></span>
 			</div>
 
 			<div class="soup-list">
@@ -17,8 +18,9 @@
 
 					<!-- スープ選択 -->
 					<label class="soup-name">
-						<input type="radio" name="soupId" th:value="${soup.soupId}" th:checked="${soupStat.first}">
-						<span th:text="${soup.soupName}"></span>
+						<input type="radio" name="soupId" th:value="${soup.soupId}"
+							th:checked="${presetSoupId != null ? soup.soupId == presetSoupId : soupStat.first}" <span
+							th:text="${soup.soupName}"></span>
 					</label>
 
 					<!-- スープ画像 -->
@@ -178,9 +180,9 @@
 								</button>
 
 								<input type="number" class="ingredient-quantity text-center"
-								    th:name="'ingredientQuantities[' + ${ingredient.ingredientId} + ']'"
-								    th:value="${presetIngredientIds.contains(ingredient.ingredientId) ? 1 : 0}"
-								    min="0" readonly>
+									th:name="'ingredientQuantities[' + ${ingredient.ingredientId} + ']'"
+									th:value="${presetIngredientIds.contains(ingredient.ingredientId) ? 1 : 0}" min="0"
+									readonly>
 
 								<button type="button" class="quantity-plus" aria-label="数量を増やす">
 									＋
@@ -194,7 +196,6 @@
 					</div>
 
 				</div>
-			</div>
 			</div>
 			<!-- カート操作ボタン -->
 			<div class="cart-action-buttons container d-flex justify-content-center align-items-center

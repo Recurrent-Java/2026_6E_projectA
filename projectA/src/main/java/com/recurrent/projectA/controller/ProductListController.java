@@ -30,98 +30,107 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class ProductListController {
 
-    private final SoupRepository soupRepository;
+	private final SoupRepository soupRepository;
 
-    private final IngredientRepository ingredientRepository;
+	private final IngredientRepository ingredientRepository;
 
-    private final IngredientCategoryMasterRepository ingredientCategoryMasterRepository;
+	private final IngredientCategoryMasterRepository ingredientCategoryMasterRepository;
 
-    private final IngredientAllergenRepository ingredientAllergenRepository;
+	private final IngredientAllergenRepository ingredientAllergenRepository;
 
-    private final SoupAllergenRepository soupAllergenRepository;
+	private final SoupAllergenRepository soupAllergenRepository;
 
-    /**
-     * 商品一覧画面
-     */
+	/**
+	 * 商品一覧画面
+	 */
 	@GetMapping("/products")
 	public String productList(
-	        @RequestParam(required = false) String set,
-	        Model model) {
+			@RequestParam(required = false) String set,
+			Model model) {
 
-        // =========================
-        // Step 1：スープ一覧
-        // =========================
-        List<Soup> soupList = soupRepository.findAll();
+		// =========================
+		// Step 1：スープ一覧
+		// =========================
+		List<Soup> soupList = soupRepository.findAll();
 
-        model.addAttribute("soupList", soupList);
+		model.addAttribute("soupList", soupList);
 
-        // スープごとのアレルゲン名
-        Map<Integer, String> soupAllergenNames = soupList.stream().collect(Collectors.toMap(
-                soup -> soup.getSoupId(),
-                soup -> {
-                    List<SoupAllergen> soupAllergenList = soupAllergenRepository.findBySoup_SoupId(
-                            soup.getSoupId());
+		// スープごとのアレルゲン名
+		Map<Integer, String> soupAllergenNames = soupList.stream().collect(Collectors.toMap(
+				soup -> soup.getSoupId(),
+				soup -> {
+					List<SoupAllergen> soupAllergenList = soupAllergenRepository.findBySoup_SoupId(
+							soup.getSoupId());
 
-                    return soupAllergenList.stream()
-                            .map(sa -> sa.getAllergen().getAllergenName())
-                            .distinct()
-                            .collect(Collectors.joining("、"));
-                }));
+					return soupAllergenList.stream()
+							.map(sa -> sa.getAllergen().getAllergenName())
+							.distinct()
+							.collect(Collectors.joining("、"));
+				}));
 
-        model.addAttribute("soupAllergenNames", soupAllergenNames);
-        // =========================
-        // Step 3：カテゴリ一覧
-        // =========================
-        List<IngredientCategoryMaster> categoryList = ingredientCategoryMasterRepository.findAll();
+		model.addAttribute("soupAllergenNames", soupAllergenNames);
+		// =========================
+		// Step 3：カテゴリ一覧
+		// =========================
+		List<IngredientCategoryMaster> categoryList = ingredientCategoryMasterRepository.findAll();
 
-        model.addAttribute("categoryList", categoryList);
+		model.addAttribute("categoryList", categoryList);
 
-        // カテゴリごとの食材一覧
-        Map<Integer, List<Ingredient>> ingredientsByCategory = categoryList.stream().collect(Collectors.toMap(
-                IngredientCategoryMaster::getIngredientCategoryId,
-                category -> ingredientRepository
-                        .findByIngredientCategory_IngredientCategoryId(
-                                category.getIngredientCategoryId())));
+		// カテゴリごとの食材一覧
+		Map<Integer, List<Ingredient>> ingredientsByCategory = categoryList.stream().collect(Collectors.toMap(
+				IngredientCategoryMaster::getIngredientCategoryId,
+				category -> ingredientRepository
+						.findByIngredientCategory_IngredientCategoryId(
+								category.getIngredientCategoryId())));
 
-        model.addAttribute(
-                "ingredientsByCategory",
-                ingredientsByCategory);
+		model.addAttribute(
+				"ingredientsByCategory",
+				ingredientsByCategory);
 
-        // 全食材一覧
-        List<Ingredient> ingredientList = ingredientRepository.findAll();
+		// 全食材一覧
+		List<Ingredient> ingredientList = ingredientRepository.findAll();
 
-        // 食材ごとのアレルゲン名
-        Map<Integer, String> ingredientAllergenNames = ingredientList.stream().collect(Collectors.toMap(
-                ingredient -> ingredient.getIngredientId(),
-                ingredient -> {
-                    List<IngredientAllergen> ingredientAllergenList = ingredientAllergenRepository
-                            .findByIngredient_IngredientId(
-                                    ingredient.getIngredientId());
+		// 食材ごとのアレルゲン名
+		Map<Integer, String> ingredientAllergenNames = ingredientList.stream().collect(Collectors.toMap(
+				ingredient -> ingredient.getIngredientId(),
+				ingredient -> {
+					List<IngredientAllergen> ingredientAllergenList = ingredientAllergenRepository
+							.findByIngredient_IngredientId(
+									ingredient.getIngredientId());
 
-                    return ingredientAllergenList.stream()
-                            .map(ia -> ia.getAllergen().getAllergenName())
-                            .distinct()
-                            .collect(Collectors.joining("、"));
-                }));
+					return ingredientAllergenList.stream()
+							.map(ia -> ia.getAllergen().getAllergenName())
+							.distinct()
+							.collect(Collectors.joining("、"));
+				}));
 
-        model.addAttribute(
-                "ingredientAllergenNames",
-                ingredientAllergenNames);
-        
-     // セット商品の初期選択具材
-        List<Integer> presetIngredientIds = List.of();
+		model.addAttribute(
+				"ingredientAllergenNames",
+				ingredientAllergenNames);
 
-        if ("standard".equals(set)) {
-            // 定番セット
-            presetIngredientIds = List.of(8, 5, 7, 10, 32, 31, 101);
+		// セット商品の初期選択具材
+		List<Integer> presetIngredientIds = List.of();
 
-        } else if ("shrimp".equals(set)) {
-            // 海老セット
-            presetIngredientIds = List.of(104, 22, 101, 5, 8, 7, 11);
-        }
+		if ("standard".equals(set)) {
+			// 定番セット
+			presetIngredientIds = List.of(8, 5, 7, 10, 32, 31, 101);
 
-        model.addAttribute("presetIngredientIds", presetIngredientIds);
+		} else if ("shrimp".equals(set)) {
+			// 海老セット
+			presetIngredientIds = List.of(104, 22, 101, 5, 8, 7, 11);
 
-        return "productList";
-    }
+		} else if ("vegetable".equals(set)) {
+			// 野菜セット
+			presetIngredientIds = List.of(5, 7, 8, 10, 11, 14, 15);
+		}
+
+		model.addAttribute("presetIngredientIds", presetIngredientIds);
+
+		// セット商品の初期選択スープ
+		Integer presetSoupId = "vegetable".equals(set) ? 3 : null;
+
+		model.addAttribute("presetSoupId", presetSoupId);
+		
+		return "productList";
+	}
 }

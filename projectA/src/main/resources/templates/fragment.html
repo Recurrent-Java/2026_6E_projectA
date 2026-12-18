@@ -53,70 +53,66 @@
 				<div class="header-menu">
 
 					<!-- 会員ログイン時 -->
-					<th:block sec:authorize="isAuthenticated() and principal instanceof T(com.recurrent.projectA.security.UserDetailsImpl)">
+					<th:block
+						sec:authorize="isAuthenticated() and principal instanceof T(com.recurrent.projectA.security.UserDetailsImpl)">
 
 						<!-- ログインした会員の氏名 -->
 						<div class="header-user">
-
 							<p class="header-welcome">
-								ようこそ
+								ようこそ <span th:text="${#authentication.principal.name}"></span> 様
 							</p>
-
-							<p class="header-user-name">
-								<span th:text="${memberName}"></span> 様
-							</p>
-
 						</div>
 
-						<!-- マイページ -->
-						<a th:href="@{/myPage}" class="header-menu-item">
+				<!-- マイページ -->
+				<a th:href="@{/myPage}" class="header-menu-item">
 
-							<img th:src="@{/images/mypage.png}" alt="マイページ">
+					<img th:src="@{/images/mypage.png}" alt="マイページ">
 
-						</a>
+				</a>
 
-						<!-- カート -->
-						<a th:href="@{/cart}" class="header-menu-item">
+				<!-- カート -->
+				<a th:href="@{/cart}" class="header-menu-item">
 
-							<img th:src="@{/images/cart.png}" alt="カート">
+					<img th:src="@{/images/cart.png}" alt="カート">
 
-						</a>
+				</a>
 
-						<!-- ログアウト -->
-						<form th:action="@{/logout}" method="post" class="header-logout">
-							<button type="submit" class="logout-button">
-								ログアウト
-							</button>
-						</form>
-
-
-					</th:block>
+				<!-- ログアウト -->
+				<form th:action="@{/logout}" method="post" class="header-logout">
+					<button type="submit" class="logout-button">
+						ログアウト
+					</button>
+				</form>
 
 
-					<!-- 会員未ログイン時 -->
-					<th:block sec:authorize="!isAuthenticated() or !(principal instanceof T(com.recurrent.projectA.security.UserDetailsImpl))">
+				</th:block>
 
-						<!-- ログイン -->
-						<a th:href="@{/login}" class="header-menu-item">
 
-							<img th:src="@{/images/login.png}" alt="ログイン">
+				<!-- 会員未ログイン時 -->
+				<th:block
+					sec:authorize="!isAuthenticated() or !(principal instanceof T(com.recurrent.projectA.security.UserDetailsImpl))">
 
-						</a>
+					<!-- ログイン -->
+					<a th:href="@{/login}" class="header-menu-item">
 
-						<!-- 新規会員登録 -->
-						<a th:href="@{/register}" class="header-menu-item">
+						<img th:src="@{/images/login.png}" alt="ログイン">
 
-							<img th:src="@{/images/register.png}" alt="新規会員登録">
+					</a>
 
-						</a>
+					<!-- 新規会員登録 -->
+					<a th:href="@{/register}" class="header-menu-item">
 
-					</th:block>
+						<img th:src="@{/images/register.png}" alt="新規会員登録">
 
-				</div>
+					</a>
+
+				</th:block>
 
 			</div>
 
-		</header>
+	</div>
+
+	</header>
 
 	</div>
 
