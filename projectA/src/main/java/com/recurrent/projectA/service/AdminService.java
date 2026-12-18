@@ -94,21 +94,23 @@ public class AdminService {
                 || productFormDto.getStock() < 0) {
             return "在庫数を正しく入力してください";
         }
+        
+
         String imageFileName = productFormDto.getImageFileName();
 
         if (imageFileName == null || imageFileName.isBlank()) {
-            return "画像ファイル名を入力してください";
+            productFormDto.setImageFileName(null);
+        } else {
+            if (!imageFileName.matches("(?i)^[a-z0-9_-]+\\.(png|jpg|jpeg|webp)$")) {
+                return "画像ファイル名を正しく入力してください";
+            }
+
+            if (!new org.springframework.core.io.ClassPathResource(
+                    "static/images/" + imageFileName).exists()) {
+                return "指定された画像ファイルが存在しません";
+            }
         }
 
-        if (!imageFileName.matches("(?i)^[a-z0-9_-]+\\.(png|jpg|jpeg|webp)$")) {
-            return "画像ファイル名を正しく入力してください";
-        }
-
-        if (!new org.springframework.core.io.ClassPathResource(
-                "static/images/" + imageFileName).exists()) {
-            return "指定された画像ファイルが存在しません";
-        }
-        
         return null;
     }
     
@@ -354,12 +356,7 @@ public class AdminService {
                 return "食材カテゴリが正しくありません";
             }
 
-            int productCategory =
-                    "麺類".equals(category.getIngredientCategoryName()) ? 2 : 3;
-
-            if (!dto.getCategory().equals(productCategory)) {
-                return "カテゴリと食材カテゴリが一致していません";
-            }
+          
 
           
             // 食材の登録

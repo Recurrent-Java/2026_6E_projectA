@@ -29,9 +29,8 @@
             <div class="formRow">
                 <label for="category">カテゴリ</label>
                 <select id="category" th:field="*{category}">
-                    <option value="1">スープ</option>
-                    <option value="2">麺</option>
-                    <option value="3">具材</option>
+					<option value="1">スープ</option>
+					<option value="3">食材</option>
                 </select>
             </div>
 
@@ -63,12 +62,12 @@
                        th:field="*{stock}" min="0" required>
             </div>
 
-            <div class="formRow">
-                <label for="imageFileName">商品画像</label>
-                <input type="text" id="imageFileName"
-                       th:field="*{imageFileName}"
-                       placeholder="例：napa_cabbage.png">
-            </div>
+			<div class="formRow">
+			    <label for="imageFileName">商品画像（任意）</label>
+			    <input type="text" id="imageFileName"
+			           th:field="*{imageFileName}"
+			           placeholder="例：napa_cabbage.png">
+			</div>
 
             <div class="formRow">
                 <label for="comment">コメント</label>
