@@ -78,7 +78,7 @@ public class OrderService {
 				orderDishDto.setSpyceLevel(orderDish.getSpicyLevel());
 				orderDishDto.setTotalPrice(orderDish.getTotalPrice());
 				orderDishDto.setBowlCalories(orderDish.getBowlCalories());
-				orderDishDto.setQuantity(orderDish.getQuantity());
+//				orderDishDto.setQuantity(orderDish.getQuantity());
 				orderDishDto.setSubtotal(orderDish.getSubtotal());
 
 				// 注文料理食材DTOリストを生成
@@ -164,7 +164,7 @@ public class OrderService {
 			orderDishDto.setSoupName(orderDish.getSoup().getSoupName());
 			orderDishDto.setSpyceLevel(orderDish.getSpicyLevel());
 			orderDishDto.setTotalPrice(orderDish.getTotalPrice());
-			orderDishDto.setQuantity(orderDish.getQuantity());
+//			orderDishDto.setQuantity(orderDish.getQuantity());
 			orderDishDto.setSubtotal(orderDish.getSubtotal());
 
 			// 注文料理食材DTOリストを生成

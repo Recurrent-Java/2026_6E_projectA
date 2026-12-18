@@ -39,6 +39,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 const image = this.dataset.image;
                 const comment = this.dataset.comment;
                 const calories = this.dataset.calories;
+                const unit = this.dataset.unit;
                 const allergens = this.dataset.allergens;
 
                 // モーダルに商品情報を設定
@@ -52,7 +53,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
                 // カロリー情報を設定
                 modalCalories.textContent =
-                    calories ? calories + "kcal" : "未設定";
+                    calories ? calories + "kcal / " + unit : "未設定";
 
                 modalAllergens.textContent =
                     allergens || "登録なし";

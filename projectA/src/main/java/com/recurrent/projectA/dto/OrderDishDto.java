@@ -22,7 +22,7 @@ public class OrderDishDto {
 	// 1杯あたりカロリー
 	private Integer bowlCalories;
 	// 数量
-	private Integer quantity;
+//	private Integer quantity;
 	// 小計
 	private Integer subtotal;
 	// 注文料理食材Dto

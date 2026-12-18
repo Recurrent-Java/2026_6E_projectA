@@ -28,7 +28,8 @@
                         data-name=${soup.soupName},
                         data-image=@{/images/{file}(file=${soup.imageFileName})},
                         data-comment=${soup.comment},
-                        data-price='',
+                        data-calories=${soup.calories},
+						data-unit='1杯',
                         data-allergens=${soupAllergenNames[soup.soupId]}">
 
 						<img th:src="@{/images/{file}(file=${soup.imageFileName})}" th:alt="${soup.soupName}">
@@ -158,6 +159,7 @@
 						                data-image=@{/images/{file}(file=${ingredient.imageFileName})},
 						                data-comment=${ingredient.comment},
 										data-calories=${ingredient.calories},
+										data-unit=${ingredientUnitSetting.unitWeight + 'g'},
 						                data-allergens=${ingredientAllergenNames[ingredient.ingredientId]}">
 
 								<img th:src="@{/images/{file}(file=${ingredient.imageFileName})}"
@@ -246,8 +248,8 @@
 							<p id="modalComment"></p>
 
 							<div class="modal-detail-row">
-							    <span>カロリー</span>
-							    <span id="modalCalories">/50g</span>
+								<span>カロリー</span>
+								<span id="modalCalories">/50g</span>
 							</div>
 
 							<div class="modal-detail-row">
