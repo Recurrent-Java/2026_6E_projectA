@@ -60,4 +60,5 @@ public class Ingredient {
 	// 更新日時
 	@Column(name = "updated_at", insertable = false, updatable = false)
 	private LocalDateTime updatedAt;
-}
+
+    }

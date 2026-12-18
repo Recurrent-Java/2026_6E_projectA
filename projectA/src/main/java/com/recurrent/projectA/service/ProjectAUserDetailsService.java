@@ -10,6 +10,7 @@ import com.recurrent.projectA.entity.User;
 import com.recurrent.projectA.repository.AdministratorRepository;
 import com.recurrent.projectA.repository.UserRepository;
 
+//ログイン・会員登録時の認証関連処理
 @Service
 public class ProjectAUserDetailsService implements UserDetailsService {
 
