@@ -80,4 +80,10 @@ public class PageController {
         public String orderHistory() {
             return "orderHistory";
         }
+        
+     // 注文確認画面
+        @GetMapping("/orderConfirm")
+        public String orderConfirm() {
+            return "orderConfirm";
+        }
  }
