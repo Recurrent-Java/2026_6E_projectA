@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+
+	<title>アレルギー登録 | いただき麻辣湯</title>
+
+	<th:block th:replace="~{fragment :: styles}"></th:block>
+
+	<link rel="stylesheet" th:href="@{/css/allergyRegistration.css}">
+
+</head>
+
+<body>
+
+	<!-- 共通ヘッダー -->
+	<div th:replace="~{fragment :: header}"></div>
+
+	<main class="allergyRegistration-main">
+
+		<div class="allergyRegistration-container">
+
+			<!-- タイトル -->
+			<div class="allergyRegistration-heading">
+
+				<h1>アレルギー登録</h1>
+
+				<p>
+					安心してお召し上がりいただくために、
+					該当するアレルギー食品を選択してください。
+				</p>
+
+			</div>
+
+			<form id="allergyRegistration-form">
+
+				<!-- アレルギーの有無 -->
+				<h2>■ アレルギーの有無（任意）</h2>
+
+				<div class="allergyRegistration-status">
+
+					<button type="button" class="allergyRegistration-choice" data-status="yes" aria-pressed="false">
+						あり
+					</button>
+
+					<button type="button" class="allergyRegistration-choice" data-status="no" aria-pressed="false">
+						なし
+					</button>
+
+					<button type="button" class="allergyRegistration-choice active" data-status="unanswered"
+						aria-pressed="true">
+						未回答
+					</button>
+
+				</div>
+
+				<input type="hidden" id="allergyStatus" name="allergyStatus" value="unanswered">
+
+				<!-- アレルギー情報 -->
+				<h2>■ アレルギー情報</h2>
+
+				<div class="allergyRegistration-grid">
+
+					<!-- えび -->
+					<label class="allergyRegistration-item">
+						<input type="checkbox" name="allergies" value="shrimp">
+						<img th:src="@{/images/shrimp.png}" alt="">
+						<span>えび</span>
+					</label>
+
+					<!-- かに -->
+					<label class="allergyRegistration-item">
+						<input type="checkbox" name="allergies" value="crab">
+						<img th:src="@{/images/crab.png}" alt="">
+						<span>かに</span>
+					</label>
+
+					<!-- 小麦 -->
+					<label class="allergyRegistration-item">
+						<input type="checkbox" name="allergies" value="wheat">
+						<img th:src="@{/images/wheat.png}" alt="">
+						<span>小麦</span>
+					</label>
+
+					<!-- そば -->
+					<label class="allergyRegistration-item">
+						<input type="checkbox" name="allergies" value="soba">
+						<img th:src="@{/images/soba.png}" alt="">
+						<span>そば</span>
+					</label>
+
+					<!-- たまご -->
+					<label class="allergyRegistration-item">
+						<input type="checkbox" name="allergies" value="egg">
+						<img th:src="@{/images/egg.png}" alt="">
+						<span>たまご</span>
+					</label>
+
+					<!-- 乳製品 -->
+					<label class="allergyRegistration-item">
+						<input type="checkbox" name="allergies" value="milk">
+						<img th:src="@{/images/milk.png}" alt="">
+						<span>乳製品</span>
+					</label>
+
+					<!-- 落花生 -->
+					<label class="allergyRegistration-item">
+						<input type="checkbox" name="allergies" value="peanut">
+						<img th:src="@{/images/peanut.png}" alt="">
+						<span>落花生</span>
+					</label>
+
+					<!-- くるみ -->
+					<label class="allergyRegistration-item">
+						<input type="checkbox" name="allergies" value="walnut">
+						<img th:src="@{/images/walnut.png}" alt="">
+						<span>くるみ</span>
+					</label>
+
+					<!-- カシューナッツ -->
+					<label class="allergyRegistration-item">
+						<input type="checkbox" name="allergies" value="cashew">
+						<img th:src="@{/images/cashew.png}" alt="">
+						<span>カシューナッツ</span>
+					</label>
+
+					<!-- ごま -->
+					<label class="allergyRegistration-item">
+						<input type="checkbox" name="allergies" value="sesame">
+						<img th:src="@{/images/sesame.png}" alt="">
+						<span>ごま</span>
+					</label>
+
+					<!-- 大豆 -->
+					<label class="allergyRegistration-item">
+						<input type="checkbox" name="allergies" value="soybean">
+						<img th:src="@{/images/soybean.png}" alt="">
+						<span>大豆</span>
+					</label>
+
+					<!-- 豚肉 -->
+					<label class="allergyRegistration-item">
+						<input type="checkbox" name="allergies" value="pork">
+						<img th:src="@{/images/pork.png}" alt="">
+						<span>豚肉</span>
+					</label>
+
+					<!-- 牛肉 -->
+					<label class="allergyRegistration-item">
+						<input type="checkbox" name="allergies" value="beef">
+						<img th:src="@{/images/beef.png}" alt="">
+						<span>牛肉</span>
+					</label>
+
+					<!-- 鶏肉 -->
+					<label class="allergyRegistration-item">
+						<input type="checkbox" name="allergies" value="chicken">
+						<img th:src="@{/images/chicken.png}" alt="">
+						<span>鶏肉</span>
+					</label>
+
+					<!-- 魚類 -->
+					<label class="allergyRegistration-item">
+						<input type="checkbox" name="allergies" value="fish">
+						<img th:src="@{/images/fish.png}" alt="">
+						<span>魚類</span>
+					</label>
+
+				</div>
+
+
+				<!-- 注意事項 -->
+				<div class="allergyRegistration-caution">
+
+					<i class="bi bi-exclamation-circle-fill"></i>
+
+					<p>
+						登録内容はマイページからいつでも変更できます。
+					</p>
+
+				</div>
+
+				<!-- ボタン -->
+				<div class="allergyRegistration-buttons">
+
+					<a th:href="@{/mypage}" class="allergyRegistration-back">
+						戻る
+					</a>
+
+					<button type="submit" class="allergyRegistration-save">
+						保存する
+					</button>
+
+				</div>
+
+			</form>
+
+		</div>
+
+	</main>
+
+	<!-- 共通フッター -->
+	<div th:replace="~{fragment :: footer}"></div>
+
+	<!-- 共通JavaScript -->
+	<div th:replace="~{fragment :: scripts}"></div>
+
+	<!-- アレルギー登録画面用JavaScript -->
+	<script>
+
+		const form = document.getElementById("allergyRegistration-form");
+
+		const statusButtons = form.querySelectorAll(
+			".allergyRegistration-choice"
+		);
+
+		const allergyStatus = document.getElementById("allergyStatus");
+
+		const allergyCheckboxes = form.querySelectorAll(
+			'input[name="allergies"]'
+		);
+
+
+		// アレルギーの選択状態を変更する
+		function updateAllergyStatus(status) {
+
+			allergyStatus.value = status;
+
+			statusButtons.forEach(function (button) {
+
+				const selected = button.dataset.status === status;
+
+				button.classList.toggle("active", selected);
+				button.setAttribute("aria-pressed", selected);
+
+			});
+
+			const hasAllergy = status === "yes";
+
+			allergyCheckboxes.forEach(function (checkbox) {
+
+				checkbox.disabled = !hasAllergy;
+
+				if (!hasAllergy) {
+					checkbox.checked = false;
+				}
+
+			});
+
+		}
+
+
+		// 選択ボタンを押したとき
+		statusButtons.forEach(function (button) {
+
+			button.addEventListener("click", function () {
+
+				const status = button.dataset.status;
+
+				const hasInput = form.querySelector(
+					'input[name="allergies"]:checked'
+				);
+
+				if (status !== "yes" && hasInput) {
+
+					if (!confirm("選択したアレルギー情報をクリアしますか？")) {
+						return;
+					}
+
+				}
+
+				updateAllergyStatus(status);
+
+			});
+
+		});
+
+
+		// 初期状態は未回答
+		updateAllergyStatus("unanswered");
+
+
+		// 保存ボタンを押したとき
+		form.addEventListener("submit", function (event) {
+
+			event.preventDefault();
+
+			const checkedFood = form.querySelector(
+				'input[name="allergies"]:checked'
+			);
+
+			if (allergyStatus.value === "yes" && !checkedFood) {
+
+				alert("該当する食品を1つ以上選択してください。");
+				return;
+
+			}
+
+			alert("保存処理は現在準備中です。");
+
+		});
+
+	</script>
+
+</body>
+
+</html>
