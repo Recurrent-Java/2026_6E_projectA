@@ -1,0 +1,207 @@
+/* ========================================
+   アレルギー登録画面
+======================================== */
+
+/* メインエリア */
+.allergyRegistration-main {
+    width: 100%;
+    max-width: 1120px;
+    margin: 20px auto 60px;
+}
+
+/* 背景コンテナ */
+.allergyRegistration-container {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 30px 50px 25px;
+    background-color: var(--bg-base2);
+    border-radius: 20px;
+}
+
+/* ========================================
+   タイトル
+======================================== */
+
+.allergyRegistration-heading {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.allergyRegistration-heading h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-heading);
+    white-space: nowrap;
+}
+
+.allergyRegistration-heading p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-base);
+}
+
+/* 小見出し */
+.allergyRegistration-container h2 {
+    margin: 0 0 15px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-heading);
+}
+
+/* ========================================
+   アレルギー食品一覧
+======================================== */
+
+.allergyRegistration-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 25px;
+    margin: 0 15px 25px;
+}
+
+/* 食材選択ボックス */
+.allergyRegistration-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 48px;
+    padding: 5px 12px;
+    background-color: var(--bg-base1);
+    border: 1px solid var(--border-gold);
+    border-radius: 5px;
+}
+
+/* チェックボックス */
+.allergyRegistration-item input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--bg-header-tab);
+}
+
+/* 食材画像 */
+.allergyRegistration-item img {
+    width: 45px;
+    height: 35px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* 食材名 */
+.allergyRegistration-item span {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-base);
+    white-space: nowrap;
+}
+
+/* カシューナッツの文字サイズ */
+.allergyRegistration-item:has(input[value="cashew"]) span {
+    font-size: 11px;
+}
+
+
+
+/* ========================================
+   注意事項
+======================================== */
+
+.allergyRegistration-caution {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.allergyRegistration-caution i {
+    font-size: 20px;
+    color: var(--text-caution);
+}
+
+.allergyRegistration-caution p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-base);
+}
+
+/* ========================================
+   ボタン
+======================================== */
+
+.allergyRegistration-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+/* マイページに戻る */
+.allergyRegistration-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 240px;
+    height: 38px;
+    background-color: var(--bg-base1);
+    border: 1px solid var(--bg-header-tab);
+    border-radius: 10px;
+    color: var(--text-heading);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* 修正して保存する */
+.allergyRegistration-save {
+    width: 240px;
+    height: 38px;
+    background-color: var(--bg-header-tab);
+    border: 1px solid var(--bg-header-tab);
+    border-radius: 10px;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: default;
+}
+
+/* ========================================
+   アレルギーの有無
+======================================== */
+
+/* 選択ボタンの配置 */
+.allergyRegistration-status {
+    display: flex;
+    gap: 25px;
+    margin: 0 15px 25px;
+}
+
+/* 選択ボタン */
+.allergyRegistration-choice {
+    width: 160px;
+    height: 38px;
+    background-color: var(--bg-base1);
+    border: 1px solid var(--bg-header-tab);
+    border-radius: 10px;
+    color: var(--text-heading);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* 選択中のボタン */
+.allergyRegistration-choice.active {
+    background-color: var(--bg-header-tab);
+    color: #FFFFFF;
+}
+
+/* 選択できない食品 */
+.allergyRegistration-item:has(input:disabled) {
+    opacity: 0.5;
+    background-color: #E5E5E5;
+}
+
