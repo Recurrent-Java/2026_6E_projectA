@@ -33,7 +33,16 @@
 			</p>
 
 			<!-- 新規会員登録フォーム -->
-			<form id="register-form" class="register-form" method="post">
+			<form id="register-form"
+			      class="register-form"
+			      th:action="@{/register}"
+			      method="post">
+
+			    <!-- エラーメッセージ -->
+			    <p th:if="${error != null}"
+			       th:text="${error}"
+			       style="color: red;">
+			    </p>
 
 				<h2 class="register-section-heading">
 					基本情報
@@ -169,9 +178,7 @@
 					</button>
 
 				</div>
-
 			</form>
-
 		</div>
 
 	</main>
@@ -440,28 +447,24 @@
 	<!-- 共通JavaScript -->
 	<div th:replace="~{fragment :: scripts}"></div>
 
-	<!-- 登録処理接続前の仮処理 -->
+	<!-- パスワード一致確認 -->
 	<script>
-		document.getElementById("register-form")
-			.addEventListener("submit", function (event) {
+	    document.getElementById("register-form")
+	        .addEventListener("submit", function (event) {
 
-				event.preventDefault();
+	            const password =
+	                document.getElementById("password").value;
 
-				const password =
-					document.getElementById("password").value;
+	            const confirmPassword =
+	                document.getElementById("confirmPassword").value;
 
-				const confirmPassword =
-					document.getElementById("confirmPassword").value;
-
-				if (password !== confirmPassword) {
-					alert("パスワードが一致していません。");
-					return;
-				}
-
-				alert("会員登録処理は現在準備中です。");
-			});
+	            if (password !== confirmPassword) {
+	                event.preventDefault();
+	                alert("パスワードが一致していません。");
+	                return;
+	            }
+	        });
 	</script>
-
 	<!-- 利用規約モーダルの開閉処理 -->
 	<script>
 		const policyModal =

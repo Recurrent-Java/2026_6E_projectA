@@ -82,4 +82,9 @@ public class PageController {
         public String orderConfirm() {
             return "orderConfirm";
         }
- }
+     // アレルギー登録画面
+        @GetMapping("/allergyRegistration")
+        public String allergyRegistration() {
+            return "allergyRegistration";
+        }
+}
