@@ -6,28 +6,29 @@
 /* メインコンテンツ */
 .payment-page {
     max-width: 1120px;
-    margin: 20px auto 30px;
+    margin: 30px auto 40px;
     color: var(--text-base);
 }
 
-
-
 /* メインコンテンツの背景 */
 .payment-container {
-	max-width: 1120px;
+    max-width: 1120px;
     position: relative;
     background-color: var(--bg-base2);
     border-radius: 20px;
+    padding: 25px 30px 35px;
+    box-sizing: border-box;
 }
 
 /* 白いコンテンツ枠 */
 .payment-content {
     max-width: 850px;
     margin: 0 auto;
-	padding: 20px 30px 16px;
+    padding: 30px 40px;
     background-color: var(--bg-base1);
     border: 2px solid #CDA65C;
     border-radius: 20px;
+    box-sizing: border-box;
 }
 
 /* ========================================
@@ -57,7 +58,7 @@
 
 /* 説明文 */
 .payment-description {
-    margin: 15px 0 24px;
+    margin: 15px 0 28px;
     font-size: 18px;
     text-align: center;
 }
@@ -69,7 +70,7 @@
 /* 支払い方法の一覧 */
 .payment-list {
     width: 100%;
-    max-width: 500px;
+    max-width: 650px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -80,13 +81,15 @@
 .payment-option {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
     width: 100%;
-    min-height: 80px;
-    padding: 12px 14px;
+    min-height: 90px;
+    padding: 14px 20px;
     background-color: var(--bg-base2);
     border: 2px solid #CDA65C;
     border-radius: 20px;
+    box-sizing: border-box;
+    cursor: pointer;
 }
 
 /* ラジオボタン */
@@ -96,6 +99,7 @@
     margin: 0;
     flex-shrink: 0;
     accent-color: var(--bg-header-tab);
+    cursor: pointer;
 }
 
 /* 支払い方法の画像 */
@@ -108,7 +112,7 @@
 
 /* 支払い方法の名前 */
 .payment-name {
-    width: 130px;
+    width: 150px;
     flex-shrink: 0;
     font-size: 16px;
     font-weight: 700;
@@ -120,10 +124,10 @@
     align-items: center;
     flex: 1;
     min-height: 50px;
-    padding-left: 16px;
+    padding-left: 20px;
     border-left: 1px solid #CDA65C;
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 14px;
+    line-height: 1.6;
 }
 
 /* ========================================
@@ -135,20 +139,20 @@
     justify-content: space-between;
     gap: 40px;
     width: 100%;
-    max-width: 500px;
-    margin: 24px auto 0;
+    max-width: 650px;
+    margin: 30px auto 0;
 }
 
 /* 共通ボタン設定 */
 .payment-buttons button {
     width: 45%;
-    min-height: 40px;
-    padding: 8px 12px;
+    min-height: 45px;
+    padding: 10px 12px;
     border-radius: 10px;
     font-family: inherit;
     font-size: 16px;
     font-weight: 700;
-    cursor: default;
+    cursor: pointer;
 }
 
 /* 戻るボタン */
