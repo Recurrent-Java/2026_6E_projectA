@@ -4,14 +4,15 @@
 
 /* メインエリア */
 .changeAllergy-main {
-    padding: 25px 0 40px;
+    width: 100%;
+    max-width: 1120px;
+    margin: 20px auto 60px;
 }
 
 /* 背景コンテナ */
 .changeAllergy-container {
-    width: 90%;
-    max-width: 1100px;
-    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
     padding: 30px 50px 25px;
     background-color: var(--bg-base2);
     border-radius: 20px;
@@ -104,29 +105,7 @@
     font-size: 11px;
 }
 
-/* ========================================
-   その他・備考
-======================================== */
 
-.changeAllergy-note {
-    display: block;
-    width: calc(100% - 30px);
-    height: 80px;
-    margin: 0 15px;
-    padding: 12px 15px;
-    background-color: var(--bg-base1);
-    border: 1px solid var(--border-gold);
-    border-radius: 8px;
-    color: var(--text-base);
-    font-size: 14px;
-    resize: vertical;
-}
-
-/* 入力欄のフォーカス */
-.changeAllergy-note:focus {
-    outline: none;
-    border-color: var(--bg-header-tab);
-}
 
 /* ========================================
    注意事項
@@ -189,3 +168,45 @@
     font-weight: 700;
     cursor: default;
 }
+
+/* ========================================
+   アレルギーの有無
+======================================== */
+
+/* 選択ボタンの配置 */
+.changeAllergy-status {
+    display: flex;
+    gap: 25px;
+    margin: 0 15px 25px;
+}
+
+/* 選択ボタン */
+.changeAllergy-choice {
+    width: 160px;
+    height: 38px;
+    background-color: var(--bg-base1);
+    border: 1px solid var(--bg-header-tab);
+    border-radius: 10px;
+    color: var(--text-heading);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* 選択中のボタン */
+.changeAllergy-choice.active {
+    background-color: var(--bg-header-tab);
+    color: #FFFFFF;
+}
+
+/* 選択できない食品 */
+.changeAllergy-item:has(input:disabled) {
+    opacity: 0.5;
+    background-color: #E5E5E5;
+}
+
+/* えびの画像サイズ調整 */
+.changeAllergy-item img[src$="/allergy-shrimp.png"] {
+    transform: scale(0.8);
+}
+
