@@ -1,69 +1,321 @@
-@charset "UTF-8";
+
 /* ==============================
-   共通設定
+   マイページ全体
 ============================== */
 
-:root {
-	/* 文字色 */
-	--text-base: #3A0705;
-	/* 文字色基本 */
-	--text-heading: #570B08;
-	/* 見出し文字色 */
-	--text-caution: #B4413D;
-	/* 注意文 */
-
-	/* 背景色・パーツ色 */
-	--bg-base1: #FFF;
-	/* 白 */
-	--bg-base2: #FAF5F0;
-	/* 基本背景色 */
-	--bg-header-tab: #7D1613;
-	/* ヘッダー・タブ */
-	--bg-tab: #A52B25;
-	/* タブ */
-	--bg-accent-orange: #F6E8DA;
-	/* 注意・見出し背景色(オレンジ) */
-	--bg-accent-pink: #FAECE7;
-	/* 注意・見出し背景色(ピンク) */
-
-	/* 枠線カラー */
-	--border-gold: #DCC9B8;
-	/* 枠線カラー（ゴールド寄） */
-	--border-pink: #DA8D8D;
-	/* 枠線（ピンク寄） */
-}
-
 .myPage {
-	margin: 30px;
-	background-color: var(--bg-base2);
-	border-radius: 20px;
+    width: 100%;
+    padding: 28px 20px 40px;
+    background-color: #ffffff;
 }
 
-.btn-outline-custom {
-	border-radius: 30px;
-	font-weight: bold;
-	--bs-btn-color: #891c17;
-	/* 通常時の文字色 */
-	--bs-btn-border-color: #891c17;
-	/* 通常時の枠線の色 */
+.mypage-container {
+    max-width: 1120px;
+    min-height: 600px;
+    margin: 0 auto;
+    padding: 20px 63px 35px;
+    background-color: #faf5f1;
+    border-radius: 22px;
+    position: relative;
+}
 
-	/* マウスを乗せた（ホバー）時の色 */
-	--bs-btn-hover-color: #fff;
-	/* ホバー時の文字色（白） */
-	--bs-btn-hover-bg: #891c17;
-	/* ホバー時の背景色 */
-	--bs-btn-hover-border-color: #891c17;
-	/* ホバー時の枠線の色 */
+/* ==============================
+   ページタイトル・ログアウト
+============================== */
 
-	/* クリックした（アクティブ）時の色 */
-	--bs-btn-active-color: #fff;
-	--bs-btn-active-bg: #6e1612;
-	/* 少し濃い赤 */
-	--bs-btn-active-border-color: #651411;
+.mypage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
 
-	/* 無効化（disabled）時の色 */
-	--bs-btn-disabled-color: #891c17;
-	--bs-btn-disabled-bg: transparent;
-	--bs-btn-disabled-border-color: #891c17;
-	--bs-gradient: none;
+.page-title {
+    color: #801717;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.welcome-area {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding-top: 25px;
+}
+
+.welcome-message {
+    margin: 0;
+    color: #351313;
+    font-size: 18px;
+}
+
+.logout-button {
+    width: 182px;
+    height: 37px;
+    border: 2px solid #721515;
+    border-radius: 25px;
+    background-color: #ffffff;
+    color: #351313;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background-color: #f6e8e3;
+}
+
+/* ==============================
+   会員情報の白い枠
+============================== */
+
+.member-information {
+    min-height: 374px;
+    padding: 24px 32px 30px;
+    background-color: #ffffff;
+    border: 2px solid #651313;
+    border-radius: 20px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 0;
+    color: #351313;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.section-title::before {
+    content: "";
+    display: block;
+    width: 11px;
+    height: 36px;
+    background-color: #651313;
+}
+
+/* ==============================
+   会員情報の左右レイアウト
+============================== */
+
+.member-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.member-details {
+    flex: 1;
+    min-width: 0;
+    padding-top: 30px;
+}
+
+/* 会員情報一覧 */
+
+.member-list {
+    margin: 0;
+}
+
+.member-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 13px;
+    color: #351313;
+    font-size: 16px;
+}
+
+.member-row dt {
+    width: 165px;
+    flex-shrink: 0;
+    font-weight: normal;
+}
+
+.member-row dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.member-row dd::before {
+    content: "：";
+    margin-right: 5px;
+}
+
+/* ==============================
+   編集ボタン
+============================== */
+
+.edit-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 52px;
+}
+
+.edit-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    min-height: 45px;
+    padding: 7px 14px;
+    border: 2px solid #651313;
+    border-radius: 25px;
+    background-color: #ffffff;
+    color: #351313;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.edit-button:hover {
+    background-color: #f8eae5;
+    color: #651313;
+}
+
+.button-icon {
+    height: 27px;
+}
+
+/* ==============================
+   右側のメッセージ・画像
+============================== */
+
+.member-message-area {
+    width: 225px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0;
+}
+
+.member-message {
+    margin: 0;
+    color: #351313;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.mypage-character {
+    width: 155px;
+    height: 155px;
+    margin-top: 10px;
+    object-fit: contain;
+}
+
+/* ==============================
+   注文履歴・退会ボタン
+============================== */
+
+.mypage-bottom-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 42px;
+    margin-top: 28px;
+    position: relative;
+}
+
+.bottom-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 243px;
+    height: 38px;
+    border: 2px solid #651313;
+    border-radius: 10px;
+    color: #651313;
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.history-button {
+    background-color: #801717;
+    color: #ffffff;
+    border-color: #d5a43e;
+}
+
+.history-button:hover {
+    background-color: #651313;
+    color: #ffffff;
+}
+
+.cancel-button {
+    background-color: #ffffff;
+}
+
+.cancel-button:hover {
+    background-color: #f8eae5;
+    color: #651313;
+}
+
+/* ==============================
+   レスポンシブ対応
+============================== */
+
+@media (max-width: 768px) {
+
+    .mypage-container {
+        padding: 20px;
+    }
+
+    .mypage-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .welcome-area {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 0;
+    }
+
+    .welcome-message {
+        font-size: 15px;
+    }
+
+    .logout-button {
+        width: 120px;
+    }
+
+    .member-information {
+        padding: 20px;
+    }
+
+    .member-content {
+        flex-direction: column;
+    }
+
+    .member-row dt {
+        width: 125px;
+    }
+
+    .edit-buttons {
+        margin-top: 30px;
+    }
+
+    .edit-button {
+        width: 100%;
+    }
+
+    .member-message-area {
+        width: 100%;
+    }
+
+    .mypage-bottom-buttons {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .bottom-button {
+        width: 100%;
+    }
 }
