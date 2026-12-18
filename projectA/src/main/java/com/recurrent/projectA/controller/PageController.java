@@ -70,17 +70,7 @@ public class PageController {
 
         
 
-     // カート画面
-        @GetMapping("/cart")
-        public String cart() {
-            return "cart";
-        }  
 
-     // 注文履歴画面
-        @GetMapping("/orderHistory")
-        public String orderHistory() {
-            return "orderHistory";
-        }
         
      // 注文確認画面
         @GetMapping("/orderConfirm")
