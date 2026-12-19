@@ -1,19 +1,24 @@
+
 <th:block th:fragment="content" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
-
 	<form th:action="@{/cart/add}" method="post">
+
 		<!-- 注文変更時に何番目の注文か保持する -->
-		<input type="hidden" name="editIndex" th:if="${editIndex != null}" th:value="${editIndex}">
+		<input type="hidden" name="editIndex"
+			th:if="${editIndex != null}"
+			th:value="${editIndex}">
 
 		<!-- =========================
-         STEP 1 スープ選択
-    ========================== -->
+		     STEP 1 スープ選択
+		========================== -->
 		<section class="step-section">
 
 			<div class="step-heading">
 				<strong>Step 1</strong>
-				<span><span sec:authorize="isAuthenticated()">お好きな</span>スープ<span
-						sec:authorize="isAuthenticated()">を選んでください</span></span>
+				<span>
+					<span sec:authorize="isAuthenticated()">お好きな</span>スープ<span
+						sec:authorize="isAuthenticated()">を選んでください</span>
+				</span>
 			</div>
 
 			<div class="soup-list">
@@ -21,22 +26,28 @@
 
 					<!-- スープ選択 -->
 					<label class="soup-name">
-						<input type="radio" name="soupId" th:value="${soup.soupId}"
+						<input type="radio" name="soupId"
+							th:value="${soup.soupId}"
 							th:checked="${presetSoupId != null ? soup.soupId == presetSoupId : soupStat.first}">
-						<!-- ← 最後に > を追加 -->
 						<span th:text="${soup.soupName}"></span>
 					</label>
 
 					<!-- スープ画像 -->
-					<button type="button" class="product-image-button detail-trigger" th:attr="
-                        data-name=${soup.soupName},
-                        data-image=@{/images/{file}(file=${soup.imageFileName})},
-                        data-comment=${soup.comment},
-                        data-calories=${soup.calories},
-						data-unit='1杯',
-                        data-allergens=${soupAllergenNames[soup.soupId]}">
+					<button type="button"
+						class="product-image-button detail-trigger"
+						th:with="imageFile=${#strings.isEmpty(soup.imageFileName) ? 'no_image.png' : soup.imageFileName}"
+						th:attr="
+							data-name=${soup.soupName},
+							data-image=@{/images/{file}(file=${imageFile})},
+							data-comment=${soup.comment},
+							data-calories=${soup.calories},
+							data-unit='1杯',
+							data-allergens=${soupAllergenNames[soup.soupId]}">
 
-						<img th:src="@{/images/{file}(file=${soup.imageFileName})}" th:alt="${soup.soupName}">
+						<img th:src="@{/images/{file}(file=${imageFile})}"
+							th:alt="${soup.soupName}"
+							th:data-fallback="@{/images/no_image.png}"
+							onerror="this.onerror=null; this.src=this.dataset.fallback; this.parentElement.dataset.image=this.dataset.fallback;">
 
 					</button>
 
@@ -45,10 +56,9 @@
 
 		</section>
 
-
 		<!-- =========================
-         STEP 2 辛さ選択
-    ========================== -->
+		     STEP 2 辛さ選択
+		========================== -->
 		<section class="step-section">
 
 			<div class="step-heading">
@@ -66,8 +76,8 @@
 				<label class="spice-option">
 					<input type="radio" name="spicyLevel" value="0"
 						th:checked="${presetSpicyLevel == null or presetSpicyLevel == 0}">
-					<span class="spice-icons">
-					</span>
+
+					<span class="spice-icons"></span>
 					<span>なし</span>
 				</label>
 
@@ -82,7 +92,7 @@
 					<span>ちょい辛</span>
 				</label>
 
-				<!-- 普通 -->
+				<!-- 小辛 -->
 				<label class="spice-option">
 					<input type="radio" name="spicyLevel" value="2"
 						th:checked="${presetSpicyLevel == null or presetSpicyLevel == 2}">
@@ -140,70 +150,84 @@
 
 		</section>
 
-
 		<!-- =========================
-         STEP 3 麺・具材選択
-    ========================== -->
+		     STEP 3 麺・具材選択
+		========================== -->
 		<section class="step-section ingredient-section">
 
 			<div class="step-heading">
 				<strong>Step 3</strong>
 				<span>麺・具材<span sec:authorize="isAuthenticated()">を選んでください</span></span>
-				<span class="text-danger" sec:authorize="isAuthenticated()">※具材は最低でも１個選択してください</span>
+				<span class="text-danger" sec:authorize="isAuthenticated()">
+					※具材は最低でも１個選択してください
+				</span>
 			</div>
+
 			<span class="spice-message fw-bold" sec:authorize="isAuthenticated()">
 				１選択あたり50g・200円(税込)
 			</span>
+
 			<!-- DBのカテゴリを繰り返し表示 -->
 			<div th:each="category : ${categoryList}" class="ingredient-category m-3">
 
-
-				<h3 th:text="${category.ingredientCategoryName}">
-				</h3>
+				<h3 th:text="${category.ingredientCategoryName}"></h3>
 
 				<div class="row row-cols-2 row-cols-md-4 ingredient-list">
 
 					<!-- カテゴリに属する食材 -->
-					<div class="col" th:each="ingredient : ${ingredientsByCategory[category.ingredientCategoryId]}">
+					<div class="col"
+						th:each="ingredient : ${ingredientsByCategory[category.ingredientCategoryId]}">
 
 						<div class="ingredient-item">
 
 							<!-- 商品画像 -->
-							<button type="button" class="product-image-button detail-trigger" th:attr="
-						                data-name=${ingredient.ingredientName},
-						                data-image=@{/images/{file}(file=${ingredient.imageFileName})},
-						                data-comment=${ingredient.comment},
-										data-calories=${ingredient.calories},
-										data-unit=${ingredientUnitSetting.unitWeight + 'g'},
-						                data-allergens=${ingredientAllergenNames[ingredient.ingredientId]}">
+							<button type="button"
+								class="product-image-button detail-trigger"
+								th:with="imageFile=${#strings.isEmpty(ingredient.imageFileName) ? 'no_image.png' : ingredient.imageFileName}"
+								th:attr="
+									data-name=${ingredient.ingredientName},
+									data-image=@{/images/{file}(file=${imageFile})},
+									data-comment=${ingredient.comment},
+									data-calories=${ingredient.calories},
+									data-unit=${ingredientUnitSetting.unitWeight + 'g'},
+									data-allergens=${ingredientAllergenNames[ingredient.ingredientId]}">
 
-								<img th:src="@{/images/{file}(file=${ingredient.imageFileName})}"
-									th:alt="${ingredient.ingredientName}">
+								<img th:src="@{/images/{file}(file=${imageFile})}"
+									th:alt="${ingredient.ingredientName}"
+									th:data-fallback="@{/images/no_image.png}"
+									onerror="this.onerror=null; this.src=this.dataset.fallback; this.parentElement.dataset.image=this.dataset.fallback;">
+
 							</button>
 
 							<!-- 商品名 -->
-							<p class="ingredient-name" th:text="${ingredient.ingredientName}">
+							<p class="ingredient-name"
+								th:text="${ingredient.ingredientName}">
 							</p>
 
 							<!-- 価格 -->
-							<p class="ingredient-item-price" th:text="${ingredientUnitSetting.unitPrice + '円'}">
+							<p class="ingredient-item-price"
+								th:text="${ingredientUnitSetting.unitPrice + '円'}">
 							</p>
 
 							<!-- 数量選択 -->
 							<div class="quantity-control" sec:authorize="isAuthenticated()">
 
-								<button type="button" class="quantity-minus" aria-label="数量を減らす">
+								<button type="button"
+									class="quantity-minus"
+									aria-label="数量を減らす">
 									−
 								</button>
 
-								<input type="number" class="ingredient-quantity text-center"
-								       th:name="'ingredientQuantities[' + ${ingredient.ingredientId} + ']'"
-								       th:value="${presetQuantities != null && presetQuantities.containsKey(ingredient.ingredientId) ? presetQuantities[ingredient.ingredientId] : (presetIngredientIds != null && presetIngredientIds.contains(ingredient.ingredientId) ? 1 : 0)}"
-								       min="0"
-								       readonly>
+								<input type="number"
+									class="ingredient-quantity text-center"
+									th:name="'ingredientQuantities[' + ${ingredient.ingredientId} + ']'"
+									th:value="${presetQuantities != null && presetQuantities.containsKey(ingredient.ingredientId) ? presetQuantities[ingredient.ingredientId] : (presetIngredientIds != null && presetIngredientIds.contains(ingredient.ingredientId) ? 1 : 0)}"
+									min="0"
+									readonly>
 
-
-								<button type="button" class="quantity-plus" aria-label="数量を増やす">
+								<button type="button"
+									class="quantity-plus"
+									aria-label="数量を増やす">
 									＋
 								</button>
 
@@ -211,14 +235,15 @@
 
 						</div>
 
-
 					</div>
 
 				</div>
+
 			</div>
+
 			<!-- カート操作ボタン -->
-			<div class="cart-action-buttons container d-flex justify-content-center align-items-center
-			mb-5" sec:authorize="isAuthenticated()">
+			<div class="cart-action-buttons container d-flex justify-content-center align-items-center mb-5"
+				sec:authorize="isAuthenticated()">
 
 				<button type="submit" class="btn btn-custom me-5">
 					<i class="bi bi-cart-plus"></i>
@@ -230,17 +255,15 @@
 					カートを見る
 				</a>
 
-			</div> <!-- cart-action-buttons の閉じタグ -->
-		</section> <!-- ← 先に section を閉じる -->
-	</form> <!-- ← 最後に form を閉じる -->
+			</div>
 
+		</section>
 
+	</form>
 
-
-
-	<!-- =========================
-         商品詳細モーダル
-    ========================== -->
+		<!-- =========================
+		     商品詳細モーダル
+		========================== -->
 	<div class="modal fade" id="ingredientDetailModal" tabindex="-1" aria-hidden="true">
 
 		<div class="modal-dialog modal-dialog-centered">
@@ -253,8 +276,15 @@
 
 						<!-- 商品画像 -->
 						<div class="ingredient-modal-image">
-							<img id="modalImage" src="" alt="">
+
+							<img id="modalImage"
+								th:src="@{/images/no_image.png}"
+								th:data-fallback="@{/images/no_image.png}"
+								onerror="if(this.getAttribute('src') !== this.dataset.fallback) { this.src=this.dataset.fallback; }"
+								alt="">
+
 							<small>※イメージ画像</small>
+
 						</div>
 
 						<!-- 商品情報 -->
