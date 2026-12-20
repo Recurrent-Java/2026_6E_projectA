@@ -78,128 +78,250 @@ public class AdminController {
         return "admin/memberDeleteComplete";
     }
 
-    // 商品一覧画面
+    /**
+     * 商品一覧画面を表示する。
+     *
+     * スープ・食材の商品一覧および
+     * 食材カテゴリマスタの情報を取得する。
+     *
+     * @param model 画面表示用のModel
+     * @return 商品一覧画面
+     */
     @GetMapping("/productList")
     public String productList(Model model) {
 
+        // 商品一覧を取得
         model.addAttribute(
                 "productList",
                 adminService.getProductList());
 
+        // 食材カテゴリ一覧を取得
+        model.addAttribute(
+                "ingredientCategoryList",
+                adminService.getIngredientCategoryList());
+
         return "admin/productList";
     }
 
-    // 商品追加画面
+    /**
+     * 商品追加画面を表示する。
+     *
+     * @param model 画面表示用のModel
+     * @return 商品追加画面
+     */
     @GetMapping("/productAdd")
     public String productAdd(Model model) {
 
+        // 商品登録用DTOの生成
         model.addAttribute(
                 "productFormDto",
                 new ProductFormDto());
 
-        model.addAttribute("ingredientCategoryList",
+        // 食材カテゴリ一覧を取得
+        model.addAttribute(
+                "ingredientCategoryList",
                 adminService.getIngredientCategoryList());
 
-        model.addAttribute("allergenList",
+        // アレルゲン一覧を取得
+        model.addAttribute(
+                "allergenList",
                 adminService.getAllergenList());
 
         return "admin/productAdd";
     }
 
-    // 商品追加処理
+    /**
+     * 商品追加画面から送信された商品情報を登録する。
+     *
+     * @param productFormDto 商品登録用DTO
+     * @param bindingResult  バインディング結果
+     * @param model          画面表示用のModel
+     * @return 遷移先の画面
+     */
     @PostMapping("/productAdd")
     public String productAdd(
             @ModelAttribute ProductFormDto productFormDto,
             BindingResult bindingResult,
             Model model) {
 
-        model.addAttribute("ingredientCategoryList",
+        // 食材カテゴリ一覧を取得
+        model.addAttribute(
+                "ingredientCategoryList",
                 adminService.getIngredientCategoryList());
 
-        model.addAttribute("allergenList",
+        // アレルゲン一覧を取得
+        model.addAttribute(
+                "allergenList",
                 adminService.getAllergenList());
 
+        // バインディングエラーのチェック
         if (bindingResult.hasErrors()) {
-            model.addAttribute("error", "入力内容を確認してください");
+
+            model.addAttribute(
+                    "error",
+                    "入力内容を確認してください");
+
             return "admin/productAdd";
         }
 
-        String error = adminService.registerProduct(productFormDto);
+        // 商品登録処理
+        String error = adminService.registerProduct(
+                productFormDto);
 
+        // 商品登録エラーのチェック
         if (error != null) {
+
             model.addAttribute("error", error);
+
             return "admin/productAdd";
         }
 
+        // 商品一覧画面へリダイレクト
         return "redirect:/admin/productList";
     }
 
-    // 商品編集画面
+    /**
+     * 商品編集画面を表示する。
+     *
+     * 商品種別と商品IDから既存の商品情報を取得し、
+     * 商品編集用DTOに設定する。
+     *
+     * @param category 商品種別
+     * @param id       商品ID
+     * @param model    画面表示用のModel
+     * @return 商品編集画面
+     */
     @GetMapping("/productEdit/{category}/{id}")
     public String productEdit(
             @PathVariable("category") Integer category,
             @PathVariable("id") Integer id,
             Model model) {
 
+        // 編集対象の商品情報を取得
         ProductListDto product = adminService.getProductById(category, id);
 
+        // 商品の存在チェック
         if (product == null) {
             return "redirect:/admin/productList";
         }
 
+        // 商品編集用DTOの生成
         ProductFormDto productFormDto = new ProductFormDto();
 
+        // 商品情報の設定
         productFormDto.setProductId(product.getProductId());
         productFormDto.setCategory(product.getCategory());
+        productFormDto.setIngredientCategoryId(
+                product.getIngredientCategoryId());
         productFormDto.setName(product.getName());
         productFormDto.setCalories(product.getCalories());
         productFormDto.setStock(product.getStock());
         productFormDto.setAllergy(product.getAllergy());
         productFormDto.setComment(product.getComment());
-        productFormDto.setImageFileName(product.getImage());
+        productFormDto.setImageFileName(
+                product.getImageFileName());
 
-        model.addAttribute("productFormDto", productFormDto);
-        model.addAttribute("allergenList", adminService.getAllergenList());
+        // カテゴリ選択値の設定
+        if (product.getCategory() == 1) {
+
+            // スープの場合
+            productFormDto.setCategorySelection("SOUP");
+
+        } else if (product.getCategory() == 3) {
+
+            // 食材の場合
+            productFormDto.setCategorySelection(
+                    "INGREDIENT_" + product.getIngredientCategoryId());
+        }
+
+        // 商品編集用DTOを設定
+        model.addAttribute(
+                "productFormDto",
+                productFormDto);
+
+        // 食材カテゴリ一覧を取得
+        model.addAttribute(
+                "ingredientCategoryList",
+                adminService.getIngredientCategoryList());
+
+        // アレルゲン一覧を取得
+        model.addAttribute(
+                "allergenList",
+                adminService.getAllergenList());
 
         return "admin/productEdit";
     }
 
-    // 商品編集処理
-    @PostMapping("/productEdit")
+    /**
+     * 商品編集画面から送信された商品情報を更新する。
+     *
+     * @param category       更新対象の商品種別
+     * @param id             更新対象の商品ID
+     * @param productFormDto 商品編集用DTO
+     * @param bindingResult  バインディング結果
+     * @param model          画面表示用のModel
+     * @return 遷移先の画面
+     */
+    @PostMapping("/productEdit/{category}/{id}")
     public String productEdit(
+            @PathVariable("category") Integer category,
+            @PathVariable("id") Integer id,
             @ModelAttribute ProductFormDto productFormDto,
             BindingResult bindingResult,
             Model model) {
 
-        model.addAttribute("allergenList",
+        // 更新対象の商品情報を取得
+        ProductListDto product = adminService.getProductById(category, id);
+
+        // 商品の存在チェック
+        if (product == null) {
+            return "redirect:/admin/productList";
+        }
+
+        // URLから取得した商品識別情報を設定
+        productFormDto.setProductId(product.getProductId());
+        productFormDto.setCategory(product.getCategory());
+
+        // 現在の画像ファイル名を設定
+        productFormDto.setImageFileName(
+                product.getImageFileName());
+
+        // 食材カテゴリ一覧を取得
+        model.addAttribute(
+                "ingredientCategoryList",
+                adminService.getIngredientCategoryList());
+
+        // アレルゲン一覧を取得
+        model.addAttribute(
+                "allergenList",
                 adminService.getAllergenList());
 
+        // バインディングエラーのチェック
         if (bindingResult.hasErrors()) {
-            model.addAttribute("error", "入力内容を確認してください");
+
+            model.addAttribute(
+                    "error",
+                    "入力内容を確認してください");
+
             return "admin/productEdit";
         }
 
-        if (productFormDto.getProductId() == null
-                || productFormDto.getProductId() <= 0) {
+        // 商品情報の更新
+        String error = adminService.updateProduct(
+                productFormDto);
 
-            model.addAttribute("error", "商品IDが正しくありません");
-            return "admin/productEdit";
-        }
-
-        String error = adminService.validateProduct(productFormDto);
-
+        // 商品更新エラーのチェック
         if (error != null) {
+
+            // 更新対象の商品種別を復元
+            productFormDto.setCategory(product.getCategory());
+
             model.addAttribute("error", error);
+
             return "admin/productEdit";
         }
 
-        String updateError = adminService.updateProduct(productFormDto);
-
-        if (updateError != null) {
-            model.addAttribute("error", updateError);
-            return "admin/productEdit";
-        }
-
+        // 商品一覧画面へリダイレクト
         return "redirect:/admin/productList";
     }
 
@@ -328,23 +450,42 @@ public class AdminController {
         return "redirect:/admin/orderDetail/" + orderId;
     }
 
-    // 商品削除処理
+    /**
+     * 商品削除対象の確認を行う。
+     *
+     * 現時点では実際の商品削除は行わず、
+     * 確認メッセージを商品一覧画面に表示する。
+     *
+     * @param productId 削除対象の商品ID
+     * @param model     画面表示用のModel
+     * @return 商品一覧画面
+     */
     @PostMapping("/productDelete")
     public String productDelete(
             @RequestParam(name = "productId", required = false) Integer productId,
             Model model) {
 
+        // 商品一覧を取得
         model.addAttribute(
                 "productList",
                 adminService.getProductList());
 
+        // 食材カテゴリ一覧を取得
+        model.addAttribute(
+                "ingredientCategoryList",
+                adminService.getIngredientCategoryList());
+
+        // 商品IDのチェック
         if (productId == null || productId <= 0) {
 
-            model.addAttribute("error", "商品IDが正しくありません");
+            model.addAttribute(
+                    "error",
+                    "商品IDが正しくありません");
 
             return "admin/productList";
         }
 
+        // 削除対象の確認メッセージ
         model.addAttribute(
                 "message",
                 "削除対象の確認が完了しました（未削除）");

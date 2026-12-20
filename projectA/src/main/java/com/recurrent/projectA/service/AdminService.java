@@ -7,6 +7,9 @@ import java.util.List;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.Sort;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import com.recurrent.projectA.dto.AdminRegisterDto;
 import com.recurrent.projectA.dto.MemberListDto;
@@ -32,8 +35,24 @@ import com.recurrent.projectA.repository.SoupAllergenRepository;
 import com.recurrent.projectA.repository.SoupRepository;
 import com.recurrent.projectA.repository.UserAllergenRepository;
 import com.recurrent.projectA.repository.UserRepository;
+
 @Service
 public class AdminService {
+
+    // 商品種別（スープ）
+    private static final int CATEGORY_SOUP = 1;
+
+    // 商品種別（食材）
+    private static final int CATEGORY_INGREDIENT = 3;
+
+    // スープのカテゴリ選択値
+    private static final String SOUP_SELECTION = "SOUP";
+
+    // 食材のカテゴリ選択値の接頭辞
+    private static final String INGREDIENT_PREFIX = "INGREDIENT_";
+
+    // アレルギーなしを表すアレルゲンID
+    private static final int NO_ALLERGEN_ID = 99;
 
     private final UserRepository userRepository;
     private final AllergenMasterRepository allergenMasterRepository;
@@ -46,7 +65,11 @@ public class AdminService {
     private final SoupAllergenRepository soupAllergenRepository;
     private final IngredientCategoryMasterRepository ingredientCategoryMasterRepository;
     private final IngredientUnitSettingRepository ingredientUnitSettingRepository;
+    private final ProductImageService productImageService;
 
+    /**
+     * コンストラクタインジェクション
+     */
     public AdminService(
             UserRepository userRepository,
             AllergenMasterRepository allergenMasterRepository,
@@ -58,7 +81,8 @@ public class AdminService {
             SoupRepository soupRepository,
             SoupAllergenRepository soupAllergenRepository,
             IngredientCategoryMasterRepository ingredientCategoryMasterRepository,
-            IngredientUnitSettingRepository ingredientUnitSettingRepository) {
+            IngredientUnitSettingRepository ingredientUnitSettingRepository,
+            ProductImageService productImageService) {
 
         this.userRepository = userRepository;
         this.allergenMasterRepository = allergenMasterRepository;
@@ -71,49 +95,112 @@ public class AdminService {
         this.soupAllergenRepository = soupAllergenRepository;
         this.ingredientCategoryMasterRepository = ingredientCategoryMasterRepository;
         this.ingredientUnitSettingRepository = ingredientUnitSettingRepository;
+        this.productImageService = productImageService;
     }
-    // 商品情報の入力チェック
-    public String validateProduct(ProductFormDto productFormDto) {
 
-        if (productFormDto.getCategory() == null
-                || productFormDto.getCategory() < 1
-                || productFormDto.getCategory() > 3) {
-            return "カテゴリを正しく選択してください";
+    /**
+     * 商品情報の入力チェックを行う。
+     *
+     * @param dto 商品追加・商品編集画面の入力情報
+     * @return エラーメッセージ（正常時はnull）
+     */
+    public String validateProduct(ProductFormDto dto) {
+
+        // カテゴリ選択値のチェック
+        String categoryError = validateProductCategory(dto);
+
+        if (categoryError != null) {
+            return categoryError;
         }
 
-        if (productFormDto.getName() == null
-                || productFormDto.getName().isBlank()) {
+        // 商品名のチェック
+        if (dto.getName() == null || dto.getName().isBlank()) {
             return "商品名を入力してください";
         }
-        if (productFormDto.getCalories() == null
-                || productFormDto.getCalories() < 0) {
+
+        // カロリーのチェック
+        if (dto.getCalories() == null || dto.getCalories() < 0) {
             return "カロリーを正しく入力してください";
         }
-        
-        if (productFormDto.getStock() == null
-                || productFormDto.getStock() < 0) {
+
+        // 在庫数のチェック
+        if (dto.getStock() == null || dto.getStock() < 0) {
             return "在庫数を正しく入力してください";
         }
-        
 
-        String imageFileName = productFormDto.getImageFileName();
+        // 画像アップロードと設定解除の同時指定チェック
+        if (dto.isRemoveImage()
+                && dto.getImageFile() != null
+                && !dto.getImageFile().isEmpty()) {
 
-        if (imageFileName == null || imageFileName.isBlank()) {
-            productFormDto.setImageFileName(null);
-        } else {
-            if (!imageFileName.matches("(?i)^[a-z0-9_-]+\\.(png|jpg|jpeg|webp)$")) {
-                return "画像ファイル名を正しく入力してください";
-            }
-
-            if (!new org.springframework.core.io.ClassPathResource(
-                    "static/images/" + imageFileName).exists()) {
-                return "指定された画像ファイルが存在しません";
-            }
+            return "画像の変更と設定解除は同時に指定できません";
         }
 
         return null;
     }
-    
+
+    /**
+     * カテゴリ選択値をチェックし、
+     * 商品種別および食材カテゴリIDを設定する。
+     *
+     * @param dto 商品追加・商品編集画面の入力情報
+     * @return エラーメッセージ（正常時はnull）
+     */
+    private String validateProductCategory(ProductFormDto dto) {
+
+        // カテゴリ選択値を取得
+        String categorySelection = dto.getCategorySelection();
+
+        // 未選択チェック
+        if (categorySelection == null
+                || categorySelection.isBlank()) {
+
+            return "カテゴリを選択してください";
+        }
+
+        // スープの場合
+        if (SOUP_SELECTION.equals(categorySelection)) {
+
+            dto.setCategory(CATEGORY_SOUP);
+            dto.setIngredientCategoryId(null);
+
+            return null;
+        }
+
+        // 食材の場合
+        if (categorySelection.matches("INGREDIENT_[0-9]+")) {
+
+            Integer ingredientCategoryId;
+
+            try {
+
+                // 食材カテゴリIDを取得
+                ingredientCategoryId = Integer.valueOf(
+                        categorySelection.substring(
+                                INGREDIENT_PREFIX.length()));
+
+            } catch (NumberFormatException e) {
+
+                return "食材カテゴリが正しくありません";
+            }
+
+            // 食材カテゴリの存在チェック
+            if (ingredientCategoryId <= 0
+                    || !ingredientCategoryMasterRepository
+                            .existsById(ingredientCategoryId)) {
+
+                return "食材カテゴリが正しくありません";
+            }
+
+            // 商品種別と食材カテゴリIDを設定
+            dto.setCategory(CATEGORY_INGREDIENT);
+            dto.setIngredientCategoryId(ingredientCategoryId);
+
+            return null;
+        }
+
+        return "カテゴリを正しく選択してください";
+    }
 
     // 管理者情報の入力チェック
     public String validateAdmin(AdminRegisterDto adminRegisterDto) {
@@ -153,8 +240,7 @@ public class AdminService {
         }
 
         return null;
-        
-        
+
     }
 
     // 管理者の登録
@@ -205,10 +291,14 @@ public class AdminService {
         return null;
     }
 
-    // 商品一覧の取得
- // 商品一覧の取得
+    /**
+     * スープおよび食材の商品一覧を取得する。
+     *
+     * @return 商品情報のDTOリスト
+     */
     public List<ProductListDto> getProductList() {
 
+        // 商品一覧の生成
         List<ProductListDto> productList = new ArrayList<>();
 
         // スープの取得
@@ -216,26 +306,37 @@ public class AdminService {
 
             ProductListDto product = new ProductListDto();
 
+            // スープ情報をDTOに設定
             product.setProductId(soup.getSoupId());
-            product.setCategory(1);
+            product.setCategory(CATEGORY_SOUP);
+            product.setIngredientCategoryId(null);
             product.setName(soup.getSoupName());
-            product.setStock(soup.getStockQuantity());
             product.setPrice(null);
-            product.setImage(soup.getImageFileName());
+            product.setStock(soup.getStockQuantity());
+            product.setCalories(soup.getCalories());
+            product.setImageFileName(soup.getImageFileName());
             product.setComment(soup.getComment());
 
+            // アレルゲン一覧の生成
             List<String> allergyList = new ArrayList<>();
 
-            for (SoupAllergen allergen :
-                    soupAllergenRepository.findBySoup_SoupId(
-                            soup.getSoupId())) {
+            // スープのアレルゲン情報を取得
+            for (SoupAllergen allergen : soupAllergenRepository.findBySoup_SoupId(
+                    soup.getSoupId())) {
+
+                // アレルゲンID99は対象外
+                if (allergen.getAllergen().getAllergenId() == NO_ALLERGEN_ID) {
+                    continue;
+                }
 
                 allergyList.add(
                         allergen.getAllergen().getAllergenName());
             }
 
+            // アレルゲン一覧をDTOに設定
             product.setAllergy(allergyList);
 
+            // 商品一覧に追加
             productList.add(product);
         }
 
@@ -244,48 +345,74 @@ public class AdminService {
 
             ProductListDto product = new ProductListDto();
 
+            // 食材情報をDTOに設定
             product.setProductId(ingredient.getIngredientId());
+            product.setCategory(CATEGORY_INGREDIENT);
+            product.setIngredientCategoryId(
+                    ingredient.getIngredientCategory()
+                            .getIngredientCategoryId());
             product.setName(ingredient.getIngredientName());
+            product.setPrice(null);
             product.setStock(ingredient.getStockQuantity());
             product.setCalories(ingredient.getCalories());
-            product.setImage(ingredient.getImageFileName());
+            product.setImageFileName(ingredient.getImageFileName());
             product.setComment(ingredient.getComment());
-            // 麺とトッピングの分類
-            if ("麺類".equals(ingredient.getIngredientCategory()
-                    .getIngredientCategoryName())) {
 
-                product.setCategory(2);
-
-            } else {
-
-                product.setCategory(3);
-            }
-
-            // アレルギー情報の取得
+            // アレルゲン一覧の生成
             List<String> allergyList = new ArrayList<>();
 
-            for (IngredientAllergen allergen :
-                    ingredientAllergenRepository
-                            .findByIngredient_IngredientId(
-                                    ingredient.getIngredientId())) {
+            // 食材のアレルゲン情報を取得
+            for (IngredientAllergen allergen : ingredientAllergenRepository
+                    .findByIngredient_IngredientId(
+                            ingredient.getIngredientId())) {
+
+                // アレルゲンID99は対象外
+                if (allergen.getAllergen().getAllergenId() == NO_ALLERGEN_ID) {
+                    continue;
+                }
 
                 allergyList.add(
                         allergen.getAllergen().getAllergenName());
             }
 
+            // アレルゲン一覧をDTOに設定
             product.setAllergy(allergyList);
 
+            // 商品一覧に追加
             productList.add(product);
         }
 
         return productList;
     }
 
- // カテゴリと商品IDから商品情報を取得
-    public ProductListDto getProductById(Integer category, Integer id) {
+    /**
+     * 商品種別と商品IDから商品情報を取得する。
+     *
+     * @param category 商品種別（1：スープ、3：食材）
+     * @param id       商品ID（スープIDまたは食材ID）
+     * @return 商品情報のDTO（存在しない場合はnull）
+     */
+    public ProductListDto getProductById(
+            Integer category,
+            Integer id) {
 
+        // 商品種別のチェック
+        if (category == null
+                || (category != CATEGORY_SOUP
+                        && category != CATEGORY_INGREDIENT)) {
+
+            return null;
+        }
+
+        // 商品IDのチェック
+        if (id == null || id <= 0) {
+            return null;
+        }
+
+        // 商品一覧から対象商品を検索
         for (ProductListDto product : getProductList()) {
 
+            // 商品種別と商品IDの一致チェック
             if (product.getCategory().equals(category)
                     && product.getProductId().equals(id)) {
 
@@ -295,10 +422,20 @@ public class AdminService {
 
         return null;
     }
- // 新商品の登録
+
+    /**
+     * 新しい商品情報を登録する。
+     *
+     * スープまたは食材の商品情報、画像ファイル、
+     * アレルゲン情報を登録する。
+     *
+     * @param dto 商品追加画面の入力情報
+     * @return エラーメッセージ（正常時はnull）
+     */
     @Transactional
     public String registerProduct(ProductFormDto dto) {
 
+        // 商品情報の入力チェック
         String error = validateProduct(dto);
 
         if (error != null) {
@@ -308,28 +445,65 @@ public class AdminService {
         // 選択されたアレルゲンを取得
         var allergens = allergenMasterRepository.findAll()
                 .stream()
-                .filter(a -> dto.getAllergy() != null
-                        && dto.getAllergy().contains(a.getAllergenName()))
+                .filter(allergen -> allergen.getAllergenId() != NO_ALLERGEN_ID)
+                .filter(allergen -> dto.getAllergy() != null
+                        && dto.getAllergy().contains(
+                                allergen.getAllergenName()))
                 .toList();
 
+        // アレルゲンの入力チェック
         if (dto.getAllergy() != null
                 && allergens.size() != dto.getAllergy().size()) {
+
             return "アレルゲンが正しくありません";
+        }
+
+        // 食材カテゴリ情報
+        IngredientCategoryMaster ingredientCategory = null;
+
+        // 食材の場合はカテゴリ情報を取得
+        if (dto.getCategory() == CATEGORY_INGREDIENT) {
+
+            ingredientCategory = ingredientCategoryMasterRepository
+                    .findById(dto.getIngredientCategoryId())
+                    .orElse(null);
+
+            // 食材カテゴリの存在チェック
+            if (ingredientCategory == null) {
+                return "食材カテゴリが正しくありません";
+            }
+        }
+
+        // 画像ファイル名の初期化
+        String imageFileName = null;
+
+        // 画像ファイルの保存
+        try {
+
+            imageFileName = saveProductImage(dto);
+
+        } catch (IllegalArgumentException | IllegalStateException e) {
+
+            return e.getMessage();
         }
 
         // スープの登録
-        if (dto.getCategory() == 1) {
+        if (dto.getCategory() == CATEGORY_SOUP) {
 
+            // スープEntityの生成
             Soup soup = new Soup();
-            soup.setCalories(dto.getCalories());
 
+            // スープ情報の設定
             soup.setSoupName(dto.getName());
             soup.setStockQuantity(dto.getStock());
-            soup.setImageFileName(dto.getImageFileName());
+            soup.setCalories(dto.getCalories());
+            soup.setImageFileName(imageFileName);
             soup.setComment(dto.getComment());
 
+            // スープ情報の保存
             soupRepository.save(soup);
 
+            // スープのアレルゲン情報の登録
             for (var allergen : allergens) {
 
                 SoupAllergen soupAllergen = new SoupAllergen();
@@ -340,132 +514,24 @@ public class AdminService {
                 soupAllergenRepository.save(soupAllergen);
             }
 
-        } else {
-
-            // 食材カテゴリの確認
-            if (dto.getIngredientCategoryId() == null) {
-                return "食材カテゴリを選択してください";
-            }
-
-            IngredientCategoryMaster category =
-                    ingredientCategoryMasterRepository
-                            .findById(dto.getIngredientCategoryId())
-                            .orElse(null);
-
-            if (category == null) {
-                return "食材カテゴリが正しくありません";
-            }
-
-          
-
-          
             // 食材の登録
+        } else if (dto.getCategory() == CATEGORY_INGREDIENT) {
+
+            // 食材Entityの生成
             Ingredient ingredient = new Ingredient();
 
+            // 食材情報の設定
             ingredient.setIngredientName(dto.getName());
-            ingredient.setIngredientCategory(category);
+            ingredient.setIngredientCategory(ingredientCategory);
             ingredient.setStockQuantity(dto.getStock());
             ingredient.setCalories(dto.getCalories());
-            ingredient.setImageFileName(dto.getImageFileName());
+            ingredient.setImageFileName(imageFileName);
             ingredient.setComment(dto.getComment());
 
+            // 食材情報の保存
             ingredientRepository.save(ingredient);
 
-            // アレルゲンの登録
-            for (var allergen : allergens) {
-
-                IngredientAllergen ingredientAllergen =
-                        new IngredientAllergen();
-
-                ingredientAllergen.setIngredient(ingredient);
-                ingredientAllergen.setAllergen(allergen);
-
-                ingredientAllergenRepository.save(ingredientAllergen);
-            }
-        }
-
-        return null;
-    }
-    
- // 商品情報の更新
- // 商品情報の更新
-    @Transactional
-    public String updateProduct(ProductFormDto dto) {
-
-        // 選択されたアレルゲンを取得
-        var allergens = allergenMasterRepository.findAll()
-                .stream()
-                .filter(a -> dto.getAllergy() != null
-                        && dto.getAllergy().contains(a.getAllergenName()))
-                .toList();
-
-        if (dto.getAllergy() != null
-                && allergens.size() != dto.getAllergy().size()) {
-            return "アレルゲンが正しくありません";
-        }
-
-        if (dto.getCategory() == 1) {
-
-            Soup soup = soupRepository
-                    .findById(dto.getProductId()).orElse(null);
-
-            if (soup == null) {
-                return "商品が見つかりません";
-            }
-            soup.setSoupName(dto.getName());
-            soup.setStockQuantity(dto.getStock());
-            soup.setCalories(dto.getCalories());
-            soup.setComment(dto.getComment());
-            soup.setImageFileName(dto.getImageFileName()); // 追加
-
-            soupRepository.save(soup);
-            // 既存のアレルゲンを削除
-            soupAllergenRepository.deleteBySoup_SoupId(soup.getSoupId());
-            soupAllergenRepository.flush();
-
-            // 選択されたアレルゲンを登録
-            for (var allergen : allergens) {
-
-                SoupAllergen soupAllergen = new SoupAllergen();
-
-                soupAllergen.setSoup(soup);
-                soupAllergen.setAllergen(allergen);
-
-                soupAllergenRepository.save(soupAllergen);
-            }
-
-        } else if (dto.getCategory() == 2 || dto.getCategory() == 3) {
-
-            Ingredient ingredient = ingredientRepository
-                    .findById(dto.getProductId()).orElse(null);
-
-            if (ingredient == null) {
-                return "商品が見つかりません";
-            }
-
-            int category = "麺類".equals(
-                    ingredient.getIngredientCategory()
-                            .getIngredientCategoryName()
-            ) ? 2 : 3;
-
-            if (!dto.getCategory().equals(category)) {
-                return "カテゴリが正しくありません";
-            }
-
-            ingredient.setIngredientName(dto.getName());
-            ingredient.setStockQuantity(dto.getStock());
-            ingredient.setCalories(dto.getCalories());
-            ingredient.setComment(dto.getComment());
-            ingredient.setImageFileName(dto.getImageFileName()); // 追加
-
-            ingredientRepository.save(ingredient);
-            // 既存のアレルゲンを削除
-            ingredientAllergenRepository
-                    .deleteByIngredient_IngredientId(ingredient.getIngredientId());
-
-            ingredientAllergenRepository.flush();
-
-            // 選択されたアレルゲンを登録
+            // 食材のアレルゲン情報の登録
             for (var allergen : allergens) {
 
                 IngredientAllergen ingredientAllergen = new IngredientAllergen();
@@ -473,33 +539,335 @@ public class AdminService {
                 ingredientAllergen.setIngredient(ingredient);
                 ingredientAllergen.setAllergen(allergen);
 
-                ingredientAllergenRepository.save(ingredientAllergen);
+                ingredientAllergenRepository.save(
+                        ingredientAllergen);
             }
-
-        } else {
-            return "カテゴリが正しくありません";
         }
 
         return null;
     }
- // 食材の基本単位設定を取得
+
+    /**
+     * 既存の商品情報を更新する。
+     *
+     * スープまたは食材の商品情報、画像ファイル、
+     * アレルゲン情報を更新する。
+     *
+     * @param dto 商品編集画面の入力情報
+     * @return エラーメッセージ（正常時はnull）
+     */
+    @Transactional
+    public String updateProduct(ProductFormDto dto) {
+
+        // 更新対象の商品IDを取得
+        Integer productId = dto.getProductId();
+
+        // 更新対象の商品種別を取得
+        Integer originalCategory = dto.getCategory();
+
+        // 商品IDのチェック
+        if (productId == null || productId <= 0) {
+            return "商品IDが正しくありません";
+        }
+
+        // 更新対象の商品種別チェック
+        if (originalCategory == null
+                || (originalCategory != CATEGORY_SOUP
+                        && originalCategory != CATEGORY_INGREDIENT)) {
+
+            return "商品種別が正しくありません";
+        }
+
+        // 商品情報の入力チェック
+        String error = validateProduct(dto);
+
+        if (error != null) {
+            return error;
+        }
+
+        // スープと食材間の商品種別変更を禁止
+        if (!originalCategory.equals(dto.getCategory())) {
+
+            dto.setCategory(originalCategory);
+
+            return "スープと食材の商品種別は変更できません";
+        }
+
+        // 選択されたアレルゲンを取得
+        var allergens = allergenMasterRepository.findAll()
+                .stream()
+                .filter(allergen -> allergen.getAllergenId() != NO_ALLERGEN_ID)
+                .filter(allergen -> dto.getAllergy() != null
+                        && dto.getAllergy().contains(
+                                allergen.getAllergenName()))
+                .toList();
+
+        // アレルゲンの入力チェック
+        if (dto.getAllergy() != null
+                && allergens.size() != dto.getAllergy().size()) {
+
+            return "アレルゲンが正しくありません";
+        }
+
+        // スープの更新
+        if (originalCategory == CATEGORY_SOUP) {
+
+            // 更新対象のスープを取得
+            Soup soup = soupRepository
+                    .findById(productId)
+                    .orElse(null);
+
+            // スープの存在チェック
+            if (soup == null) {
+                return "商品が見つかりません";
+            }
+
+            // 更新後の画像ファイル名
+            String imageFileName;
+
+            try {
+
+                // 画像ファイルの更新処理
+                imageFileName = resolveProductImage(
+                        dto,
+                        soup.getImageFileName());
+
+            } catch (IllegalArgumentException | IllegalStateException e) {
+
+                return e.getMessage();
+            }
+
+            // スープ情報の更新
+            soup.setSoupName(dto.getName());
+            soup.setStockQuantity(dto.getStock());
+            soup.setCalories(dto.getCalories());
+            soup.setImageFileName(imageFileName);
+            soup.setComment(dto.getComment());
+
+            // スープ情報の保存
+            soupRepository.save(soup);
+
+            // 既存のアレルゲン情報を削除
+            soupAllergenRepository.deleteBySoup_SoupId(
+                    soup.getSoupId());
+
+            soupAllergenRepository.flush();
+
+            // 選択されたアレルゲン情報を再登録
+            for (var allergen : allergens) {
+
+                SoupAllergen soupAllergen = new SoupAllergen();
+
+                soupAllergen.setSoup(soup);
+                soupAllergen.setAllergen(allergen);
+
+                soupAllergenRepository.save(soupAllergen);
+            }
+
+            // 食材の更新
+        } else if (originalCategory == CATEGORY_INGREDIENT) {
+
+            // 更新対象の食材を取得
+            Ingredient ingredient = ingredientRepository
+                    .findById(productId)
+                    .orElse(null);
+
+            // 食材の存在チェック
+            if (ingredient == null) {
+                return "商品が見つかりません";
+            }
+
+            // 変更後の食材カテゴリを取得
+            IngredientCategoryMaster ingredientCategory = ingredientCategoryMasterRepository
+                    .findById(dto.getIngredientCategoryId())
+                    .orElse(null);
+
+            // 食材カテゴリの存在チェック
+            if (ingredientCategory == null) {
+                return "食材カテゴリが正しくありません";
+            }
+
+            // 更新後の画像ファイル名
+            String imageFileName;
+
+            try {
+
+                // 画像ファイルの更新処理
+                imageFileName = resolveProductImage(
+                        dto,
+                        ingredient.getImageFileName());
+
+            } catch (IllegalArgumentException | IllegalStateException e) {
+
+                return e.getMessage();
+            }
+
+            // 食材情報の更新
+            ingredient.setIngredientName(dto.getName());
+            ingredient.setIngredientCategory(ingredientCategory);
+            ingredient.setStockQuantity(dto.getStock());
+            ingredient.setCalories(dto.getCalories());
+            ingredient.setImageFileName(imageFileName);
+            ingredient.setComment(dto.getComment());
+
+            // 食材情報の保存
+            ingredientRepository.save(ingredient);
+
+            // 既存のアレルゲン情報を削除
+            ingredientAllergenRepository
+                    .deleteByIngredient_IngredientId(
+                            ingredient.getIngredientId());
+
+            ingredientAllergenRepository.flush();
+
+            // 選択されたアレルゲン情報を再登録
+            for (var allergen : allergens) {
+
+                IngredientAllergen ingredientAllergen = new IngredientAllergen();
+
+                ingredientAllergen.setIngredient(ingredient);
+                ingredientAllergen.setAllergen(allergen);
+
+                ingredientAllergenRepository.save(
+                        ingredientAllergen);
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * 更新後の商品画像ファイル名を取得する。
+     *
+     * 新しい画像が選択された場合は画像を保存する。
+     * 設定解除が指定された場合はnullを返す。
+     * 画像の変更がない場合は既存のファイル名を返す。
+     *
+     * @param dto                  商品編集画面の入力情報
+     * @param currentImageFileName 現在の画像ファイル名
+     * @return 更新後の画像ファイル名
+     */
+    private String resolveProductImage(
+            ProductFormDto dto,
+            String currentImageFileName) {
+
+        // 画像の設定解除
+        if (dto.isRemoveImage()) {
+            return null;
+        }
+
+        // 新しい画像ファイルが選択された場合
+        if (dto.getImageFile() != null
+                && !dto.getImageFile().isEmpty()) {
+
+            return saveProductImage(dto);
+        }
+
+        // 画像の変更がない場合は既存画像を保持
+        return currentImageFileName;
+    }
+
+    /**
+     * 商品画像を保存する。
+     *
+     * DB登録・更新処理がロールバックされた場合は、
+     * 新しく保存した画像ファイルを削除する。
+     *
+     * @param dto 商品情報の入力DTO
+     * @return 保存後の画像ファイル名
+     */
+    private String saveProductImage(ProductFormDto dto) {
+
+        // トランザクションの有効性を確認
+        if (!TransactionSynchronizationManager
+                .isActualTransactionActive()
+                || !TransactionSynchronizationManager
+                        .isSynchronizationActive()) {
+
+            throw new IllegalStateException(
+                    "トランザクションが開始されていません");
+        }
+
+        // 画像ファイルを保存
+        String imageFileName = productImageService.saveImage(
+                dto.getImageFile());
+
+        // 画像ファイルが選択されていない場合
+        if (imageFileName == null) {
+            return null;
+        }
+
+        // トランザクション終了時の処理を登録
+        TransactionSynchronizationManager.registerSynchronization(
+                new TransactionSynchronization() {
+
+                    @Override
+                    public void afterCompletion(int status) {
+
+                        // ロールバックされた場合
+                        if (status == STATUS_ROLLED_BACK) {
+
+                            // 新しく保存した画像ファイルを削除
+                            productImageService.deleteImage(
+                                    imageFileName);
+                        }
+                    }
+                });
+
+        return imageFileName;
+    }
+
+    // 食材の基本単位設定を取得
     public IngredientUnitSetting getIngredientUnitSetting() {
         return ingredientUnitSettingRepository.findById(1)
-                .orElseThrow(() ->
-                        new IllegalStateException("食材基本単位設定が存在しません"));
+                .orElseThrow(() -> new IllegalStateException("食材基本単位設定が存在しません"));
     }
- // 食材カテゴリ一覧の取得
+
+    /**
+     * 食材カテゴリマスタからカテゴリ一覧を取得する。
+     *
+     * 食材カテゴリIDの昇順で取得する。
+     *
+     * @return 食材カテゴリ一覧
+     */
     public List<IngredientCategoryMaster> getIngredientCategoryList() {
-        return ingredientCategoryMasterRepository.findAll();
+
+        return ingredientCategoryMasterRepository.findAll(
+                Sort.by(
+                        Sort.Direction.ASC,
+                        "ingredientCategoryId"));
     }
- // アレルゲンマスタから全アレルゲン名を取得
+
+    /**
+     * 商品登録・商品編集画面で使用する
+     * アレルゲン名の一覧を取得する。
+     *
+     * アレルギーなしを表すID99は取得対象から除外する。
+     *
+     * @return アレルゲン名一覧
+     */
     public List<String> getAllergenList() {
 
+        // アレルゲン名一覧の生成
         List<String> allergenList = new ArrayList<>();
 
-        allergenMasterRepository.findAll().forEach(allergen -> {
+        // アレルゲンマスタからIDの昇順で取得
+        var allergens = allergenMasterRepository.findAll(
+                Sort.by(
+                        Sort.Direction.ASC,
+                        "allergenId"));
+
+        // アレルゲン名一覧の生成
+        for (var allergen : allergens) {
+
+            // アレルゲンID99は対象外
+            if (allergen.getAllergenId() == NO_ALLERGEN_ID) {
+                continue;
+            }
+
+            // アレルゲン名を追加
             allergenList.add(allergen.getAllergenName());
-        });
+        }
 
         return allergenList;
     }
@@ -537,8 +905,7 @@ public class AdminService {
     // 会員のアレルギー情報を取得
     public List<String> getMemberAllergies(Integer userId) {
 
-        List<UserAllergen> userAllergens =
-                userAllergenRepository.findByUser_UserId(userId);
+        List<UserAllergen> userAllergens = userAllergenRepository.findByUser_UserId(userId);
 
         List<String> allergyList = new ArrayList<>();
 
@@ -585,52 +952,52 @@ public class AdminService {
         return member;
     }
 
-//    // 注文一覧の取得
-//    public List<OrderDto> getOrderList() {
-//
-//        OrderDto order1 = new OrderDto();
-//
-//        order1.setOrderId(11);
-//        order1.setMemberId(1);
-//        order1.setName("田中太郎");
-//        order1.setOrderDate(
-//                LocalDateTime.of(2026, 12, 14, 12, 30));
-//        order1.setTotalPrice(1350);
-//        order1.setStatus(1);
-//
-//        OrderDto order2 = new OrderDto();
-//
-//        order2.setOrderId(12);
-//        order2.setMemberId(2);
-//        order2.setName("山田花子");
-//        order2.setOrderDate(
-//                LocalDateTime.of(2026, 12, 14, 13, 15));
-//        order2.setTotalPrice(1600);
-//        order2.setStatus(2);
-//
-//        OrderDto order3 = new OrderDto();
-//
-//        order3.setOrderId(13);
-//        order3.setMemberId(3);
-//        order3.setName("佐藤次郎");
-//        order3.setOrderDate(
-//                LocalDateTime.of(2026, 12, 14, 14, 20));
-//        order3.setTotalPrice(1800);
-//        order3.setStatus(3);
-//
-//        return List.of(order1, order2, order3);
-//    }
-//
-//    // 注文IDから注文情報を取得
-//    public OrderDto findByOrderId(Integer id) {
-//
-//        for (OrderDto order : getOrderList()) {
-//
-//            if (order.getOrderId().equals(id)) {
-//                return order;
-//            }
-//        }
-//
-//        return null;
-//    }
+    // // 注文一覧の取得
+    // public List<OrderDto> getOrderList() {
+    //
+    // OrderDto order1 = new OrderDto();
+    //
+    // order1.setOrderId(11);
+    // order1.setMemberId(1);
+    // order1.setName("田中太郎");
+    // order1.setOrderDate(
+    // LocalDateTime.of(2026, 12, 14, 12, 30));
+    // order1.setTotalPrice(1350);
+    // order1.setStatus(1);
+    //
+    // OrderDto order2 = new OrderDto();
+    //
+    // order2.setOrderId(12);
+    // order2.setMemberId(2);
+    // order2.setName("山田花子");
+    // order2.setOrderDate(
+    // LocalDateTime.of(2026, 12, 14, 13, 15));
+    // order2.setTotalPrice(1600);
+    // order2.setStatus(2);
+    //
+    // OrderDto order3 = new OrderDto();
+    //
+    // order3.setOrderId(13);
+    // order3.setMemberId(3);
+    // order3.setName("佐藤次郎");
+    // order3.setOrderDate(
+    // LocalDateTime.of(2026, 12, 14, 14, 20));
+    // order3.setTotalPrice(1800);
+    // order3.setStatus(3);
+    //
+    // return List.of(order1, order2, order3);
+    // }
+    //
+    // // 注文IDから注文情報を取得
+    // public OrderDto findByOrderId(Integer id) {
+    //
+    // for (OrderDto order : getOrderList()) {
+    //
+    // if (order.getOrderId().equals(id)) {
+    // return order;
+    // }
+    // }
+    //
+    // return null;
+    // }
 }
