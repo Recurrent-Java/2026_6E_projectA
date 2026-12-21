@@ -116,6 +116,7 @@
                         <!-- 現在の商品画像 -->
                         <img
                             id="imagePreview"
+                            class="productImagePreview"
                             th:src="${#strings.isEmpty(productFormDto.imageFileName)}
                                 ? @{/images/no_image.png}
                                 : @{/images/{file}(
@@ -123,13 +124,6 @@
                                 )}"
                             th:data-fallback="@{/images/no_image.png}"
                             alt="商品画像プレビュー"
-                            style="
-                                width: 180px;
-                                height: 180px;
-                                object-fit: contain;
-                                display: block;
-                                margin-bottom: 10px;
-                            "
                             onerror="
                                 this.onerror = null;
                                 this.src = this.dataset.fallback;
@@ -232,11 +226,17 @@
                     />
 
                     <div class="modalButtons">
-                        <button type="button" onclick="closeModal()">
+                        <button
+                            type="button"
+                            class="backButton"
+                            onclick="closeModal()"
+                        >
                             キャンセル
                         </button>
 
-                        <button type="submit">削除する</button>
+                        <button type="submit" class="actionButton">
+                            削除する
+                        </button>
                     </div>
                 </form>
             </dialog>

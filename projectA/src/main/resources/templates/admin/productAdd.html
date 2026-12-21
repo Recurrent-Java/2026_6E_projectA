@@ -102,16 +102,10 @@
                         <!-- 商品画像プレビュー -->
                         <img
                             id="imagePreview"
+                            class="productImagePreview"
                             th:src="@{/images/no_image.png}"
                             th:data-fallback="@{/images/no_image.png}"
                             alt="商品画像プレビュー"
-                            style="
-                                width: 180px;
-                                height: 180px;
-                                object-fit: contain;
-                                display: block;
-                                margin-bottom: 10px;
-                            "
                         />
 
                         <!-- 画像ファイル選択 -->
