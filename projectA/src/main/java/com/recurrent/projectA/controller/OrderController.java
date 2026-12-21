@@ -16,207 +16,281 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.recurrent.projectA.dto.CartOrderDto;
 import com.recurrent.projectA.dto.OrderDto;
 import com.recurrent.projectA.security.UserDetailsImpl;
+import com.recurrent.projectA.service.CartService;
 import com.recurrent.projectA.service.OrderService;
 
 @Controller
 public class OrderController {
 
-	private final OrderService orderService;
+    private final OrderService orderService;
+    private final CartService cartService;
 
-	public OrderController(OrderService orderService) {
-		this.orderService = orderService;
-	}
+    public OrderController(OrderService orderService,
+                           CartService cartService) {
 
-	/**
-	 * 注文履歴画面
-	 */
-	@GetMapping("/orderHistory")
-	public String orderHistory(
-			@AuthenticationPrincipal UserDetailsImpl userDetails,
-			Model model) {
+        this.orderService = orderService;
+        this.cartService = cartService;
+    }
 
-		// 未ログインの場合
-		if (userDetails == null) {
-			return "redirect:/login";
-		}
+    /**
+     * 注文履歴画面
+     */
+    @GetMapping("/orderHistory")
+    public String orderHistory(
+            @AuthenticationPrincipal UserDetailsImpl userDetails,
+            Model model) {
 
-		model.addAttribute(
-				"orderHistoryList",
-				orderService.findByUserId(
-						userDetails.getUserId()));
+        // 未ログインの場合
+        if (userDetails == null) {
+            return "redirect:/login";
+        }
 
-		return "orderHistory";
-	}
+        model.addAttribute(
+                "orderHistoryList",
+                orderService.findByUserId(
+                        userDetails.getUserId()));
 
-	/**
-	 * 注文詳細画面
-	 */
-	@GetMapping("/orderDetail")
-	public String orderDetail(
-			@RequestParam("orderId") Integer orderId,
-			@AuthenticationPrincipal UserDetailsImpl userDetails,
-			Model model) {
+        return "orderHistory";
+    }
 
-		// 未ログインの場合
-		if (userDetails == null) {
-			return "redirect:/login";
-		}
+    /**
+     * 注文詳細画面
+     */
+    @GetMapping("/orderDetail")
+    public String orderDetail(
+            @RequestParam("orderId") Integer orderId,
+            @AuthenticationPrincipal UserDetailsImpl userDetails,
+            Model model) {
 
-		OrderDto order = orderService.findByOrderId(orderId);
+        // 未ログインの場合
+        if (userDetails == null) {
+            return "redirect:/login";
+        }
 
-		// 注文が存在しない、または本人の注文でない場合
-		if (order == null
-				|| !order.getUserId().equals(
-						userDetails.getUserId())) {
+        OrderDto order = orderService.findByOrderId(orderId);
 
-			return "redirect:/orderHistory";
-		}
+        // 注文が存在しない、または本人の注文でない場合
+        if (order == null
+                || !order.getUserId().equals(
+                        userDetails.getUserId())) {
 
-		model.addAttribute("order", order);
+            return "redirect:/orderHistory";
+        }
 
-		return "orderDetail";
-	}
+        model.addAttribute("order", order);
 
-	/**
-	 * 注文確認画面
-	 */
-	@GetMapping("/order/confirm")
-	public String orderConfirm(
-			@AuthenticationPrincipal UserDetailsImpl userDetails,
-			HttpSession session) {
+        return "orderDetail";
+    }
 
-		// 未ログインの場合
-		if (userDetails == null) {
-			return "redirect:/login";
-		}
+    /**
+     * 注文確認画面
+     */
+    @GetMapping("/order/confirm")
+    public String orderConfirm(
+            @AuthenticationPrincipal UserDetailsImpl userDetails,
+            HttpSession session) {
 
-		// セッションからカート情報を取得
-		@SuppressWarnings("unchecked")
-		List<CartOrderDto> cartItems = (List<CartOrderDto>) session.getAttribute("cartItems");
+        // 未ログインの場合
+        if (userDetails == null) {
+            return "redirect:/login";
+        }
 
-		// カートが空の場合
-		if (cartItems == null || cartItems.isEmpty()) {
-			return "redirect:/cart";
-		}
+        // セッションからカート情報を取得
+        @SuppressWarnings("unchecked")
+        List<CartOrderDto> cartItems =
+                (List<CartOrderDto>)
+                        session.getAttribute("cartItems");
 
-		// PageControllerの注文確認画面へ遷移
-		return "redirect:/orderConfirm";
-	}
+        // カートが空の場合
+        if (cartItems == null || cartItems.isEmpty()) {
+            return "redirect:/cart";
+        }
 
-	/**
-	 * 注文確定処理
-	 */
-	@PostMapping("/order/confirm")
-	public String confirmOrder(
-			@AuthenticationPrincipal UserDetailsImpl userDetails,
-			HttpSession session,
-			RedirectAttributes redirectAttributes) {
+        // PageControllerの注文確認画面へ遷移
+        return "redirect:/orderConfirm";
+    }
 
-		// 未ログインの場合
-		if (userDetails == null) {
-			return "redirect:/login";
-		}
+    /**
+     * 注文確定処理
+     */
+    @PostMapping("/order/confirm")
+    public String confirmOrder(
+            @AuthenticationPrincipal UserDetailsImpl userDetails,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
 
-		// セッションからカート情報を取得
-		@SuppressWarnings("unchecked")
-		List<CartOrderDto> cartItems = (List<CartOrderDto>) session.getAttribute("cartItems");
+        // 未ログインの場合
+        if (userDetails == null) {
+            return "redirect:/login";
+        }
 
-		// カートが空の場合
-		if (cartItems == null || cartItems.isEmpty()) {
+        // セッションからカート情報を取得
+        @SuppressWarnings("unchecked")
+        List<CartOrderDto> cartItems =
+                (List<CartOrderDto>)
+                        session.getAttribute("cartItems");
 
-			redirectAttributes.addFlashAttribute(
-					"errorMessage",
-					"カートに商品が入っていません。");
+        // カートが空の場合
+        if (cartItems == null || cartItems.isEmpty()) {
 
-			return "redirect:/cart";
-		}
+            redirectAttributes.addFlashAttribute(
+                    "errorMessage",
+                    "カートに商品が入っていません。");
 
-		// 支払方法IDを取得
-		Integer paymentMethodId = (Integer) session.getAttribute("paymentMethodId");
+            return "redirect:/cart";
+        }
 
-		// 支払方法が未選択の場合
-		if (paymentMethodId == null) {
+        // 支払方法IDを取得
+        Integer paymentMethodId =
+                (Integer) session.getAttribute("paymentMethodId");
 
-			redirectAttributes.addFlashAttribute(
-					"errorMessage",
-					"支払方法を選択してください。");
+        // 支払方法が未選択の場合
+        if (paymentMethodId == null) {
 
-			return "redirect:/payment";
-		}
+            redirectAttributes.addFlashAttribute(
+                    "errorMessage",
+                    "支払方法を選択してください。");
 
-		// 配送先情報を取得
-		@SuppressWarnings("unchecked")
-		Map<String, String> shippingAddress = (Map<String, String>) session.getAttribute("shippingAddress");
+            return "redirect:/payment";
+        }
 
-		// 配送先を登録したユーザーIDを取得
-		Integer shippingUserId = (Integer) session.getAttribute("shippingUserId");
+        // 配送先情報を取得
+        @SuppressWarnings("unchecked")
+        Map<String, String> shippingAddress =
+                (Map<String, String>)
+                        session.getAttribute("shippingAddress");
 
-		// 別ユーザーの配送先情報は使用しない
-		if (!userDetails.getUserId().equals(shippingUserId)) {
-			shippingAddress = null;
-		}
+        // 配送先を登録したユーザーIDを取得
+        Integer shippingUserId =
+                (Integer) session.getAttribute("shippingUserId");
 
-		try {
+        // 別ユーザーの配送先情報は使用しない
+        if (!userDetails.getUserId().equals(shippingUserId)) {
+            shippingAddress = null;
+        }
 
-			// 注文情報をDBに保存
-			Integer orderId = orderService.createOrder(
-					userDetails.getUserId(),
-					cartItems,
-					paymentMethodId,
-					shippingAddress);
+        try {
 
-			// 注文成功後にカート情報を削除
-			session.removeAttribute("cartItems");
+            // 注文情報をDBに保存
+            Integer orderId = orderService.createOrder(
+                    userDetails.getUserId(),
+                    cartItems,
+                    paymentMethodId,
+                    shippingAddress);
 
-			// 支払方法のセッション情報を削除
-			session.removeAttribute("paymentMethodId");
-			session.removeAttribute("paymentMethodName");
+            // 注文成功後にカート情報を削除
+            session.removeAttribute("cartItems");
 
-			// 配送先のセッション情報を削除
-			session.removeAttribute("shippingAddress");
-			session.removeAttribute("shippingUserId");
+            // 支払方法のセッション情報を削除
+            session.removeAttribute("paymentMethodId");
+            session.removeAttribute("paymentMethodName");
 
-			// 注文完了画面へ注文IDを渡す
-			redirectAttributes.addAttribute("orderId", orderId);
+            // 配送先のセッション情報を削除
+            session.removeAttribute("shippingAddress");
+            session.removeAttribute("shippingUserId");
 
-			return "redirect:/order/complete";
+            // 注文完了画面へ注文IDを渡す
+            redirectAttributes.addAttribute("orderId", orderId);
 
-		} catch (IllegalArgumentException e) {
+            return "redirect:/order/complete";
 
-			// 入力内容などに問題がある場合
-			redirectAttributes.addFlashAttribute(
-					"errorMessage", e.getMessage());
+        } catch (IllegalArgumentException e) {
 
-			return "redirect:/orderConfirm";
-		}
+            // 入力内容などに問題がある場合
+            redirectAttributes.addFlashAttribute(
+                    "errorMessage", e.getMessage());
 
-	}
+            return "redirect:/orderConfirm";
+        }
+    }
 
-	/**
-	 * 注文完了画面
-	 */
-	@GetMapping("/order/complete")
-	public String orderComplete(
-			@RequestParam("orderId") Integer orderId,
-			@AuthenticationPrincipal UserDetailsImpl userDetails,
-			Model model) {
+    /**
+     * 注文完了画面
+     */
+    @GetMapping("/order/complete")
+    public String orderComplete(
+            @RequestParam("orderId") Integer orderId,
+            @AuthenticationPrincipal UserDetailsImpl userDetails,
+            Model model) {
 
-		// 未ログインの場合
-		if (userDetails == null) {
-			return "redirect:/login";
-		}
+        // 未ログインの場合
+        if (userDetails == null) {
+            return "redirect:/login";
+        }
 
-		// 注文情報を取得
-		OrderDto order = orderService.findByOrderId(orderId);
+        // 注文情報を取得
+        OrderDto order = orderService.findByOrderId(orderId);
 
-		// 注文が存在しない、または本人の注文でない場合
-		if (order == null
-				|| !order.getUserId().equals(userDetails.getUserId())) {
-			return "redirect:/orderHistory";
-		}
+        // 注文が存在しない、または本人の注文でない場合
+        if (order == null
+                || !order.getUserId().equals(
+                        userDetails.getUserId())) {
 
-		model.addAttribute("order", order);
+            return "redirect:/orderHistory";
+        }
 
-		return "orderComplete";
-	}
+        model.addAttribute("order", order);
+
+        return "orderComplete";
+    }
+
+    /**
+     * 再注文処理
+     * 過去の注文内容で既存カートを上書きする
+     */
+    @PostMapping("/order/reorder")
+    public String reorder(
+            @RequestParam("orderId") Integer orderId,
+            @AuthenticationPrincipal UserDetailsImpl userDetails,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+
+        // 未ログインの場合
+        if (userDetails == null) {
+            return "redirect:/login";
+        }
+
+        try {
+
+            // 過去の注文情報を取得
+            OrderDto order =
+                    orderService.findByOrderId(orderId);
+
+            // 注文が存在しない、または本人の注文でない場合
+            if (order == null
+                    || !userDetails.getUserId().equals(
+                            order.getUserId())) {
+
+                return "redirect:/orderHistory";
+            }
+
+            // 過去の注文内容でカートを上書き保存
+            List<CartOrderDto> cartItems =
+                    cartService.reorder(
+                            userDetails.getUserId(),
+                            order);
+
+            // セッションにも反映
+            session.setAttribute("cartItems", cartItems);
+
+            // 支払方法をリセット
+            session.removeAttribute("paymentMethodId");
+            session.removeAttribute("paymentMethodName");
+
+            // 成功メッセージ
+            redirectAttributes.addFlashAttribute(
+                    "successMessage",
+                    "過去の注文内容をカートに反映しました。");
+
+            // カート画面へ遷移
+            return "redirect:/cart";
+
+        } catch (IllegalArgumentException e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "errorMessage", e.getMessage());
+
+            return "redirect:/orderDetail?orderId=" + orderId;
+        }
+    }
 }
