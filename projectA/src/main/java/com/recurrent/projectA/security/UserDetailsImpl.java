@@ -160,4 +160,21 @@ public class UserDetailsImpl implements UserDetails {
 	public String getPhone() {
 		return this.user.getPhone();
 	}
+	
+
+    /**
+     * ログイン中のユーザー情報を更新する。
+     *
+     * @param updatedUser 更新後のユーザー情報
+     */
+    public void updateUser(User updatedUser) {
+        this.user.setUserName(updatedUser.getUserName());
+        this.user.setEmail(updatedUser.getEmail());
+        this.user.setPostalCode(updatedUser.getPostalCode());
+        this.user.setPrefecture(updatedUser.getPrefecture());
+        this.user.setCity(updatedUser.getCity());
+        this.user.setAddressLine(updatedUser.getAddressLine());
+        this.user.setPhone(updatedUser.getPhone());
+    }
+
 }
