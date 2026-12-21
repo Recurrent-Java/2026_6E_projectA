@@ -29,6 +29,7 @@
 .order-confirm-panel {
     background-color: #F7F2ED;
     padding: 80px 85px 45px;
+	border-radius: 20px;
 }
 
 /* ご注文内容の見出し */

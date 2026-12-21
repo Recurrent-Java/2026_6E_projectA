@@ -50,7 +50,7 @@
                                     ほか
                                 </td>
 
-                                <td th:text="${order.quantity}"></td>
+                                <td th:text="${#aggregates.sum(order.ingredients.![quantity]) * order.quantity}"></td>
 
                                 <td>
                                     <span th:text="${#numbers.formatInteger(order.subtotal, 1, 'COMMA')}"></span>円
