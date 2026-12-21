@@ -54,8 +54,9 @@ public class UserDetailsImpl implements UserDetails {
 	}
 
 	/*
-	 * アカウントの有効期限、ロック、有効・無効の管理は
-	 * 今回実装しないため、必ずtrueを返却する
+	 * アカウントの有効期限、ロック、パスワードの有効期限は
+	 * 管理しないため、必ずtrueを返却する。
+	 * アカウントの有効・無効は削除フラグで管理する。
 	 */
 
 	/**
@@ -86,12 +87,12 @@ public class UserDetailsImpl implements UserDetails {
 	}
 
 	/**
-	 * ユーザーが有効化されていればtrueを返す
+	 * ユーザーが退会していなければtrueを返す
 	 * @return boolean
 	 */
 	@Override
 	public boolean isEnabled() {
-		return true;
+	    return Boolean.FALSE.equals(this.user.getIsDeleted());
 	}
 
 	/**

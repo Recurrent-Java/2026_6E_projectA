@@ -51,12 +51,6 @@
 				<input type="number" id="stock" th:field="*{stock}" min="0" required>
 			</div>
 
-			<select id="categoryDisplay" disabled>
-			                  <option value="1" th:selected="${productFormDto.category == 1}">スープ</option>
-			                  <option value="2" th:selected="${productFormDto.category == 2}">麺</option>
-			                  <option value="3" th:selected="${productFormDto.category == 3}">具材</option>
-			              </select>
-			          </div>
 			<div class="formRow">
 				<label for="comment">コメント</label>
 				<textarea id="comment" th:field="*{comment}"></textarea>
@@ -93,7 +87,11 @@
 
 			<form th:action="@{/admin/productDelete}" method="post">
 
+				<!-- 商品ID -->
 				<input type="hidden" name="productId" th:value="${productFormDto.productId}">
+
+				<!-- 商品区分 -->
+				<input type="hidden" name="category" th:value="${productFormDto.category}">
 
 				<div class="modalButtons">
 
