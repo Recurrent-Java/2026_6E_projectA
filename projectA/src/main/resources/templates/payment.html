@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja"
       xmlns:th="http://www.thymeleaf.org">
@@ -25,18 +26,15 @@
     <!-- メインコンテンツ -->
     <main class="payment-page">
 
-        <!-- ページタイトル -->
-
         <div class="payment-container">
-			<h1 class="page-title">お支払い方法</h1>
-			
+
+            <h1 class="page-title">お支払い方法</h1>
+
             <div class="payment-content">
 
                 <!-- 見出し -->
                 <div class="payment-heading">
-
                     <h2>お支払い方法の選択</h2>
-
                 </div>
 
                 <p class="payment-description">
@@ -44,74 +42,71 @@
                 </p>
 
                 <!-- 支払い方法 -->
-                <form id="payment-form">
+                <form id="payment-form"
+                      th:action="@{/payment}"
+                      method="post">
 
                     <div class="payment-list">
 
-                        <!-- 現金（代金引換） -->
-                        <label class="payment-option">
+                        <!-- DBから支払い方法を取得して表示 -->
+                        <label class="payment-option"
+                               th:each="method, stat : ${paymentMethods}">
 
+                            <!-- 支払い方法ID -->
                             <input type="radio"
-                                   name="paymentMethod"
-                                   value="cash"
-                                   checked
+                                   name="paymentMethodId"
+                                   th:value="${method.paymentMethodId}"
+                                   th:checked="${session.paymentMethodId != null
+                                   ? method.paymentMethodId == session.paymentMethodId
+                                   : stat.first}"
                                    required>
 
-                            <img th:src="@{/images/coin.png}"
-                                 alt=""
-                                 class="payment-icon">
+                            <!-- 支払い方法ごとのアイコン -->
+                            <th:block th:switch="${method.paymentMethodId}">
 
-                            <span class="payment-name">
-                                現金（代金引換）
+                                <img th:case="1"
+                                     th:src="@{/images/coin.png}"
+                                     alt=""
+                                     class="payment-icon">
+
+                                <img th:case="2"
+                                     th:src="@{/images/credit.png}"
+                                     alt=""
+                                     class="payment-icon">
+
+                                <img th:case="3"
+                                     th:src="@{/images/paypay.png}"
+                                     alt=""
+                                     class="payment-icon">
+
+                            </th:block>
+
+                            <!-- 支払い方法名 -->
+                            <span class="payment-name"
+                                  th:text="${method.paymentMethodId == 1
+                                  ? method.paymentMethodName + '（代金引換）'
+                                  : method.paymentMethodName}">
                             </span>
 
-                            <span class="payment-detail">
-                                商品のお受け取り時に<br>
-                                現金でお支払いいただきます。
-                            </span>
+                            <!-- 支払い方法の説明 -->
+                            <span class="payment-detail"
+                                  th:switch="${method.paymentMethodId}">
 
-                        </label>
+                                <th:block th:case="1">
+                                    商品のお受け取り時に<br>
+                                    現金でお支払いいただきます。
+                                </th:block>
 
-                        <!-- クレジットカード -->
-                        <label class="payment-option">
+                                <th:block th:case="2">
+                                    ご注文時にクレジットカードで<br>
+                                    お支払いいただきます。
+                                </th:block>
 
-                            <input type="radio"
-                                   name="paymentMethod"
-                                   value="credit">
+                                <th:block th:case="3">
+                                    ご注文時にPayPayで<br>
+                                    お支払いいただきます。
+                                </th:block>
 
-                            <img th:src="@{/images/credit.png}"
-                                 alt=""
-                                 class="payment-icon">
-
-                            <span class="payment-name">
-                                クレジットカード
-                            </span>
-
-                            <span class="payment-detail">
-                                ご注文時にクレジットカードで<br>
-                                お支払いいただきます。
-                            </span>
-
-                        </label>
-
-                        <!-- PayPay -->
-                        <label class="payment-option">
-
-                            <input type="radio"
-                                   name="paymentMethod"
-                                   value="paypay">
-
-                            <img th:src="@{/images/paypay.png}"
-                                 alt=""
-                                 class="payment-icon">
-
-                            <span class="payment-name">
-                                PayPay
-                            </span>
-
-                            <span class="payment-detail">
-                                ご注文時にPayPayで<br>
-                                お支払いいただきます。
                             </span>
 
                         </label>
@@ -128,7 +123,8 @@
                         </button>
 
                         <button type="submit"
-                                class="payment-confirm">
+                                class="payment-confirm"
+                                th:disabled="${#lists.isEmpty(paymentMethods)}">
                             支払方法を確定する
                         </button>
 
@@ -147,31 +143,6 @@
 
     <!-- 共通JavaScript -->
     <div th:replace="~{fragment :: scripts}"></div>
-
-    <!-- 動作確認用JavaScript -->
-    <script>
-        document.getElementById("payment-form")
-            .addEventListener("submit", function(event) {
-
-                event.preventDefault();
-
-                const selected = document.querySelector(
-                    'input[name="paymentMethod"]:checked'
-                );
-
-                const paymentNames = {
-                    cash: "現金（代金引換）",
-                    credit: "クレジットカード",
-                    paypay: "PayPay"
-                };
-
-                alert(
-                    paymentNames[selected.value]
-                    + "が選択されました。"
-                );
-
-            });
-    </script>
 
 </body>
 
