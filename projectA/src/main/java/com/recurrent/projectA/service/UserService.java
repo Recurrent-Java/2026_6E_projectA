@@ -196,5 +196,26 @@ public class UserService {
         // DBに保存
         userRepository.save(user);
     }
+    
+    /**
+     * 指定されたユーザーを退会させる。
+     *
+     * @param userId ユーザーID
+     * @return 退会処理の成否
+     */
+    @Transactional
+    public boolean withdrawUser(Integer userId) {
+
+        // ユーザーIDの入力チェック
+        if (userId == null || userId <= 0) {
+            return false;
+        }
+
+        // ユーザーの論理削除
+        int result = userRepository.logicalDeleteById(userId);
+
+        // 退会処理の結果を返却
+        return result > 0;
+    }
 
 }

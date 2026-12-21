@@ -226,12 +226,6 @@ public class PageController {
         return "notation";
     }
 
-    // 退会画面
-    @GetMapping("/cancelMembership")
-    public String cancelMembership() {
-        return "cancelMembership";
-    }
-
     // 注文確認画面
     @GetMapping("/orderConfirm")
     public String orderConfirm(
