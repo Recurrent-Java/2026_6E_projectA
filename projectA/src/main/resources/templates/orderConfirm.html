@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 
@@ -14,10 +13,10 @@
 </head>
 
 <body>
-    <!-- ヘッダー・ナビゲーション -->
+
+    <!-- ヘッダー -->
     <div class="sticky-header">
         <div th:replace="~{fragment :: header}"></div>
-        <div th:replace="~{fragment :: nav}"></div>
     </div>
 
     <!-- メインコンテンツ -->
@@ -27,92 +26,148 @@
 
             <div class="order-confirm-panel">
 
-                <h1 class="page-title">注文内容の最終確認</h1>
+                <h1 class="page-title">ご注文内容</h1>
 
-                <!-- 注文内容 -->
-				<div class="order-confirm-content">
+                <div class="order-confirm-content">
 
-				    <h2>ご注文内容</h2>
+                    <!-- 注文内容一覧 -->
+                    <table class="confirm-table">
 
-				    <!-- 注文ごとの表示 -->
-				    <div class="confirm-order"
-				         th:each="order : ${cartItems}">
+                        <thead>
+                            <tr>
+                                <th>商品名</th>
+                                <th>数量</th>
+                                <th>合計</th>
+                            </tr>
+                        </thead>
 
-				        <!-- スープ名・辛さ・注文数量 -->
-				        <div class="confirm-order-header">
-				            <h3>
-				                <span th:text="${order.soupName}"></span>
-				                （<span th:text="${order.spicyLevel}"></span>）
-				            </h3>
-				            <p>
-				                注文数量：
-				                <span th:text="${order.quantity}"></span>杯
-				            </p>
-				        </div>
+                        <tbody>
 
-				        <!-- 食材一覧 -->
-				        <table class="confirm-table">
-				            <thead>
-				                <tr>
-				                    <th>商品名</th>
-				                    <th>1杯あたりの数量</th>
-				                    <th>合計</th>
-				                </tr>
-				            </thead>
-				            <tbody>
-				                <tr th:each="ingredient : ${order.ingredients}">
-				                    <td th:text="${ingredient.ingredientName}"></td>
-				                    <td th:text="${ingredient.quantity}"></td>
-				                    <td>
-				                        <span th:text="${ingredient.unitPrice * ingredient.quantity}"></span>円
-				                    </td>
-				                </tr>
-				            </tbody>
-				        </table>
+                            <tr th:each="order : ${cartItems}">
+                                <td>
+                                    <span th:text="${order.soupName}"></span>
+                                    （<span th:text="${order.spicyLevel}"></span>）
+                                    ほか
+                                </td>
 
-				        <!-- 金額 -->
-				        <div class="confirm-summary">
-				            <p>
-				                1杯あたりの金額：
-				                <span th:text="${order.totalPrice}"></span>円
-				            </p>
-				            <p>
-				                注文数量：
-				                <span th:text="${order.quantity}"></span>
-				            </p>
-				            <p>
-				                小計：
-				                <span th:text="${order.subtotal}"></span>円
-				            </p>
-				        </div>
+                                <td th:text="${order.quantity}"></td>
 
-				    </div>
+                                <td>
+                                    <span th:text="${#numbers.formatInteger(order.subtotal, 1, 'COMMA')}"></span>円
+                                </td>
+                            </tr>
 
-				    <!-- 支払合計 -->
-				    <div class="confirm-total">
-				        <span>支払合計</span>
-				        <strong>
-				            <span th:text="${totalPrice}"></span>円
-				        </strong>
-				    </div>
-					
+                            <!-- カートが空の場合 -->
+                            <tr th:if="${#lists.isEmpty(cartItems)}">
+                                <td colspan="3">
+                                    カートに商品が入っていません。
+                                </td>
+                            </tr>
 
-					<!-- 注文確認ボタン -->
-					<div class="confirm-actions">
+                        </tbody>
 
-					    <a th:href="@{/cart}" class="confirm-back-button">
-					        カートに戻る
-					    </a>
+                        <!-- 支払合計 -->
+                        <tfoot>
+                            <tr>
+                                <th colspan="2">支払合計</th>
+                                <td>
+                                    <span th:text="${#numbers.formatInteger(totalPrice, 1, 'COMMA')}"></span>円
+                                </td>
+                            </tr>
+                        </tfoot>
 
-					    <button type="button" class="confirm-submit-button">
-					        注文を確定する
-					    </button>
+                    </table>
 
-					</div>
+                    <!-- 配送先・支払い方法 -->
+                    <div class="confirm-information">
 
+                        <!-- 配送先 -->
+                        <div class="confirm-info-row">
 
-				</div>
+                            <span class="confirm-info-label">
+                                ●配送先
+                            </span>
 
+                            <div class="confirm-info-value"
+                                 th:if="${shippingAddress != null}">
+
+                                <span th:text="${shippingAddress.prefecture}"></span>
+                                <span th:text="${shippingAddress.city}"></span>
+                                <span th:text="${shippingAddress.address}"></span>
+
+                            </div>
+
+                            <div class="confirm-info-value"
+                                 th:if="${shippingAddress == null}">
+                                未登録
+                            </div>
+
+                            <a th:href="@{/shippingAddress}"
+                               class="confirm-change-button">
+                                ✎ 変更する
+                            </a>
+
+                        </div>
+
+                        <!-- 支払方法 -->
+                        <div class="confirm-info-row">
+
+                            <span class="confirm-info-label">
+                                ●支払方法
+                            </span>
+
+                            <div class="confirm-info-value"
+                                 th:text="${session.paymentMethodName != null
+                                          ? session.paymentMethodName
+                                          : '未選択'}">
+                            </div>
+
+                            <a th:href="@{/payment}"
+                               class="confirm-change-button">
+                                ✎ 変更する
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ご注文時の注意事項 -->
+                    <div class="confirm-notice">
+
+                        <p class="confirm-notice-title">
+                            ★ご注文時の注意事項
+                        </p>
+
+                        <p>
+                            注文確定後のキャンセルはできませんので、ご注意ください。
+                        </p>
+
+                    </div>
+
+                    <!-- 注文確定フォーム -->
+                    <form th:action="@{/order/confirm}" method="post">
+
+                        <!-- 下部ボタン -->
+                        <div class="confirm-actions">
+
+                            <a th:href="@{/cart}"
+                               class="confirm-back-button">
+                                注文を修正する
+                            </a>
+
+                            <button type="submit"
+                                    class="confirm-submit-button"
+                                    th:disabled="${#lists.isEmpty(cartItems)
+                                                  or session.paymentMethodId == null
+                                                  or shippingAddress == null}">
+                                注文を確定する
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
 
             </div>
 
@@ -127,4 +182,5 @@
     <div th:replace="~{fragment :: scripts}"></div>
 
 </body>
+
 </html>

@@ -11,7 +11,9 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import com.recurrent.projectA.repository.UserRepository;
 import com.recurrent.projectA.security.admin.AdminDetailsServiceImpl;
 
 /**
@@ -28,16 +30,23 @@ public class WebSecurityConfig {
 	// 管理者認証サービス
 	private final AdminDetailsServiceImpl adminDetailsService;
 
+	// ユーザーRepository
+	private final UserRepository userRepository;
+
 	/**
 	 * コンストラクタインジェクション
 	 * @param userDetailsService
 	 * @param adminDetailsService
+	 * @param userRepository
 	 */
 	public WebSecurityConfig(
 			UserDetailsServiceImpl userDetailsService,
-			AdminDetailsServiceImpl adminDetailsService) {
+			AdminDetailsServiceImpl adminDetailsService,
+			UserRepository userRepository) {
+
 		this.userDetailsService = userDetailsService;
 		this.adminDetailsService = adminDetailsService;
+		this.userRepository = userRepository;
 	}
 
 	/**
@@ -137,6 +146,11 @@ public class WebSecurityConfig {
 				// ユーザー専用の認証処理を設定
 				.authenticationManager(
 						new ProviderManager(authenticationProvider))
+
+				// ログイン中のユーザーの退会状態を確認
+				.addFilterBefore(
+						new UserStatusFilter(userRepository),
+						UsernamePasswordAuthenticationFilter.class)
 
 				// アクセス許可に関する設定
 				.authorizeHttpRequests(

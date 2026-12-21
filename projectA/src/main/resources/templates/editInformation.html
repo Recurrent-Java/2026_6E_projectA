@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+
+	<title>会員情報修正 | いただき麻辣湯</title>
+
+	<th:block th:replace="~{fragment :: styles}"></th:block>
+
+	<link rel="stylesheet" th:href="@{/css/register.css}">
+</head>
+
+<body>
+
+	<!-- 共通ヘッダー -->
+	<div th:replace="~{fragment :: header}"></div>
+
+	<main class="register-page">
+
+		<div class="register-container">
+
+			<!-- 雲の装飾 -->
+			<img th:src="@{/images/clouds2.png}" class="register-cloud" alt="">
+
+			<!-- 見出し -->
+			<h1 class="register-heading">
+				会員情報の修正
+			</h1>
+
+			<p class="register-description">
+				変更したい会員情報を入力してください
+			</p>
+
+
+			<!-- 会員情報修正フォーム -->
+			<form id="register-form" class="register-form" th:action="@{/editInformation}" method="post">
+
+				<!-- エラーメッセージ -->
+				<p th:if="${errorMessage}" th:text="${errorMessage}" class="text-danger">
+				</p>
+
+				<div class="register-grid">
+
+					<!-- お名前 -->
+					<div class="register-field">
+						<label for="name">
+							お名前
+							<span class="register-required">必須</span>
+						</label>
+						<input type="text" id="name" name="userName" th:value="${memberName}" autocomplete="name"
+							maxlength="50" required>
+					</div>
+
+					<!-- メールアドレス -->
+					<div class="register-field">
+						<label for="email">
+							メールアドレス
+							<span class="register-required">必須</span>
+						</label>
+						<input type="email" id="email" name="email" th:value="${memberEmail}" autocomplete="email"
+							maxlength="255" required>
+					</div>
+
+					<!-- 電話番号 -->
+					<div class="register-field">
+						<label for="phone">
+							電話番号
+							<span class="register-required">必須</span>
+						</label>
+						<input type="tel" id="phone" name="phone" th:value="${memberPhone}" autocomplete="tel"
+							maxlength="15" required>
+					</div>
+
+					<!-- 郵便番号 -->
+					<div class="register-field">
+						<label for="postalCode">
+							郵便番号
+							<span class="register-required">必須</span>
+						</label>
+						<input type="text" id="postalCode" name="postalCode" th:value="${memberPostalCode}"
+							autocomplete="postal-code" inputmode="numeric" maxlength="7" pattern="[0-9]{7}"
+							title="ハイフンなしの7桁で入力してください" required>
+					</div>
+
+					<!-- 都道府県 -->
+					<div class="register-field">
+						<label for="prefecture">
+							都道府県
+							<span class="register-required">必須</span>
+						</label>
+						<input type="text" id="prefecture" name="prefecture" th:value="${memberPrefecture}"
+							autocomplete="address-level1" maxlength="10" required>
+					</div>
+
+					<!-- 市区町村 -->
+					<div class="register-field">
+						<label for="city">
+							市区町村
+							<span class="register-required">必須</span>
+						</label>
+						<input type="text" id="city" name="city" th:value="${memberCity}" autocomplete="address-level2"
+							maxlength="50" required>
+					</div>
+
+					<!-- 番地・建物名 -->
+					<div class="register-field register-fullWidth">
+						<label for="address">
+							番地・建物名
+							<span class="register-required">必須</span>
+						</label>
+						<input type="text" id="address" name="addressLine" th:value="${memberAddressLine}"
+							autocomplete="street-address" maxlength="255" required>
+					</div>
+
+				</div>
+
+				<!-- 注意書き -->
+				<div class="register-notice">
+					<h6>会員情報の修正について</h6>
+					<p>
+						変更内容をご確認の上、保存してください。
+					</p>
+				</div>
+
+				<!-- ボタン -->
+				<div class="register-buttons">
+
+					<a th:href="@{/myPage}" class="register-reset">
+						変更をやめる
+					</a>
+
+					<button type="submit" class="register-submit">
+						修正して保存する
+					</button>
+
+				</div>
+
+			</form>
+
+		</div>
+
+	</main>
+
+
+	<!-- 共通フッター -->
+	<div th:replace="~{fragment :: footer}"></div>
+
+	<!-- 共通JavaScript -->
+	<div th:replace="~{fragment :: scripts}"></div>
+
+
+</body>
+
+</html>

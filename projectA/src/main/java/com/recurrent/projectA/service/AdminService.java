@@ -301,8 +301,8 @@ public class AdminService {
         // 商品一覧の生成
         List<ProductListDto> productList = new ArrayList<>();
 
-        // スープの取得
-        for (Soup soup : soupRepository.findAll()) {
+        // 削除されていないスープの取得
+        for (Soup soup : soupRepository.findAllByIsDeletedFalse()) {
 
             ProductListDto product = new ProductListDto();
 
@@ -340,8 +340,8 @@ public class AdminService {
             productList.add(product);
         }
 
-        // 食材の取得
-        for (Ingredient ingredient : ingredientRepository.findAll()) {
+        // 削除されていない食材の取得
+        for (Ingredient ingredient : ingredientRepository.findAllByIsDeletedFalse()) {
 
             ProductListDto product = new ProductListDto();
 
@@ -613,8 +613,10 @@ public class AdminService {
         if (originalCategory == CATEGORY_SOUP) {
 
             // 更新対象のスープを取得
-            Soup soup = soupRepository
-                    .findById(productId)
+            Soup soup = soupRepository.findAllByIsDeletedFalse()
+                    .stream()
+                    .filter(item -> productId.equals(item.getSoupId()))
+                    .findFirst()
                     .orElse(null);
 
             // スープの存在チェック
@@ -669,7 +671,7 @@ public class AdminService {
 
             // 更新対象の食材を取得
             Ingredient ingredient = ingredientRepository
-                    .findById(productId)
+                    .findByIngredientIdAndIsDeletedFalse(productId)
                     .orElse(null);
 
             // 食材の存在チェック
@@ -817,6 +819,31 @@ public class AdminService {
         return imageFileName;
     }
 
+    // 指定された商品を論理削除する
+    @Transactional
+    public boolean deleteProduct(Integer category, Integer productId) {
+
+        // 商品IDの入力チェック
+        if (productId == null || productId <= 0) {
+            return false;
+        }
+
+        // 商品区分の入力チェック
+        if (category == null
+                || (category != CATEGORY_SOUP
+                        && category != CATEGORY_INGREDIENT)) {
+            return false;
+        }
+
+        // スープの論理削除
+        if (category == CATEGORY_SOUP) {
+            return soupRepository.logicalDeleteById(productId) > 0;
+        }
+
+        // 食材の論理削除（麺類を含む）
+        return ingredientRepository.logicalDeleteById(productId) > 0;
+    }
+
     // 食材の基本単位設定を取得
     public IngredientUnitSetting getIngredientUnitSetting() {
         return ingredientUnitSettingRepository.findById(1)
@@ -872,10 +899,10 @@ public class AdminService {
         return allergenList;
     }
 
-    // 会員一覧の取得
+    // 退会していない会員一覧の取得
     public List<MemberListDto> getMemberList() {
 
-        List<User> users = userRepository.findAll();
+        List<User> users = userRepository.findAllByIsDeletedFalse();
 
         List<MemberListDto> memberList = new ArrayList<>();
 
@@ -921,10 +948,10 @@ public class AdminService {
         return allergyList;
     }
 
-    // 会員IDから会員情報を取得
+    // 会員IDから退会していない会員情報を取得
     public MemberListDto getMemberById(Integer id) {
 
-        User user = userRepository.findById(id).orElse(null);
+        User user = userRepository.findByUserIdAndIsDeletedFalse(id).orElse(null);
 
         if (user == null) {
             return null;
@@ -950,6 +977,22 @@ public class AdminService {
                 getMemberAllergies(user.getUserId()));
 
         return member;
+    }
+
+    // 指定された会員IDの会員を論理削除する
+    @Transactional
+    public boolean deleteMember(Integer memberId) {
+
+            // 会員IDの入力チェック
+            if (memberId == null || memberId <= 0) {
+                    return false;
+            }
+
+            // 会員の論理削除
+            int result = userRepository.logicalDeleteById(memberId);
+
+            // 削除結果を返却
+            return result > 0;
     }
 
     // // 注文一覧の取得

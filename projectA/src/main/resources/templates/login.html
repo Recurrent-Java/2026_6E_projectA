@@ -51,6 +51,24 @@
 
 						<h1>会員ログイン</h1>
 
+						<!-- ログイン失敗時のメッセージ -->
+						<p th:if="${param.error != null}"
+						   class="login-error-message">
+							メールアドレスまたはパスワードが正しくありません。
+						</p>
+
+						<!-- 退会によるログアウト時のメッセージ -->
+						<p th:if="${param.withdrawn != null}"
+						   class="login-error-message">
+							退会済みのアカウントのため、ご利用いただけません。
+						</p>
+
+						<!-- ログアウト完了時のメッセージ -->
+						<p th:if="${param.loggedOut != null}"
+						   class="login-success-message">
+							ログアウトしました。
+						</p>
+
 						<form th:action="@{/login}" method="post">
 
 							<!-- メールアドレス -->

@@ -28,13 +28,17 @@
 		<div class="mypage-container">
 
 			<!-- ページタイトル -->
-				<h1 class="page-title">マイページ</h1>
+			<h1 class="page-title">マイページ</h1>
 
 			<!-- 会員情報エリア -->
 			<section class="member-information">
 				<h2 class="section-title">会員情報</h2>
-
+<!-- 完了メッセージ-->
+					<div th:if="${successMessage}" class="alert alert-success mt-3" th:text="${successMessage}">
+					</div>
 				<div class="member-content">
+
+					
 
 					<!-- 左側：会員情報 -->
 					<div class="member-details">
@@ -73,7 +77,8 @@
 						<div class="edit-buttons">
 
 							<a th:href="@{/editInformation}" class="edit-button">
-								<img th:src="@{/images/pen.png}" alt="鉛筆のイメージ画像" class="button-icon"> 会員情報を編集する
+								<img th:src="@{/images/pen.png}" alt="鉛筆のイメージ画像" class="button-icon">
+								会員情報を編集する
 							</a>
 
 							<a th:href="@{/changePassword}" class="edit-button">
