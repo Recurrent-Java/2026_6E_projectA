@@ -1,5 +1,7 @@
 package com.recurrent.projectA.controller;
 
+import jakarta.servlet.http.HttpSession;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -32,9 +34,29 @@ public class AdminController {
 		this.orderService = orderService;
 	}
 
-	// ログイン画面
+	/**
+	 * 管理者ログイン画面を表示する。
+	 *
+	 * ログイン失敗時は、入力されたメールアドレスを再表示する。
+	 *
+	 * @param session セッション情報
+	 * @param model 画面表示用のModel
+	 * @return 管理者ログイン画面
+	 */
 	@GetMapping("/login")
-	public String login() {
+	public String login(
+			HttpSession session,
+			Model model) {
+
+		// セッションからメールアドレスを取得
+		String email = (String) session.getAttribute("adminLoginEmail");
+
+		// メールアドレスを画面表示用に設定
+		model.addAttribute("email", email);
+
+		// セッションからメールアドレスを削除
+		session.removeAttribute("adminLoginEmail");
+
 		return "admin/login";
 	}
 
