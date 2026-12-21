@@ -700,3 +700,43 @@ dialog p {
 	text-align: center;
 	margin: 20px 0;
 }
+
+/* ==============================
+   注文詳細：配達ステータス
+============================== */
+
+/* 配達ステータスを横並びにする */
+.orderPage .statusBox {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* ラジオボタンと文字を横並びにする */
+.orderPage .statusBox label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* ラジオボタンの余白を調整 */
+.orderPage .statusBox input[type="radio"] {
+    margin: 0;
+}
+
+/* 選択できないステータスの文字色 */
+.orderPage .statusBox label:has(input:disabled) {
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* 現在の配達ステータス */
+.orderPage .currentDeliveryStatus {
+    margin-bottom: 12px;
+    font-weight: bold;
+    text-align: center;
+}

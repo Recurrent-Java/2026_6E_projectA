@@ -1,4 +1,10 @@
+
 package com.recurrent.projectA.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -10,33 +16,54 @@ import lombok.Setter;
 @Setter
 public class UserDto {
 
-	// ユーザーID
-	private Integer userId;
+    // ユーザーID
+    private Integer userId;
 
-	// ユーザー名
-	private String userName;
+    // ユーザー名
+    @NotBlank(message = "ユーザー名を入力してください。")
+    @Size(max = 50, message = "ユーザー名は50文字以内で入力してください。")
+    private String userName;
 
-	// メールアドレス
-	private String email;
+    // メールアドレス
+    @NotBlank(message = "メールアドレスを入力してください。")
+    @Email(message = "正しいメールアドレスを入力してください。")
+    @Size(max = 100, message = "メールアドレスは100文字以内で入力してください。")
+    private String email;
 
-	// パスワード
-	private String password;
+    // パスワード
+    @NotBlank(message = "パスワードを入力してください。")
+    @Size(min = 8, max = 100,
+          message = "パスワードは8文字以上100文字以内で入力してください。")
+    private String password;
 
-	// パスワード確認
-	private String passwordConfirmation;
+    // パスワード確認
+    @NotBlank(message = "確認用パスワードを入力してください。")
+    private String passwordConfirmation;
 
-	// 郵便番号
-	private String postalCode;
+    // 郵便番号（ハイフンあり・なし両方に対応）
+    @NotBlank(message = "郵便番号を入力してください。")
+    @Pattern(regexp = "^\\d{3}-?\\d{4}$",
+             message = "郵便番号は123-4567または1234567の形式で入力してください。")
+    private String postalCode;
 
-	// 都道府県
-	private String prefecture;
+    // 都道府県
+    @NotBlank(message = "都道府県を入力してください。")
+    @Size(max = 20, message = "都道府県は20文字以内で入力してください。")
+    private String prefecture;
 
-	// 市町村
-	private String city;
+    // 市町村
+    @NotBlank(message = "市町村を入力してください。")
+    @Size(max = 100, message = "市町村は100文字以内で入力してください。")
+    private String city;
 
-	// 番地・建物名・部屋番号
-	private String addressLine;
+    // 番地・建物名・部屋番号
+    @NotBlank(message = "住所を入力してください。")
+    @Size(max = 255, message = "住所は255文字以内で入力してください。")
+    private String addressLine;
 
-	// 電話番号
-	private String phone;
+    // 電話番号（ハイフンあり・なし両方に対応）
+    @NotBlank(message = "電話番号を入力してください。")
+    @Pattern(regexp = "^0\\d{1,4}-?\\d{1,4}-?\\d{3,4}$",
+             message = "正しい電話番号を入力してください。")
+    private String phone;
 }

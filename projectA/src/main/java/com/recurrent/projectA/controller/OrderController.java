@@ -189,32 +189,49 @@ public class OrderController {
             session.removeAttribute("shippingAddress");
             session.removeAttribute("shippingUserId");
 
-            // 注文IDを引き継ぐ
-            redirectAttributes.addFlashAttribute(
-                    "orderId", orderId);
+            // 注文完了画面へ注文IDを渡す
+            redirectAttributes.addAttribute("orderId", orderId);
 
-            // 注文完了メッセージ
-            redirectAttributes.addFlashAttribute(
-                    "successMessage",
-                    "ご注文が完了しました。");
-
-            return "redirect:/orderHistory";
+            return "redirect:/order/complete";
 
         } catch (IllegalArgumentException e) {
 
-            e.printStackTrace();
-
+            // 入力内容などに問題がある場合
             redirectAttributes.addFlashAttribute(
                     "errorMessage", e.getMessage());
 
             return "redirect:/orderConfirm";
-
-        } catch (Exception e) {
-
-            e.printStackTrace();
-
-            throw e;
         }
+    }
+
+    /**
+     * 注文完了画面
+     */
+    @GetMapping("/order/complete")
+    public String orderComplete(
+            @RequestParam("orderId") Integer orderId,
+            @AuthenticationPrincipal UserDetailsImpl userDetails,
+            Model model) {
+
+        // 未ログインの場合
+        if (userDetails == null) {
+            return "redirect:/login";
+        }
+
+        // 注文情報を取得
+        OrderDto order = orderService.findByOrderId(orderId);
+
+        // 注文が存在しない、または本人の注文でない場合
+        if (order == null
+                || !order.getUserId().equals(
+                        userDetails.getUserId())) {
+
+            return "redirect:/orderHistory";
+        }
+
+        model.addAttribute("order", order);
+
+        return "orderComplete";
     }
 
     /**
@@ -270,18 +287,10 @@ public class OrderController {
 
         } catch (IllegalArgumentException e) {
 
-            e.printStackTrace();
-
             redirectAttributes.addFlashAttribute(
                     "errorMessage", e.getMessage());
 
             return "redirect:/orderDetail?orderId=" + orderId;
-
-        } catch (Exception e) {
-
-            e.printStackTrace();
-
-            throw e;
         }
     }
 }

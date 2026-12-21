@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>ご注文完了 | 麻辣湯</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<link rel="stylesheet" th:href="@{/css/orderComplete.css}">
+</head>
+
+<body>
+
+	<!-- ヘッダー -->
+	    <div class="sticky-header">
+	        <div th:replace="~{fragment :: header}"></div>
+	    </div>
+
+	<main class="order-complete">
+
+		<!-- 完了メッセージ -->
+		<section class="complete-message">
+			<h1>ご注文ありがとうございます！</h1>
+			<p>ご注文が正常に完了しました。</p>
+			<p>商品の到着まで、しばらくお待ちください。</p>
+		</section>
+
+		<!-- 注文番号 -->
+		<section class="order-number">
+		    <span class="order-number-label">注文番号</span>
+		    <span class="order-number-value"
+		          th:text="${order.orderId}"></span>
+		</section>
+
+		<!-- 注文情報カード -->
+		<div class="order-info">
+
+			<!-- ご注文内容 -->
+			<section class="info-card">
+				<h2>ご注文内容</h2>
+				<div class="order-dish" th:each="dish : ${order.orderDishDtos}">
+
+					<h3 th:text="${dish.soupName}"></h3>
+
+					<p>
+						辛さ：
+						<span th:text="${dish.spicyLevelName}"></span>
+					</p>
+
+					<p>
+						数量：
+						<span th:text="${dish.quantity}"></span>
+						杯
+					</p>
+
+					<div class="ingredient-list">
+						<p>選択した具材</p>
+
+						<ul>
+							<li th:each="ingredient : ${dish.orderDishIngredients}">
+								<span th:text="${ingredient.ingredientName}"></span>
+								×
+								<span th:text="${ingredient.quantity}"></span>
+							</li>
+						</ul>
+					</div>
+
+					<p class="dish-price">
+						小計：
+						<span th:text="${#numbers.formatInteger(dish.subtotal, 1, 'COMMA')}"></span>円
+					</p>
+
+				</div>
+			</section>
+
+			<!-- お届け先 -->
+			<section class="info-card">
+				<h2>お届け先・お支払い</h2>
+				<div class="delivery-info">
+
+					<p>
+						お届け先：
+						<span th:text="${order.deliveryDto.orderUserName}"></span>
+					</p>
+
+					<p>
+						郵便番号：
+						<span th:text="${order.deliveryDto.postalCode}"></span>
+					</p>
+
+					<p>
+						住所：
+						<span
+							th:text="|${order.deliveryDto.prefecture}${order.deliveryDto.city}${order.deliveryDto.addressLine}|"></span>
+					</p>
+
+					<p>
+						電話番号：
+						<span th:text="${order.deliveryDto.phone}"></span>
+					</p>
+
+					<p>
+						お支払い方法：
+						<span th:text="${order.paymentMethodName}"></span>
+					</p>
+
+				</div>
+			</section>
+
+			<!-- お支払い金額 -->
+			<section class="info-card">
+				<h2>お支払い金額</h2>
+				<div class="payment-info">
+
+					<p>
+						商品合計：
+						<span th:text="${#numbers.formatInteger(order.totalAmount, 1, 'COMMA')}"></span>円
+					</p>
+
+					<div class="total-price">
+						<p>お支払い合計</p>
+						<p>
+							<strong th:text="${#numbers.formatInteger(order.totalAmount, 1, 'COMMA')}"></strong>円
+						</p>
+					</div>
+
+				</div>
+			</section>
+
+		</div>
+
+		<!-- トップへ戻る -->
+		<div class="back-home">
+			<a th:href="@{/}">ホームへ戻る</a>
+		</div>
+
+	</main>
+
+	<!-- 共通フッター -->
+	<div th:replace="~{fragment :: footer}"></div>
+
+</body>
+
+</html>

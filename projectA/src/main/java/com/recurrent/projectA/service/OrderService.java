@@ -36,632 +36,1013 @@ import com.recurrent.projectA.repository.OrderRepository;
 import com.recurrent.projectA.repository.OrderStatusMasterRepository;
 
 @Service
+
 public class OrderService {
 
-    private final OrderRepository orderRepository;
-    private final OrderDishRepository orderDishRepository;
-    private final OrderDishIngredientRepository orderDishIngredientRepository;
-    private final DeliveryRepository deliveryRepository;
-    private final OrderStatusMasterRepository orderStatusMasterRepository;
-    private final DeliveryStatusMasterRepository deliveryStatusMasterRepository;
-    private final CartService cartService;
-
-    @PersistenceContext
-    private EntityManager entityManager;
-
-    /**
-     * コンストラクタインジェクション
-     */
-    public OrderService(
-            OrderRepository orderRepository,
-            OrderDishRepository orderDishRepository,
-            OrderDishIngredientRepository orderDishIngredientRepository,
-            DeliveryRepository deliveryRepository,
-            DeliveryStatusMasterRepository deliveryStatusMasterRepository,
-            OrderStatusMasterRepository orderStatusMasterRepository,
-            CartService cartService) {
-
-        this.orderRepository = orderRepository;
-        this.orderDishRepository = orderDishRepository;
-        this.orderDishIngredientRepository = orderDishIngredientRepository;
-        this.deliveryRepository = deliveryRepository;
-        this.deliveryStatusMasterRepository = deliveryStatusMasterRepository;
-        this.orderStatusMasterRepository = orderStatusMasterRepository;
-        this.cartService = cartService;
-    }
-    /**
-     * すべての注文情報をDTO化して取得
-     */
-    public List<OrderDto> findAll() {
-
-        List<Order> orders = orderRepository.findAll();
-
-        return convertToOrderDtos(orders);
-    }
+	// 配達ステータスID
 
-    /**
-     * ユーザーIDをもとに注文履歴DTOを取得
-     */
-    public List<OrderDto> findByUserId(Integer userId) {
+	private static final int DELIVERY_PREPARING = 1;
 
-        List<Order> orders =
-                orderRepository.findByUserUserIdOrderByOrderDateTimeDesc(userId);
+	private static final int DELIVERY_IN_PROGRESS = 2;
 
-        return convertToOrderDtos(orders);
-    }
+	private static final int DELIVERY_COMPLETED = 3;
 
-    /**
-     * 注文Entityのリストを注文DTOのリストに変換
-     */
-    private List<OrderDto> convertToOrderDtos(List<Order> orders) {
+	private static final int DELIVERY_CANCELLED = 4;
 
-        List<OrderDto> orderDtos = new ArrayList<>();
+	private final OrderRepository orderRepository;
 
-        for (Order order : orders) {
+	private final OrderDishRepository orderDishRepository;
 
-            OrderDto orderDto = new OrderDto();
+	private final OrderDishIngredientRepository orderDishIngredientRepository;
 
-            orderDto.setOrderId(order.getOrderId());
-            orderDto.setUserId(order.getUser().getUserId());
-            orderDto.setUserName(order.getUser().getUserName());
-            orderDto.setTotalCalories(order.getTotalCalories());
-            orderDto.setOrderDate(order.getOrderDateTime());
-            orderDto.setPaymentMethodName(order.getPaymentMethodName());
-            orderDto.setTotalAmount(order.getTotalAmount());
-            orderDto.setOrderStatusId(
-                    order.getOrderStatus().getOrderStatusId());
-            orderDto.setOrderStatusName(
-                    order.getOrderStatus().getOrderStatusName());
+	private final DeliveryRepository deliveryRepository;
 
-            // 注文料理DTOリストを生成
-            List<OrderDishDto> orderDishDtos = new ArrayList<>();
+	private final OrderStatusMasterRepository orderStatusMasterRepository;
 
-            List<OrderDish> orderDishs =
-                    orderDishRepository.findByOrder_OrderId(
-                            order.getOrderId());
+	private final DeliveryStatusMasterRepository deliveryStatusMasterRepository;
+	private final CartService cartService;
 
-            for (OrderDish orderDish : orderDishs) {
+	@PersistenceContext
 
-                OrderDishDto orderDishDto = new OrderDishDto();
+	private EntityManager entityManager;
 
-                orderDishDto.setOrderDishId(
-                        orderDish.getOrderDishId());
+	/**
+	 * コンストラクタインジェクション
+	 */
 
-                orderDishDto.setSoupId(
-                        orderDish.getSoup().getSoupId());
+	public OrderService(
 
-                orderDishDto.setSoupName(
-                        orderDish.getSoup().getSoupName());
+			OrderRepository orderRepository,
 
-                orderDishDto.setSoupCalories(
-                        orderDish.getSoupCalories());
+			OrderDishRepository orderDishRepository,
 
-                orderDishDto.setSpyceLevel(
-                        orderDish.getSpicyLevel());
+			OrderDishIngredientRepository orderDishIngredientRepository,
 
-                orderDishDto.setTotalPrice(
-                        orderDish.getTotalPrice());
+			DeliveryRepository deliveryRepository,
 
-                orderDishDto.setBowlCalories(
-                        orderDish.getBowlCalories());
+			DeliveryStatusMasterRepository deliveryStatusMasterRepository,
 
-                orderDishDto.setQuantity(
-                        orderDish.getQuantity());
+			OrderStatusMasterRepository orderStatusMasterRepository,
+			CartService cartService) {
 
-                orderDishDto.setSubtotal(
-                        orderDish.getSubtotal());
+		this.orderRepository = orderRepository;
 
-                // 注文料理食材DTOリストを生成
-                List<OrderDishIngredientDto> ingredientDtos =
-                        new ArrayList<>();
+		this.orderDishRepository = orderDishRepository;
 
-                List<OrderDishIngredient> ingredients =
-                        orderDishIngredientRepository
-                                .findByOrderDish_OrderDishId(
-                                        orderDish.getOrderDishId());
+		this.orderDishIngredientRepository = orderDishIngredientRepository;
 
-                for (OrderDishIngredient ingredient : ingredients) {
+		this.deliveryRepository = deliveryRepository;
 
-                    OrderDishIngredientDto ingredientDto =
-                            new OrderDishIngredientDto();
+		this.deliveryStatusMasterRepository = deliveryStatusMasterRepository;
 
-                    ingredientDto.setOrderDishIngredientId(
-                            ingredient.getOrderDishIngredientId());
+		this.orderStatusMasterRepository = orderStatusMasterRepository;
+		this.cartService = cartService;
 
-                    ingredientDto.setIngredientId(
-                            ingredient.getIngredient().getIngredientId());
+	}
 
-                    ingredientDto.setIngredientName(
-                            ingredient.getIngredient().getIngredientName());
+	/**
+	 * すべての注文情報をDTO化して取得
+	 */
 
-                    ingredientDto.setCalories(
-                            ingredient.getCalories());
+	public List<OrderDto> findAll() {
 
-                    ingredientDto.setQuantity(
-                            ingredient.getQuantity());
+		List<Order> orders = orderRepository.findAll();
 
-                    ingredientDto.setUnitPrice(
-                            ingredient.getUnitPrice());
+		return convertToOrderDtos(orders);
 
-                    ingredientDto.setWeightGrams(
-                            ingredient.getWeightGrams());
+	}
 
-                    ingredientDtos.add(ingredientDto);
-                }
+	/**
+	 * ユーザーIDをもとに注文履歴DTOを取得
+	 */
 
-                orderDishDto.setOrderDishIngredients(ingredientDtos);
+	public List<OrderDto> findByUserId(Integer userId) {
 
-                orderDishDtos.add(orderDishDto);
-            }
+		List<Order> orders = orderRepository.findByUserUserIdOrderByOrderDateTimeDesc(userId);
 
-            orderDto.setOrderDishDtos(orderDishDtos);
+		return convertToOrderDtos(orders);
 
-            // 配達情報を取得
-            Delivery delivery =
-                    deliveryRepository.findByOrder_OrderId(
-                            order.getOrderId());
+	}
 
-            if (delivery != null) {
+	/**
+	 * 注文Entityのリストを注文DTOのリストに変換
+	 */
 
-                DeliveryDto deliveryDto = new DeliveryDto();
+	private List<OrderDto> convertToOrderDtos(List<Order> orders) {
 
-                deliveryDto.setDeliveryId(
-                        delivery.getDeliveryId());
+		List<OrderDto> orderDtos = new ArrayList<>();
 
-                deliveryDto.setOrderId(
-                        delivery.getOrder().getOrderId());
+		for (Order order : orders) {
 
-                deliveryDto.setDeliveryStatusId(
-                        delivery.getDeliveryStatus().getDeliveryStatusId());
+			OrderDto orderDto = new OrderDto();
 
-                deliveryDto.setDeliveryStatusName(
-                        delivery.getDeliveryStatus().getDeliveryStatusName());
+			orderDto.setOrderId(order.getOrderId());
 
-                deliveryDto.setOrderUserName(
-                        delivery.getOrderUserName());
+			orderDto.setUserId(order.getUser().getUserId());
 
-                deliveryDto.setPostalCode(
-                        delivery.getPostalCode());
+			orderDto.setUserName(order.getUser().getUserName());
 
-                deliveryDto.setPrefecture(
-                        delivery.getPrefecture());
+			orderDto.setTotalCalories(order.getTotalCalories());
 
-                deliveryDto.setCity(
-                        delivery.getCity());
+			orderDto.setOrderDate(order.getOrderDateTime());
 
-                deliveryDto.setAddressLine(
-                        delivery.getAddressLine());
+			orderDto.setPaymentMethodName(order.getPaymentMethodName());
 
-                deliveryDto.setPhone(
-                        delivery.getPhone());
+			orderDto.setTotalAmount(order.getTotalAmount());
 
-                deliveryDto.setDepartureAt(
-                        delivery.getDepartureAt());
+			orderDto.setOrderStatusId(
 
-                deliveryDto.setCompletedAt(
-                        delivery.getCompletedAt());
+					order.getOrderStatus().getOrderStatusId());
 
-                orderDto.setDeliveryDto(deliveryDto);
-            }
+			orderDto.setOrderStatusName(
 
-            orderDtos.add(orderDto);
-        }
+					order.getOrderStatus().getOrderStatusName());
 
-        return orderDtos;
-    }
+			// 注文料理DTOリストを生成
 
-    /**
-     * 注文IDをもとに注文DTOを取得
-     */
-    public OrderDto findByOrderId(Integer id) {
+			List<OrderDishDto> orderDishDtos = new ArrayList<>();
 
-        Order order = orderRepository.findById(id).orElse(null);
+			List<OrderDish> orderDishs = orderDishRepository.findByOrder_OrderId(
 
-        if (order == null) {
-            return null;
-        }
+					order.getOrderId());
 
-        List<OrderDto> orderDtos =
-                convertToOrderDtos(List.of(order));
+			for (OrderDish orderDish : orderDishs) {
 
-        return orderDtos.get(0);
-    }
+				OrderDishDto orderDishDto = new OrderDishDto();
 
-    /**
-     * 新規注文を保存する
-     */
-    @Transactional
-    public Integer createOrder(
-            Integer userId,
-            List<CartOrderDto> cartItems,
-            Integer paymentMethodId,
-            Map<String, String> shippingAddress) {
+				orderDishDto.setOrderDishId(
 
-        // カート情報の確認
-        if (cartItems == null || cartItems.isEmpty()) {
+						orderDish.getOrderDishId());
 
-            throw new IllegalArgumentException(
-                    "カートが空です。");
-        }
+				orderDishDto.setSoupId(
 
-        // ユーザー情報の確認
-        if (userId == null) {
+						orderDish.getSoup().getSoupId());
 
-            throw new IllegalArgumentException(
-                    "会員情報が存在しません。");
-        }
+				orderDishDto.setSoupName(
 
-        // ユーザー情報を取得
-        User user = entityManager.find(User.class, userId);
+						orderDish.getSoup().getSoupName());
 
-        if (user == null) {
+				orderDishDto.setSoupCalories(
 
-            throw new IllegalArgumentException(
-                    "会員情報が存在しません。");
-        }
+						orderDish.getSoupCalories());
 
-        // 支払方法の確認
-        if (paymentMethodId == null) {
+				orderDishDto.setSpyceLevel(
 
-            throw new IllegalArgumentException(
-                    "支払方法を選択してください。");
-        }
+						orderDish.getSpicyLevel());
 
-        // 支払方法を取得
-        PaymentMethodMaster paymentMethod =
-                entityManager.find(
-                        PaymentMethodMaster.class,
-                        paymentMethodId);
+				orderDishDto.setTotalPrice(
 
-        if (paymentMethod == null) {
+						orderDish.getTotalPrice());
 
-            throw new IllegalArgumentException(
-                    "支払方法が正しくありません。");
-        }
+				orderDishDto.setBowlCalories(
 
-        // 配送先を変更していない場合は会員情報を使用
-        if (shippingAddress == null) {
+						orderDish.getBowlCalories());
 
-            shippingAddress = new HashMap<>();
+				orderDishDto.setQuantity(
 
-            shippingAddress.put("name", user.getUserName());
-            shippingAddress.put("phone", user.getPhone());
-            shippingAddress.put("postalCode", user.getPostalCode());
-            shippingAddress.put("prefecture", user.getPrefecture());
-            shippingAddress.put("city", user.getCity());
-            shippingAddress.put("address", user.getAddressLine());
-        }
+						orderDish.getQuantity());
 
-        // 配送先情報の必須項目チェック
-        for (String key : List.of(
-                "name",
-                "phone",
-                "postalCode",
-                "prefecture",
-                "city",
-                "address")) {
+				orderDishDto.setSubtotal(
 
-            String value = shippingAddress.get(key);
+						orderDish.getSubtotal());
 
-            if (value == null || value.isBlank()) {
+				// 注文料理食材DTOリストを生成
 
-                throw new IllegalArgumentException(
-                        "配送先情報が入力されていません。");
-            }
-        }
+				List<OrderDishIngredientDto> ingredientDtos = new ArrayList<>();
 
-        // カート内の注文情報を確認
-        for (CartOrderDto cartItem : cartItems) {
+				List<OrderDishIngredient> ingredients = orderDishIngredientRepository
 
-            if (cartItem == null
-                    || cartItem.getSoupId() == null
-                    || cartItem.getQuantity() == null
-                    || cartItem.getQuantity() <= 0
-                    || cartItem.getTotalPrice() == null
-                    || cartItem.getTotalPrice() < 0
-                    || cartItem.getTotalCalories() == null
-                    || cartItem.getTotalCalories() < 0
-                    || cartItem.getSubtotal() == null
-                    || cartItem.getSubtotal() < 0
-                    || cartItem.getSpicyLevelValue() == null
-                    || cartItem.getSpicyLevelValue() < 0
-                    || cartItem.getSpicyLevelValue() > 5
-                    || cartItem.getIngredients() == null
-                    || cartItem.getIngredients().isEmpty()) {
+						.findByOrderDish_OrderDishId(
 
-                throw new IllegalArgumentException(
-                        "カート内の商品情報が正しくありません。");
-            }
-
-            if (cartItem.getSubtotal()
-                    != (long) cartItem.getTotalPrice()
-                    * cartItem.getQuantity()) {
-
-                throw new IllegalArgumentException(
-                        "注文金額が正しくありません。");
-            }
-        }
-
-        // 初期注文ステータス（注文済み）
-        OrderStatusMaster orderStatus =
-                orderStatusMasterRepository.findById(1)
-                        .orElseThrow(() ->
-                                new IllegalStateException(
-                                        "注文ステータスが存在しません。"));
-
-        // 初期配達ステータス（準備中）
-        DeliveryStatusMaster deliveryStatus =
-                deliveryStatusMasterRepository.findById(1)
-                        .orElseThrow(() ->
-                                new IllegalStateException(
-                                        "配達ステータスが存在しません。"));
-
-        // 合計金額を計算
-        int totalAmount = cartItems.stream()
-                .mapToInt(CartOrderDto::getSubtotal)
-                .sum();
-
-        // 合計カロリーを計算
-        int totalCalories = cartItems.stream()
-                .mapToInt(item ->
-                        item.getTotalCalories() * item.getQuantity())
-                .sum();
+								orderDish.getOrderDishId());
 
-        // 注文情報を作成
-        Order order = new Order();
+				for (OrderDishIngredient ingredient : ingredients) {
 
-        order.setUser(user);
-        order.setTotalCalories(totalCalories);
-        order.setOrderDateTime(LocalDateTime.now());
-        order.setTotalAmount(totalAmount);
-        order.setPaymentMethod(paymentMethod);
-        order.setPaymentMethodName(
-                paymentMethod.getPaymentMethodName());
-        order.setOrderStatus(orderStatus);
+					OrderDishIngredientDto ingredientDto = new OrderDishIngredientDto();
 
-        // ordersテーブルに保存
-        order = orderRepository.save(order);
+					ingredientDto.setOrderDishIngredientId(
 
-        // 注文料理を保存
-        for (CartOrderDto cartItem : cartItems) {
+							ingredient.getOrderDishIngredientId());
 
-            // スープ情報を取得
-            Soup soup = entityManager.find(
-                    Soup.class,
-                    cartItem.getSoupId());
+					ingredientDto.setIngredientId(
 
-            // スープが存在しない、または削除済みの場合
-            if (soup == null
-                    || Boolean.TRUE.equals(soup.getIsDeleted())) {
+							ingredient.getIngredient().getIngredientId());
 
-                throw new IllegalArgumentException(
-                        "注文できないスープが含まれています。");
-            }
+					ingredientDto.setIngredientName(
 
-            // 注文料理情報を作成
-            OrderDish orderDish = new OrderDish();
+							ingredient.getIngredient().getIngredientName());
 
-            orderDish.setOrder(order);
-            orderDish.setSoup(soup);
-            orderDish.setSoupName(soup.getSoupName());
-            orderDish.setSoupCalories(soup.getCalories());
-            orderDish.setSpicyLevel(
-                    cartItem.getSpicyLevelValue());
-            orderDish.setTotalPrice(
-                    cartItem.getTotalPrice());
-            orderDish.setBowlCalories(
-                    cartItem.getTotalCalories());
-            orderDish.setQuantity(
-                    cartItem.getQuantity());
-            orderDish.setSubtotal(
-                    cartItem.getSubtotal());
+					ingredientDto.setCalories(
 
-            // order_dishesテーブルに保存
-            orderDish = orderDishRepository.save(orderDish);
+							ingredient.getCalories());
 
-            // 注文料理の具材を保存
-            for (CartIngredientDto cartIngredient
-                    : cartItem.getIngredients()) {
+					ingredientDto.setQuantity(
 
-                // 具材情報の確認
-                if (cartIngredient == null
-                        || cartIngredient.getIngredientId() == null
-                        || cartIngredient.getQuantity() == null
-                        || cartIngredient.getQuantity() <= 0
-                        || cartIngredient.getUnitPrice() == null
-                        || cartIngredient.getUnitPrice() < 0
-                        || cartIngredient.getCalories() == null
-                        || cartIngredient.getCalories() < 0) {
+							ingredient.getQuantity());
 
-                    throw new IllegalArgumentException(
-                            "具材情報が正しくありません。");
-                }
+					ingredientDto.setUnitPrice(
 
-                // 食材情報を取得
-                Ingredient ingredient = entityManager.find(
-                        Ingredient.class,
-                        cartIngredient.getIngredientId());
+							ingredient.getUnitPrice());
 
-                // 食材が存在しない、または削除済みの場合
-                if (ingredient == null
-                        || Boolean.TRUE.equals(
-                                ingredient.getIsDeleted())) {
+					ingredientDto.setWeightGrams(
 
-                    throw new IllegalArgumentException(
-                            "注文できない食材が含まれています。");
-                }
+							ingredient.getWeightGrams());
 
-                // 注文料理食材情報を作成
-                OrderDishIngredient orderDishIngredient =
-                        new OrderDishIngredient();
+					ingredientDtos.add(ingredientDto);
 
-                orderDishIngredient.setOrderDish(orderDish);
-                orderDishIngredient.setIngredient(ingredient);
+				}
 
-                orderDishIngredient.setIngredientName(
-                        ingredient.getIngredientName());
+				orderDishDto.setOrderDishIngredients(ingredientDtos);
 
-                orderDishIngredient.setCalories(
-                        cartIngredient.getCalories());
+				orderDishDtos.add(orderDishDto);
 
-                orderDishIngredient.setQuantity(
-                        cartIngredient.getQuantity());
+			}
 
-                orderDishIngredient.setUnitPrice(
-                        cartIngredient.getUnitPrice());
+			orderDto.setOrderDishDtos(orderDishDtos);
 
-                // 1選択あたり50g
-                orderDishIngredient.setWeightGrams(50);
+			// 配達情報を取得
 
-                // order_dish_ingredientsテーブルに保存
-                orderDishIngredientRepository.save(
-                        orderDishIngredient);
-            }
-        }
+			Delivery delivery = deliveryRepository.findByOrder_OrderId(
 
-        // 配達情報を作成
-        Delivery delivery = new Delivery();
+					order.getOrderId());
 
-        delivery.setOrder(order);
-        delivery.setDeliveryStatus(deliveryStatus);
+			if (delivery != null) {
 
-        delivery.setOrderUserName(
-                shippingAddress.get("name"));
+				DeliveryDto deliveryDto = new DeliveryDto();
 
-        delivery.setPhone(
-                shippingAddress.get("phone"));
+				deliveryDto.setDeliveryId(
 
-        delivery.setPostalCode(
-                shippingAddress.get("postalCode"));
+						delivery.getDeliveryId());
 
-        delivery.setPrefecture(
-                shippingAddress.get("prefecture"));
+				deliveryDto.setOrderId(
 
-        delivery.setCity(
-                shippingAddress.get("city"));
+						delivery.getOrder().getOrderId());
 
-        delivery.setAddressLine(
-                shippingAddress.get("address"));
+				deliveryDto.setDeliveryStatusId(
 
-     // deliveriesテーブルに保存
-        deliveryRepository.save(delivery);
+						delivery.getDeliveryStatus().getDeliveryStatusId());
 
-        // 注文確定後にDBのカート内容を削除
-        cartService.clearCart(userId);
+				deliveryDto.setDeliveryStatusName(
 
-        // 保存した注文IDを返す
-        return order.getOrderId();
-    }
+						delivery.getDeliveryStatus().getDeliveryStatusName());
 
-    /**
-     * 配達ステータスと注文ステータスを更新する
-     *
-     * @param deliveryDto 配達情報DTO
-     * @return エラーメッセージ（正常終了時はnull）
-     */
-    @Transactional
-    public String updateDeliveryStatus(DeliveryDto deliveryDto) {
+				deliveryDto.setOrderUserName(
 
-        // 注文IDを取得
-        Integer orderId = deliveryDto.getOrderId();
+						delivery.getOrderUserName());
 
-        // 配達ステータスIDを取得
-        Integer deliveryStatusId =
-                deliveryDto.getDeliveryStatusId();
+				deliveryDto.setPostalCode(
 
-        // 注文IDの入力チェック
-        if (orderId == null || orderId <= 0) {
+						delivery.getPostalCode());
 
-            return "注文IDが正しくありません。";
-        }
+				deliveryDto.setPrefecture(
 
-        // 配達ステータスIDの入力チェック
-        if (deliveryStatusId == null) {
+						delivery.getPrefecture());
 
-            return "配達ステータスを選択してください。";
-        }
+				deliveryDto.setCity(
 
-        // 注文情報を取得
-        Order order =
-                orderRepository.findById(orderId).orElse(null);
+						delivery.getCity());
 
-        if (order == null) {
+				deliveryDto.setAddressLine(
 
-            return "注文情報が存在しません。";
-        }
+						delivery.getAddressLine());
 
-        // 配達情報を取得
-        Delivery delivery =
-                deliveryRepository.findByOrder_OrderId(orderId);
+				deliveryDto.setPhone(
 
-        if (delivery == null) {
+						delivery.getPhone());
 
-            return "配達情報が存在しません。";
-        }
+				deliveryDto.setDepartureAt(
 
-        // 配達ステータスを取得
-        DeliveryStatusMaster deliveryStatus =
-                deliveryStatusMasterRepository
-                        .findById(deliveryStatusId)
-                        .orElse(null);
+						delivery.getDepartureAt());
 
-        if (deliveryStatus == null) {
+				deliveryDto.setCompletedAt(
 
-            return "配達ステータスが正しくありません。";
-        }
+						delivery.getCompletedAt());
 
-        // 対応する注文ステータスIDを設定
-        Integer orderStatusId;
+				orderDto.setDeliveryDto(deliveryDto);
 
-        switch (deliveryStatusId) {
+			}
 
-            case 1:
-                // 準備中 → 調理中
-                orderStatusId = 2;
-                break;
+			orderDtos.add(orderDto);
 
-            case 2:
-                // 配達中 → 配達中
-                orderStatusId = 3;
-                break;
+		}
 
-            case 3:
-                // 配達完了 → 配達完了
-                orderStatusId = 4;
-                break;
+		return orderDtos;
 
-            case 4:
-                // キャンセル → キャンセル
-                orderStatusId = 5;
-                break;
+	}
 
-            default:
-                return "配達ステータスが正しくありません。";
-        }
+	/**
+	 * 注文IDをもとに注文DTOを取得
+	 */
 
-        // 注文ステータスを取得
-        OrderStatusMaster orderStatus =
-                orderStatusMasterRepository
-                        .findById(orderStatusId)
-                        .orElse(null);
+	public OrderDto findByOrderId(Integer id) {
 
-        if (orderStatus == null) {
+		Order order = orderRepository.findById(id).orElse(null);
 
-            return "注文ステータスが存在しません。";
-        }
+		if (order == null) {
 
-        // 配達ステータスを設定
-        delivery.setDeliveryStatus(deliveryStatus);
+			return null;
 
-        // 注文ステータスを設定
-        order.setOrderStatus(orderStatus);
+		}
 
-        // 配達情報を更新
-        deliveryRepository.save(delivery);
+		List<OrderDto> orderDtos = convertToOrderDtos(List.of(order));
 
-        // 注文情報を更新
-        orderRepository.save(order);
+		return orderDtos.get(0);
 
-        return null;
-    }
+	}
+
+	/**
+	 * 新規注文を保存する
+	 */
+
+	@Transactional
+
+	public Integer createOrder(
+
+			Integer userId,
+
+			List<CartOrderDto> cartItems,
+
+			Integer paymentMethodId,
+
+			Map<String, String> shippingAddress) {
+
+		// カート情報の確認
+
+		if (cartItems == null || cartItems.isEmpty()) {
+
+			throw new IllegalArgumentException(
+
+					"カートが空です。");
+
+		}
+
+		// ユーザー情報の確認
+
+		if (userId == null) {
+
+			throw new IllegalArgumentException(
+
+					"会員情報が存在しません。");
+
+		}
+
+		// ユーザー情報を取得
+
+		User user = entityManager.find(User.class, userId);
+
+		if (user == null) {
+
+			throw new IllegalArgumentException(
+
+					"会員情報が存在しません。");
+
+		}
+
+		// 支払方法の確認
+
+		if (paymentMethodId == null) {
+
+			throw new IllegalArgumentException(
+
+					"支払方法を選択してください。");
+
+		}
+
+		// 支払方法を取得
+
+		PaymentMethodMaster paymentMethod = entityManager.find(
+
+				PaymentMethodMaster.class,
+
+				paymentMethodId);
+
+		if (paymentMethod == null) {
+
+			throw new IllegalArgumentException(
+
+					"支払方法が正しくありません。");
+
+		}
+
+		// 配送先を変更していない場合は会員情報を使用
+
+		if (shippingAddress == null) {
+
+			shippingAddress = new HashMap<>();
+
+			shippingAddress.put("name", user.getUserName());
+
+			shippingAddress.put("phone", user.getPhone());
+
+			shippingAddress.put("postalCode", user.getPostalCode());
+
+			shippingAddress.put("prefecture", user.getPrefecture());
+
+			shippingAddress.put("city", user.getCity());
+
+			shippingAddress.put("address", user.getAddressLine());
+
+		}
+
+		// 配送先情報の必須項目チェック
+
+		for (String key : List.of(
+
+				"name",
+
+				"phone",
+
+				"postalCode",
+
+				"prefecture",
+
+				"city",
+
+				"address")) {
+
+			String value = shippingAddress.get(key);
+
+			if (value == null || value.isBlank()) {
+
+				throw new IllegalArgumentException(
+
+						"配送先情報が入力されていません。");
+
+			}
+
+		}
+
+		// カート内の注文情報を確認
+
+		for (CartOrderDto cartItem : cartItems) {
+
+			if (cartItem == null
+
+					|| cartItem.getSoupId() == null
+
+					|| cartItem.getQuantity() == null
+
+					|| cartItem.getQuantity() <= 0
+
+					|| cartItem.getTotalPrice() == null
+
+					|| cartItem.getTotalPrice() < 0
+
+					|| cartItem.getTotalCalories() == null
+
+					|| cartItem.getTotalCalories() < 0
+
+					|| cartItem.getSubtotal() == null
+
+					|| cartItem.getSubtotal() < 0
+
+					|| cartItem.getSpicyLevelValue() == null
+
+					|| cartItem.getSpicyLevelValue() < 0
+
+					|| cartItem.getSpicyLevelValue() > 5
+
+					|| cartItem.getIngredients() == null
+
+					|| cartItem.getIngredients().isEmpty()) {
+
+				throw new IllegalArgumentException(
+
+						"カート内の商品情報が正しくありません。");
+
+			}
+
+			if (cartItem.getSubtotal() != (long) cartItem.getTotalPrice()
+					* cartItem.getQuantity()) {
+
+				throw new IllegalArgumentException(
+
+						"注文金額が正しくありません。");
+
+			}
+
+		}
+
+		// 初期注文ステータス（注文済み）
+
+		OrderStatusMaster orderStatus = orderStatusMasterRepository.findById(1)
+
+				.orElseThrow(() -> new IllegalStateException(
+
+						"注文ステータスが存在しません。"));
+
+		// 初期配達ステータス（準備中）
+
+		DeliveryStatusMaster deliveryStatus = deliveryStatusMasterRepository.findById(1)
+
+				.orElseThrow(() -> new IllegalStateException(
+
+						"配達ステータスが存在しません。"));
+
+		// 合計金額を計算
+
+		int totalAmount = cartItems.stream()
+
+				.mapToInt(CartOrderDto::getSubtotal)
+
+				.sum();
+
+		// 合計カロリーを計算
+
+		int totalCalories = cartItems.stream()
+
+				.mapToInt(item -> item.getTotalCalories() * item.getQuantity())
+
+				.sum();
+
+		// 注文情報を作成
+
+		Order order = new Order();
+
+		order.setUser(user);
+
+		order.setTotalCalories(totalCalories);
+
+		order.setOrderDateTime(LocalDateTime.now());
+
+		order.setTotalAmount(totalAmount);
+
+		order.setPaymentMethod(paymentMethod);
+
+		order.setPaymentMethodName(
+
+				paymentMethod.getPaymentMethodName());
+
+		order.setOrderStatus(orderStatus);
+
+		// ordersテーブルに保存
+
+		order = orderRepository.save(order);
+
+		// 注文料理を保存
+
+		for (CartOrderDto cartItem : cartItems) {
+
+			// スープ情報を取得
+
+			Soup soup = entityManager.find(
+
+					Soup.class,
+
+					cartItem.getSoupId());
+
+			// スープが存在しない、または削除済みの場合
+
+			if (soup == null
+
+					|| Boolean.TRUE.equals(soup.getIsDeleted())) {
+
+				throw new IllegalArgumentException(
+
+						"注文できないスープが含まれています。");
+
+			}
+
+			// 注文料理情報を作成
+
+			OrderDish orderDish = new OrderDish();
+
+			orderDish.setOrder(order);
+
+			orderDish.setSoup(soup);
+
+			orderDish.setSoupName(soup.getSoupName());
+
+			orderDish.setSoupCalories(soup.getCalories());
+
+			orderDish.setSpicyLevel(
+
+					cartItem.getSpicyLevelValue());
+
+			orderDish.setTotalPrice(
+
+					cartItem.getTotalPrice());
+
+			orderDish.setBowlCalories(
+
+					cartItem.getTotalCalories());
+
+			orderDish.setQuantity(
+
+					cartItem.getQuantity());
+
+			orderDish.setSubtotal(
+
+					cartItem.getSubtotal());
+
+			// order_dishesテーブルに保存
+
+			orderDish = orderDishRepository.save(orderDish);
+
+			// 注文料理の具材を保存
+
+			for (CartIngredientDto cartIngredient : cartItem.getIngredients()) {
+
+				// 具材情報の確認
+
+				if (cartIngredient == null
+
+						|| cartIngredient.getIngredientId() == null
+
+						|| cartIngredient.getQuantity() == null
+
+						|| cartIngredient.getQuantity() <= 0
+
+						|| cartIngredient.getUnitPrice() == null
+
+						|| cartIngredient.getUnitPrice() < 0
+
+						|| cartIngredient.getCalories() == null
+
+						|| cartIngredient.getCalories() < 0) {
+
+					throw new IllegalArgumentException(
+
+							"具材情報が正しくありません。");
+
+				}
+
+				// 食材情報を取得
+
+				Ingredient ingredient = entityManager.find(
+
+						Ingredient.class,
+
+						cartIngredient.getIngredientId());
+
+				// 食材が存在しない、または削除済みの場合
+
+				if (ingredient == null
+
+						|| Boolean.TRUE.equals(
+
+								ingredient.getIsDeleted())) {
+
+					throw new IllegalArgumentException(
+
+							"注文できない食材が含まれています。");
+
+				}
+
+				// 注文料理食材情報を作成
+
+				OrderDishIngredient orderDishIngredient = new OrderDishIngredient();
+
+				orderDishIngredient.setOrderDish(orderDish);
+
+				orderDishIngredient.setIngredient(ingredient);
+
+				orderDishIngredient.setIngredientName(
+
+						ingredient.getIngredientName());
+
+				orderDishIngredient.setCalories(
+
+						cartIngredient.getCalories());
+
+				orderDishIngredient.setQuantity(
+
+						cartIngredient.getQuantity());
+
+				orderDishIngredient.setUnitPrice(
+
+						cartIngredient.getUnitPrice());
+
+				// 1選択あたり50g
+
+				orderDishIngredient.setWeightGrams(50);
+
+				// order_dish_ingredientsテーブルに保存
+
+				orderDishIngredientRepository.save(
+
+						orderDishIngredient);
+
+			}
+
+		}
+
+		// 配達情報を作成
+
+		Delivery delivery = new Delivery();
+
+		delivery.setOrder(order);
+
+		delivery.setDeliveryStatus(deliveryStatus);
+
+		delivery.setOrderUserName(
+
+				shippingAddress.get("name"));
+
+		delivery.setPhone(
+
+				shippingAddress.get("phone"));
+
+		delivery.setPostalCode(
+
+				shippingAddress.get("postalCode"));
+
+		delivery.setPrefecture(
+
+				shippingAddress.get("prefecture"));
+
+		delivery.setCity(
+
+				shippingAddress.get("city"));
+
+		delivery.setAddressLine(
+
+				shippingAddress.get("address"));
+
+		// deliveriesテーブルに保存
+
+		deliveryRepository.save(delivery);
+
+		// 注文確定後にDBのカート内容を削除
+		cartService.clearCart(userId);
+
+		// 保存した注文IDを返す
+
+		return order.getOrderId();
+
+	}
+
+	/**
+	 * 配達ステータスと注文ステータスを更新する。
+	 *
+	 * @param deliveryDto 配達情報DTO
+	 * @return エラーメッセージ（正常終了時はnull）
+	 */
+
+	@Transactional
+
+	public String updateDeliveryStatus(DeliveryDto deliveryDto) {
+
+		// 注文IDを取得
+
+		Integer orderId = deliveryDto.getOrderId();
+
+		// 変更先の配達ステータスIDを取得
+
+		Integer deliveryStatusId = deliveryDto.getDeliveryStatusId();
+
+		// 注文IDの入力チェック
+
+		if (orderId == null || orderId <= 0) {
+
+			return "注文IDが正しくありません。";
+
+		}
+
+		// 配達ステータスIDの入力チェック
+
+		if (deliveryStatusId == null) {
+
+			return "配達ステータスを選択してください。";
+
+		}
+
+		// 配達情報をロックして取得
+
+		Delivery delivery = deliveryRepository
+
+				.findByOrderIdForUpdate(orderId)
+
+				.orElse(null);
+
+		if (delivery == null) {
+
+			return "配達情報が存在しません。";
+
+		}
+
+		// 注文情報を取得
+
+		Order order = orderRepository.findById(orderId).orElse(null);
+
+		if (order == null) {
+
+			return "注文情報が存在しません。";
+
+		}
+
+		// 現在の配達ステータスIDを取得
+
+		Integer currentStatusId = delivery.getDeliveryStatus().getDeliveryStatusId();
+
+		// 同じステータスへの変更を禁止
+
+		if (deliveryStatusId.equals(currentStatusId)) {
+
+			return "現在と同じ配達ステータスが選択されています。";
+
+		}
+
+		// 配達完了からの変更を禁止
+
+		if (currentStatusId == DELIVERY_COMPLETED) {
+
+			return "配達完了後はステータスを変更できません。";
+
+		}
+
+		// キャンセルからの変更を禁止
+
+		if (currentStatusId == DELIVERY_CANCELLED) {
+
+			return "キャンセル後はステータスを変更できません。";
+
+		}
+
+		// 配達ステータスの遷移チェック
+
+		if (!canUpdateDeliveryStatus(
+
+				currentStatusId, deliveryStatusId)) {
+
+			return "選択された配達ステータスには変更できません。";
+
+		}
+
+		// 変更先の配達ステータスを取得
+
+		DeliveryStatusMaster deliveryStatus = deliveryStatusMasterRepository
+
+				.findById(deliveryStatusId)
+
+				.orElse(null);
+
+		if (deliveryStatus == null) {
+
+			return "配達ステータスが正しくありません。";
+
+		}
+
+		// 対応する注文ステータスIDを設定
+
+		Integer orderStatusId;
+
+		switch (deliveryStatusId) {
+
+			case DELIVERY_IN_PROGRESS:
+
+				// 配達中 → 注文ステータス：配達中
+
+				orderStatusId = 3;
+
+				break;
+
+			case DELIVERY_COMPLETED:
+
+				// 配達完了 → 注文ステータス：配達完了
+
+				orderStatusId = 4;
+
+				break;
+
+			case DELIVERY_CANCELLED:
+
+				// キャンセル → 注文ステータス：キャンセル
+
+				orderStatusId = 5;
+
+				break;
+
+			default:
+
+				return "配達ステータスが正しくありません。";
+
+		}
+
+		// 注文ステータスを取得
+
+		OrderStatusMaster orderStatus = orderStatusMasterRepository
+
+				.findById(orderStatusId)
+
+				.orElse(null);
+
+		if (orderStatus == null) {
+
+			return "注文ステータスが存在しません。";
+
+		}
+
+		// 現在日時を取得
+
+		LocalDateTime now = LocalDateTime.now();
+
+		// 準備中から配達中に変更する場合
+
+		if (currentStatusId == DELIVERY_PREPARING
+
+				&& deliveryStatusId == DELIVERY_IN_PROGRESS) {
+
+			// 配達開始日時を設定
+
+			delivery.setDepartureAt(now);
+
+		}
+
+		// 配達中から配達完了に変更する場合
+
+		if (currentStatusId == DELIVERY_IN_PROGRESS
+
+				&& deliveryStatusId == DELIVERY_COMPLETED) {
+
+			// 配達完了日時を設定
+
+			delivery.setCompletedAt(now);
+
+		}
+
+		// 配達ステータスを設定
+
+		delivery.setDeliveryStatus(deliveryStatus);
+
+		// 注文ステータスを設定
+
+		order.setOrderStatus(orderStatus);
+
+		// 配達情報を更新
+
+		deliveryRepository.save(delivery);
+
+		// 注文情報を更新
+
+		orderRepository.save(order);
+
+		// 正常終了
+
+		return null;
+
+	}
+
+	/**
+	 * 配達ステータスの遷移が可能か確認する。
+	 *
+	 * @param currentStatusId 現在の配達ステータスID
+	 * @param nextStatusId 変更先の配達ステータスID
+	 * @return 遷移可能な場合はtrue
+	 */
+
+	private boolean canUpdateDeliveryStatus(
+
+			Integer currentStatusId,
+
+			Integer nextStatusId) {
+
+		// ステータスIDの入力チェック
+
+		if (currentStatusId == null || nextStatusId == null) {
+
+			return false;
+
+		}
+
+		switch (currentStatusId) {
+
+			case DELIVERY_PREPARING:
+
+				// 準備中からは配達中・キャンセルのみ変更可能
+
+				return nextStatusId == DELIVERY_IN_PROGRESS
+
+						|| nextStatusId == DELIVERY_CANCELLED;
+
+			case DELIVERY_IN_PROGRESS:
+
+				// 配達中からは配達完了・キャンセルのみ変更可能
+
+				return nextStatusId == DELIVERY_COMPLETED
+
+						|| nextStatusId == DELIVERY_CANCELLED;
+
+			case DELIVERY_COMPLETED:
+
+				// 配達完了からは変更不可
+
+				return false;
+
+			case DELIVERY_CANCELLED:
+
+				// キャンセルからは変更不可
+
+				return false;
+
+			default:
+
+				// 不正なステータス
+
+				return false;
+
+		}
+
+	}
+
 }

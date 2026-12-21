@@ -19,6 +19,10 @@
 
 			<h1 class="page-title">会員退会</h1>
 
+			<!-- エラーメッセージ -->
+			<p th:if="${error != null}" th:text="${error}" class="errorMessage">
+			</p>
+
 			<div class="payment-content">
 
 				<!-- 退会の注意事項 -->
@@ -47,7 +51,8 @@
 				<!-- 区切り線 -->
 				<hr class="cancelMembership-line">
 
-				<form id="cancelMembership-form">
+				<!-- 退会フォーム -->
+				<form id="cancelMembership-form" th:action="@{/cancelMembership}" method="post">
 
 					<!-- 退会理由 -->
 					<div class="cancelMembership-reason">
@@ -70,7 +75,7 @@
 					<!-- 同意チェック -->
 					<label class="cancelMembership-agreement">
 
-						<input type="checkbox" name="agreement" required>
+						<input type="checkbox" name="agreement" value="true" required>
 
 						<span>
 							上記の内容を理解し、退会することに同意します。
@@ -92,6 +97,7 @@
 					</div>
 
 				</form>
+
 			</div>
 
 			<!-- まーたん -->
@@ -100,6 +106,7 @@
 		</div>
 
 	</main>
+
 	<!-- 退会確認モーダル -->
 	<div id="cancelMembership-modal" class="cancelMembership-modal" hidden>
 
@@ -129,6 +136,7 @@
 		</div>
 
 	</div>
+
 	<!-- 共通フッター -->
 	<div th:replace="~{fragment :: footer}"></div>
 
@@ -140,6 +148,9 @@
 		const closeButton = document.getElementById("cancelMembership-modalClose");
 		const confirmButton = document.getElementById("cancelMembership-modalConfirm");
 
+		// 退会確定フラグ
+		let isConfirmed = false;
+
 		// モーダルを閉じる
 		function closeModal() {
 			modal.hidden = true;
@@ -148,7 +159,17 @@
 
 		// 退会確認モーダルを表示
 		form.addEventListener("submit", function (event) {
+
+			// 退会確定後はPOST送信する
+			if (isConfirmed) {
+				confirmButton.disabled = true;
+				return;
+			}
+
+			// 初回はフォーム送信を停止
 			event.preventDefault();
+
+			// モーダルを表示
 			modal.hidden = false;
 			closeButton.focus();
 		});
@@ -160,8 +181,18 @@
 
 		// 退会確定
 		confirmButton.addEventListener("click", function () {
-			closeModal();
-			alert("退会処理は現在準備中です。");
+
+			// 入力内容を確認
+			if (!form.reportValidity()) {
+				closeModal();
+				return;
+			}
+
+			// 退会確定フラグを設定
+			isConfirmed = true;
+
+			// ControllerへフォームをPOST送信
+			form.requestSubmit();
 		});
 
 		// Escキーで閉じる
@@ -171,6 +202,7 @@
 			}
 		});
 	</script>
+
 </body>
 
 </html>
