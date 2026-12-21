@@ -103,7 +103,7 @@ public class CartService {
             case 3 -> "中辛";
             case 4 -> "大辛";
             case 5 -> "激辛";
-            default -> "なし";a
+            default -> "なし";
         };
     }
 
