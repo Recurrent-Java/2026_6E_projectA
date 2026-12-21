@@ -62,7 +62,9 @@
 										<button type="submit" th:disabled="${order.quantity <= 1}">－</button>
 									</form>
 
-									<span th:text="${order.quantity}"></span>
+									<span class="cart-qty-value"
+									      th:text="${order.quantity}">
+									</span>
 
 									<!-- プラスボタン -->
 									<form th:action="@{/cart/updateQuantity}" method="post" class="m-0">
