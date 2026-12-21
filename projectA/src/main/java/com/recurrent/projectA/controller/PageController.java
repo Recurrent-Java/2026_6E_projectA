@@ -226,12 +226,6 @@ public class PageController {
         return "notation";
     }
 
-    // アレルギー変更画面
-    @GetMapping("/changeAllergy")
-    public String changeAllergy() {
-        return "changeAllergy";
-    }
-
     // 退会画面
     @GetMapping("/cancelMembership")
     public String cancelMembership() {

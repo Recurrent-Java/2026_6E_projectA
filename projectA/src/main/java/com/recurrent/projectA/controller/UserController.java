@@ -1,103 +1,212 @@
 
 package com.recurrent.projectA.controller;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.recurrent.projectA.dto.UserDto;
+import com.recurrent.projectA.entity.AllergenMaster;
 import com.recurrent.projectA.entity.User;
+import com.recurrent.projectA.repository.AllergenMasterRepository;
 import com.recurrent.projectA.security.UserDetailsImpl;
+import com.recurrent.projectA.service.AllergyService;
 import com.recurrent.projectA.service.UserService;
 
 @Controller
 public class UserController {
 
-	private final UserService userService;
+    private final UserService userService;
+    private final AllergyService allergyService;
+    private final AllergenMasterRepository allergenMasterRepository;
 
-	// コンストラクタインジェクション
-	public UserController(UserService userService) {
-		this.userService = userService;
-	}
+    // コンストラクタインジェクション
+    public UserController(
+            UserService userService,
+            AllergyService allergyService,
+            AllergenMasterRepository allergenMasterRepository) {
 
-	// マイページ
-	@GetMapping("/myPage")
-	public String myPage(
-			@AuthenticationPrincipal UserDetailsImpl userDetails,
-			Model model) {
+        this.userService = userService;
+        this.allergyService = allergyService;
+        this.allergenMasterRepository = allergenMasterRepository;
+    }
 
-		model.addAttribute("memberName", userDetails.getName());
-		model.addAttribute("memberEmail", userDetails.getUsername());
-		model.addAttribute("memberAddress", userDetails.getAddress());
-		model.addAttribute("memberPhone", userDetails.getPhone());
+    // マイページ
+    @GetMapping("/myPage")
+    public String myPage(
+            @AuthenticationPrincipal UserDetailsImpl userDetails,
+            Model model) {
 
-		return "myPage";
-	}
+        model.addAttribute("memberName", userDetails.getName());
+        model.addAttribute("memberEmail", userDetails.getUsername());
+        model.addAttribute("memberAddress", userDetails.getAddress());
+        model.addAttribute("memberPhone", userDetails.getPhone());
 
-	// 会員情報修正画面
-	@GetMapping("/editInformation")
-	public String editInformation(
-			@AuthenticationPrincipal UserDetailsImpl userDetails,
-			Model model) {
+        return "myPage";
+    }
 
-		// 現在の会員情報を画面に渡す
-		model.addAttribute("memberName", userDetails.getName());
-		model.addAttribute("memberEmail", userDetails.getUsername());
-		model.addAttribute("memberPhone", userDetails.getPhone());
-		model.addAttribute("memberPostalCode", userDetails.getPostalCode());
-		model.addAttribute("memberPrefecture", userDetails.getPrefecture());
-		model.addAttribute("memberCity", userDetails.getCity());
-		model.addAttribute("memberAddressLine", userDetails.getAddressLine());
+    // 会員情報修正画面
+    @GetMapping("/editInformation")
+    public String editInformation(
+            @AuthenticationPrincipal UserDetailsImpl userDetails,
+            Model model) {
 
-		return "editInformation";
-	}
+        // 現在の会員情報を画面に渡す
+        model.addAttribute("memberName", userDetails.getName());
+        model.addAttribute("memberEmail", userDetails.getUsername());
+        model.addAttribute("memberPhone", userDetails.getPhone());
+        model.addAttribute("memberPostalCode", userDetails.getPostalCode());
+        model.addAttribute("memberPrefecture", userDetails.getPrefecture());
+        model.addAttribute("memberCity", userDetails.getCity());
+        model.addAttribute("memberAddressLine", userDetails.getAddressLine());
 
-	// 会員情報修正・保存
-	@PostMapping("/editInformation")
-	public String updateInformation(
-			@AuthenticationPrincipal UserDetailsImpl userDetails,
-			@ModelAttribute UserDto userDto,
-			Model model,
-			RedirectAttributes redirectAttributes) {
+        return "editInformation";
+    }
 
-		try {
-			// ログイン中のユーザーIDを使って会員情報を更新
-			User updatedUser = userService.updateUser(
-					userDto, userDetails.getUserId());
+    // 会員情報修正・保存
+    @PostMapping("/editInformation")
+    public String updateInformation(
+            @AuthenticationPrincipal UserDetailsImpl userDetails,
+            @ModelAttribute UserDto userDto,
+            Model model,
+            RedirectAttributes redirectAttributes) {
 
-			// ログイン中の認証情報も更新
-			userDetails.updateUser(updatedUser);
+        try {
+            // ログイン中のユーザーIDを使って会員情報を更新
+            User updatedUser = userService.updateUser(
+                    userDto, userDetails.getUserId());
 
-			redirectAttributes.addFlashAttribute(
-					"successMessage", "会員情報を更新しました。");
+            // ログイン中の認証情報も更新
+            userDetails.updateUser(updatedUser);
 
-			return "redirect:/myPage";
+            redirectAttributes.addFlashAttribute(
+                    "successMessage", "会員情報を更新しました。");
 
-		} catch (IllegalArgumentException e) {
+            return "redirect:/myPage";
 
-			// 入力内容を画面に残す
-			model.addAttribute("memberName", userDto.getUserName());
-			model.addAttribute("memberEmail", userDto.getEmail());
-			model.addAttribute("memberPhone", userDto.getPhone());
-			model.addAttribute("memberPostalCode", userDto.getPostalCode());
-			model.addAttribute("memberPrefecture", userDto.getPrefecture());
-			model.addAttribute("memberCity", userDto.getCity());
-			model.addAttribute("memberAddressLine", userDto.getAddressLine());
+        } catch (IllegalArgumentException e) {
 
-			// エラーメッセージを表示
-			model.addAttribute("errorMessage", e.getMessage());
+            // 入力内容を画面に残す
+            model.addAttribute("memberName", userDto.getUserName());
+            model.addAttribute("memberEmail", userDto.getEmail());
+            model.addAttribute("memberPhone", userDto.getPhone());
+            model.addAttribute("memberPostalCode", userDto.getPostalCode());
+            model.addAttribute("memberPrefecture", userDto.getPrefecture());
+            model.addAttribute("memberCity", userDto.getCity());
+            model.addAttribute("memberAddressLine", userDto.getAddressLine());
 
-			return "editInformation";
-		}
-	}
+            // エラーメッセージを表示
+            model.addAttribute("errorMessage", e.getMessage());
 
-	// パスワード変更画面
-	@GetMapping("/changePassword")
-	public String changePassword() {
-		return "changePassword";
-	}
+            return "editInformation";
+        }
+    }
+
+    // パスワード変更画面
+    @GetMapping("/changePassword")
+    public String changePassword() {
+        return "changePassword";
+    }
+
+    // ========================================
+    // アレルギー変更画面
+    // ========================================
+
+    // アレルギー変更画面表示
+    @GetMapping("/changeAllergy")
+    public String changeAllergy(
+            @AuthenticationPrincipal UserDetailsImpl userDetails,
+            Model model) {
+
+        // ログイン中のユーザーIDを取得
+        Integer userId = userDetails.getUserId();
+
+        // アレルゲン一覧を取得（99：アレルギーなしを除外）
+        List<AllergenMaster> allergenList =
+                allergenMasterRepository
+                        .findByAllergenIdNotOrderByAllergenIdAsc(99);
+
+        // 現在登録されているアレルゲンIDを取得
+        List<Integer> allergenIds =
+                allergyService.getAllergenIds(userId);
+
+        // 初期状態は未回答
+        String allergyStatus = "unanswered";
+
+        // チェックボックスに反映するID一覧
+        List<Integer> selectedAllergenIds = new ArrayList<>();
+
+        if (allergenIds.contains(99)) {
+
+            // 99が登録されていればアレルギーなし
+            allergyStatus = "no";
+
+        } else if (!allergenIds.isEmpty()) {
+
+            // 99以外が登録されていればアレルギーあり
+            allergyStatus = "yes";
+            selectedAllergenIds.addAll(allergenIds);
+        }
+
+        // 画面にデータを渡す
+        model.addAttribute("allergenList", allergenList);
+        model.addAttribute("allergyStatus", allergyStatus);
+        model.addAttribute("selectedAllergenIds", selectedAllergenIds);
+
+        return "changeAllergy";
+    }
+
+    // アレルギー情報保存
+    @PostMapping("/changeAllergy")
+    public String updateAllergy(
+            @AuthenticationPrincipal UserDetailsImpl userDetails,
+            @RequestParam(name = "allergyStatus") String allergyStatus,
+            @RequestParam(name = "allergies", required = false)
+            List<Integer> allergenIds,
+            Model model,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+
+            // ログイン中のユーザーIDを取得
+            Integer userId = userDetails.getUserId();
+
+            // アレルギー情報を保存
+            allergyService.saveAllergies(
+                    userId, allergyStatus, allergenIds);
+
+            redirectAttributes.addFlashAttribute(
+                    "successMessage", "アレルギー情報を更新しました。");
+
+            return "redirect:/myPage";
+
+        } catch (IllegalArgumentException e) {
+
+            // エラー時にアレルゲン一覧を再取得
+            List<AllergenMaster> allergenList =
+                    allergenMasterRepository
+                            .findByAllergenIdNotOrderByAllergenIdAsc(99);
+
+            // 入力した内容を画面に残す
+            List<Integer> selectedAllergenIds =
+                    allergenIds != null ? allergenIds : new ArrayList<>();
+
+            model.addAttribute("allergenList", allergenList);
+            model.addAttribute("allergyStatus", allergyStatus);
+            model.addAttribute("selectedAllergenIds", selectedAllergenIds);
+
+            // エラーメッセージ
+            model.addAttribute("errorMessage", e.getMessage());
+
+            return "changeAllergy";
+        }
+    }
 }
