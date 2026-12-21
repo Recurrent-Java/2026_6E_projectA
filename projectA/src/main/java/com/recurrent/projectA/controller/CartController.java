@@ -99,7 +99,58 @@ public class CartController {
 
         session.setAttribute(SESSION_CART_KEY, cartItems);
         return "redirect:/cart";
+        
     }
+
+/**
+ * カート内商品の注文数量を変更する
+ */
+@PostMapping("/updateQuantity")
+public String updateQuantity(
+        @RequestParam("index") int index,
+        @RequestParam("delta") int delta,
+        HttpSession session) {
+
+    // Sessionからカート情報を取得
+    @SuppressWarnings("unchecked")
+    List<CartOrderDto> cartItems =
+            (List<CartOrderDto>) session.getAttribute(SESSION_CART_KEY);
+
+    // カートが存在しない場合
+    if (cartItems == null) {
+        return "redirect:/cart";
+    }
+
+    // 指定された注文番号が存在するか確認
+    if (index < 0 || index >= cartItems.size()) {
+        return "redirect:/cart";
+    }
+
+    // 対象の商品を取得
+    CartOrderDto order = cartItems.get(index);
+
+    // 現在の数量を取得
+    int currentQuantity =
+            order.getQuantity() != null ? order.getQuantity() : 1;
+
+    // 数量を変更（最低1杯）
+    int newQuantity = Math.max(1, currentQuantity + delta);
+
+    // 数量を更新
+    order.setQuantity(newQuantity);
+
+    // 小計を再計算
+    int unitPrice =
+            order.getTotalPrice() != null ? order.getTotalPrice() : 0;
+
+    order.setSubtotal(unitPrice * newQuantity);
+
+    // 更新したカート情報をSessionに保存
+    session.setAttribute(SESSION_CART_KEY, cartItems);
+
+    return "redirect:/cart";
+}
+
 
     // ★注文取消（カートを空にする）処理
     @PostMapping("/clear")
