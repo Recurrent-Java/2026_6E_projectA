@@ -2,7 +2,6 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-
     <!-- META要素 -->
     <th:block th:replace="~{fragment :: meta}"></th:block>
 
@@ -10,9 +9,7 @@
 
     <!-- CSS -->
     <th:block th:replace="~{fragment :: styles}"></th:block>
-
     <link rel="stylesheet" th:href="@{/css/orderConfirm.css}">
-
 </head>
 
 <body>
@@ -47,7 +44,6 @@
                         <tbody>
 
                             <tr th:each="order : ${cartItems}">
-
                                 <td>
                                     <span th:text="${order.soupName}"></span>
                                     （<span th:text="${order.spicyLevel}"></span>）
@@ -59,7 +55,6 @@
                                 <td>
                                     <span th:text="${#numbers.formatInteger(order.subtotal, 1, 'COMMA')}"></span>円
                                 </td>
-
                             </tr>
 
                             <!-- カートが空の場合 -->
@@ -104,16 +99,12 @@
 
                             <div class="confirm-info-value"
                                  th:if="${shippingAddress == null}">
-
                                 未登録
-
                             </div>
 
                             <a th:href="@{/shippingAddress}"
                                class="confirm-change-button">
-
                                 ✎ 変更する
-
                             </a>
 
                         </div>
@@ -133,9 +124,7 @@
 
                             <a th:href="@{/payment}"
                                class="confirm-change-button">
-
                                 ✎ 変更する
-
                             </a>
 
                         </div>
@@ -155,26 +144,28 @@
 
                     </div>
 
-                    <!-- 下部ボタン -->
-                    <div class="confirm-actions">
+                    <!-- 注文確定フォーム -->
+                    <form th:action="@{/order/confirm}" method="post">
 
-                        <a th:href="@{/cart}"
-                           class="confirm-back-button">
+                        <!-- 下部ボタン -->
+                        <div class="confirm-actions">
 
-                            注文を修正する
+                            <a th:href="@{/cart}"
+                               class="confirm-back-button">
+                                注文を修正する
+                            </a>
 
-                        </a>
+                            <button type="submit"
+                                    class="confirm-submit-button"
+                                    th:disabled="${#lists.isEmpty(cartItems)
+                                                  or session.paymentMethodId == null
+                                                  or shippingAddress == null}">
+                                注文を確定する
+                            </button>
 
-                        <button type="button"
-                                class="confirm-submit-button"
-                                th:disabled="${#lists.isEmpty(cartItems)
-                                              or session.paymentMethodId == null}">
+                        </div>
 
-                            注文を確定する
-
-                        </button>
-
-                    </div>
+                    </form>
 
                 </div>
 
@@ -191,4 +182,5 @@
     <div th:replace="~{fragment :: scripts}"></div>
 
 </body>
+
 </html>
