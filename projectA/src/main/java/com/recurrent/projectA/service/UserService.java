@@ -107,4 +107,50 @@ public class UserService {
 		// 登録後のユーザーDTOを返却
 		return registeredUserDto;
 	}
+	
+
+    /**
+     * 会員情報を更新する。
+     *
+     * @param userDto 修正された会員情報
+     * @param userId ログイン中のユーザーID
+     * @return 更新後のユーザー情報
+     */
+    @Transactional
+    public User updateUser(UserDto userDto, Integer userId) {
+
+        // 退会していないユーザーを取得
+        User user = userRepository
+                .findByUserIdAndIsDeletedFalse(userId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "会員情報が見つかりません。"));
+
+        // メールアドレスの入力チェック
+        if (userDto.getEmail() == null
+                || userDto.getEmail().isBlank()) {
+            throw new IllegalArgumentException(
+                    "メールアドレスを入力してください。");
+        }
+
+        // 他の会員とのメールアドレス重複チェック
+        if (userRepository.existsByEmailAndUserIdNot(
+                userDto.getEmail(), userId)) {
+            throw new IllegalArgumentException(
+                    "このメールアドレスは既に使用されています。");
+        }
+
+        // 会員情報を更新
+        user.setUserName(userDto.getUserName());
+        user.setEmail(userDto.getEmail());
+        user.setPhone(userDto.getPhone());
+        user.setPostalCode(userDto.getPostalCode());
+        user.setPrefecture(userDto.getPrefecture());
+        user.setCity(userDto.getCity());
+        user.setAddressLine(userDto.getAddressLine());
+
+        // DBに保存
+        return userRepository.save(user);
+    }
+
 }

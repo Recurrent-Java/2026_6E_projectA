@@ -35,6 +35,8 @@ public interface UserRepository extends JpaRepository<User, Integer> {
 	// 指定されたメールアドレスの退会していないユーザーを取得する
 	Optional<User> findByEmailAndIsDeletedFalse(String email);
 	
+	// 指定されたメールアドレスが、指定ユーザー以外に使用されているか確認する
+	boolean existsByEmailAndUserIdNot(String email, Integer userId);
 	/**
      * ユーザーを論理削除する。
      *

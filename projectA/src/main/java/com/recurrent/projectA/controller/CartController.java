@@ -62,6 +62,8 @@ public class CartController {
 
         return "cart"; // cart.html を表示
     }
+    
+    
 
     // 商品一覧から「カートに追加」を押したときの処理
     @PostMapping("/add")
