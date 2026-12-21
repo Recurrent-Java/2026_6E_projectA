@@ -39,6 +39,10 @@ public class UserController {
         this.allergenMasterRepository = allergenMasterRepository;
     }
 
+    // ========================================
+    // マイページ画面
+    // ========================================
+
     // マイページ
     @GetMapping("/myPage")
     public String myPage(
@@ -52,6 +56,10 @@ public class UserController {
 
         return "myPage";
     }
+
+    // ========================================
+    // 会員情報変更画面
+    // ========================================
 
     // 会員情報修正画面
     @GetMapping("/editInformation")
@@ -110,10 +118,56 @@ public class UserController {
         }
     }
 
+    // ========================================
     // パスワード変更画面
+    // ========================================
+    
+    // パスワード変更画面表示
     @GetMapping("/changePassword")
     public String changePassword() {
+
+        // パスワード変更画面を表示
         return "changePassword";
+    }
+
+    // パスワード変更・保存
+    @PostMapping("/changePassword")
+    public String updatePassword(
+            @AuthenticationPrincipal UserDetailsImpl userDetails,
+            @RequestParam("currentPassword") String currentPassword,
+            @RequestParam("newPassword") String newPassword,
+            @RequestParam("confirmPassword") String confirmPassword,
+            Model model,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+
+            // 新しいパスワードと確認用パスワードの一致確認
+            if (!newPassword.equals(confirmPassword)) {
+                throw new IllegalArgumentException(
+                        "新しいパスワードが一致していません。");
+            }
+
+            // パスワード変更処理
+            userService.changePassword(
+                    userDetails.getUserId(),
+                    currentPassword,
+                    newPassword);
+
+            // 更新成功メッセージ
+            redirectAttributes.addFlashAttribute(
+                    "successMessage",
+                    "パスワードを変更しました。");
+
+            return "redirect:/myPage";
+
+        } catch (IllegalArgumentException e) {
+
+            // エラーメッセージを画面に表示
+            model.addAttribute("errorMessage", e.getMessage());
+
+            return "changePassword";
+        }
     }
 
     // ========================================
@@ -130,13 +184,11 @@ public class UserController {
         Integer userId = userDetails.getUserId();
 
         // アレルゲン一覧を取得（99：アレルギーなしを除外）
-        List<AllergenMaster> allergenList =
-                allergenMasterRepository
-                        .findByAllergenIdNotOrderByAllergenIdAsc(99);
+        List<AllergenMaster> allergenList = allergenMasterRepository
+                .findByAllergenIdNotOrderByAllergenIdAsc(99);
 
         // 現在登録されているアレルゲンIDを取得
-        List<Integer> allergenIds =
-                allergyService.getAllergenIds(userId);
+        List<Integer> allergenIds = allergyService.getAllergenIds(userId);
 
         // 初期状態は未回答
         String allergyStatus = "unanswered";
@@ -169,8 +221,7 @@ public class UserController {
     public String updateAllergy(
             @AuthenticationPrincipal UserDetailsImpl userDetails,
             @RequestParam(name = "allergyStatus") String allergyStatus,
-            @RequestParam(name = "allergies", required = false)
-            List<Integer> allergenIds,
+            @RequestParam(name = "allergies", required = false) List<Integer> allergenIds,
             Model model,
             RedirectAttributes redirectAttributes) {
 
@@ -191,13 +242,11 @@ public class UserController {
         } catch (IllegalArgumentException e) {
 
             // エラー時にアレルゲン一覧を再取得
-            List<AllergenMaster> allergenList =
-                    allergenMasterRepository
-                            .findByAllergenIdNotOrderByAllergenIdAsc(99);
+            List<AllergenMaster> allergenList = allergenMasterRepository
+                    .findByAllergenIdNotOrderByAllergenIdAsc(99);
 
             // 入力した内容を画面に残す
-            List<Integer> selectedAllergenIds =
-                    allergenIds != null ? allergenIds : new ArrayList<>();
+            List<Integer> selectedAllergenIds = allergenIds != null ? allergenIds : new ArrayList<>();
 
             model.addAttribute("allergenList", allergenList);
             model.addAttribute("allergyStatus", allergyStatus);

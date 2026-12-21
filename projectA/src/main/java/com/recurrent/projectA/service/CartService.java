@@ -28,7 +28,6 @@ public class CartService {
     private final SoupRepository soupRepository;
     private final IngredientRepository ingredientRepository;
     private final IngredientUnitSettingRepository ingredientUnitSettingRepository;
-    // ★不足していた3つのRepositoryを追加
     private final UserAllergenRepository userAllergenRepository;
     private final SoupAllergenRepository soupAllergenRepository;
     private final IngredientAllergenRepository ingredientAllergenRepository;
