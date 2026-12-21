@@ -1,0 +1,230 @@
+@charset "UTF-8";
+
+/* 注文完了ページ全体 */
+.order-complete {
+    max-width: 1120px;
+    margin: 24px auto 40px;
+    padding: 45px 40px 30px;
+    background-color: #F8F1EB;
+    border: 1px solid #E5D9CE;
+    border-radius: 12px;
+    color: #333;
+    box-sizing: border-box;
+}
+
+
+/* 完了メッセージ */
+.complete-message {
+	text-align: center;
+	margin-bottom: 20px;
+}
+
+.complete-message h1 {
+	font-size: 28px;
+	color: #B4413D;
+	margin-bottom: 15px;
+}
+
+.complete-message p {
+	margin: 8px 0;
+	font-size: 16px;
+}
+
+/* 注文番号 */
+.order-number {
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+	max-width: 500px;
+	margin: 0 auto 24px;
+	padding: 10px 20px;
+	background-color: #FAEDE8;
+	border: 1px solid #D9AAA4;
+	border-radius: 8px;
+}
+
+.order-number-label {
+	font-weight: bold;
+	color: #B4413D;
+}
+
+.order-number-value {
+	font-size: 20px;
+	font-weight: bold;
+	color: #333;
+}
+
+.order-number p:first-child {
+	font-size: 14px;
+	margin-bottom: 5px;
+}
+
+.order-number p:last-child {
+	font-size: 24px;
+	font-weight: bold;
+	color: #B4413D;
+	margin: 0;
+}
+
+/* 注文情報カード：3列 */
+.order-info {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 24px;
+	align-items: stretch;
+}
+
+/* 各カード */
+.info-card {
+    background-color: #fff;
+    border: 1px solid #E5D9CE;
+    border-radius: 10px;
+    padding: 0 16px 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+/* 各カード見出し */
+.info-card h2 {
+    font-size: 18px;
+    color: #5B302A;
+    background-color: #F5E5D5;
+    margin: 0 -16px 16px;
+    padding: 10px 16px;
+    border-bottom: none;
+	text-align: center;
+
+}
+
+/* 料理ごとの情報 */
+.order-dish {
+	padding-bottom: 20px;
+	margin-bottom: 20px;
+	border-bottom: 1px solid #eee;
+}
+
+.order-dish:last-child {
+	border-bottom: none;
+	margin-bottom: 0;
+}
+
+/* 料理名 */
+.order-dish h3 {
+	font-size: 18px;
+	margin: 0 0 12px;
+}
+
+/* 料理の基本情報 */
+.order-dish>p {
+	font-size: 14px;
+	margin: 8px 0;
+}
+
+/* 具材一覧 */
+.ingredient-list {
+	background-color: #faf6f3;
+	border-radius: 8px;
+	padding: 12px 16px;
+	margin-top: 16px;
+}
+
+.ingredient-list p {
+	font-size: 14px;
+	font-weight: bold;
+	margin: 0 0 8px;
+}
+
+.ingredient-list ul {
+	padding-left: 20px;
+	margin: 0;
+}
+
+.ingredient-list li {
+	font-size: 14px;
+	margin: 5px 0;
+}
+
+/* 料理の小計 */
+.dish-price {
+	text-align: right;
+	font-weight: bold;
+	margin-top: 16px !important;
+}
+
+/* お届け先・お支払い情報 */
+.delivery-info p {
+	font-size: 14px;
+	line-height: 1.8;
+	margin: 12px 0;
+	overflow-wrap: anywhere;
+}
+
+/* 支払い情報 */
+.payment-info>p {
+	font-size: 15px;
+	margin: 12px 0;
+}
+
+/* 支払い合計 */
+.total-price {
+	margin-top: 30px;
+	padding: 20px 0;
+	border-top: 1px solid #ddd;
+	text-align: right;
+}
+
+.total-price p:first-child {
+	font-size: 14px;
+	margin-bottom: 8px;
+}
+
+.total-price p:last-child {
+	font-size: 24px;
+	color: #B4413D;
+	margin: 0;
+}
+
+.total-price strong {
+	font-size: 28px;
+}
+
+/* ホームへ戻る */
+.back-home {
+	text-align: center;
+	margin-top: 40px;
+}
+
+.back-home a {
+	display: inline-block;
+	background-color: #B4413D;
+	color: #fff;
+	text-decoration: none;
+	padding: 14px 40px;
+	border-radius: 30px;
+	font-size: 16px;
+	transition: background-color 0.3s;
+}
+
+.back-home a:hover {
+	background-color: #92332F;
+}
+
+/* タブレット・スマホ対応 */
+@media screen and (max-width: 900px) {
+	.order-info {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media screen and (max-width: 600px) {
+	.order-complete {
+		padding: 40px 16px;
+	}
+
+	.complete-message h1 {
+		font-size: 23px;
+	}
+
+	.info-card {
+		padding: 20px;
+	}
+}
