@@ -411,6 +411,66 @@ th {
 }
 
 /* ==========================
+   商品追加・商品編集画面
+========================== */
+
+/* 商品画像プレビュー */
+.productPage .productImagePreview {
+    display: block;
+    width: 180px;
+    height: auto;
+    max-height: 180px;
+    object-fit: contain;
+    object-position: left top;
+    margin: 0 0 10px;
+}
+
+/* 商品編集画面のカテゴリ */
+.productPage .formRow > div > select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #999999;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+/* 変更不可のカテゴリ */
+.productPage .productForm select:disabled {
+    background-color: #F5F5F5;
+    color: #666666;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+/* 商品削除ボタン */
+.productPage .deleteButton {
+    display: inline-block;
+    width: 150px;
+    padding: 10px 0;
+    background-color: white;
+    color: #AD3D38;
+    border: 1px solid #AD3D38;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 16px;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+/* 商品削除ボタンのホバー */
+.productPage .deleteButton:hover {
+    background-color: #FCE8E6;
+}
+
+/* 商品削除確認モーダルのボタン */
+.productPage .modalButtons .backButton,
+.productPage .modalButtons .actionButton {
+    width: 140px;
+    font-size: 14px;
+}
+
+/* ==========================
    管理者登録
 ========================== */
 
