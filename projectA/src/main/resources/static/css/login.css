@@ -264,3 +264,27 @@
         padding: 7px 12px;
     }
 }
+
+/* ==============================
+   ログインメッセージ
+============================== */
+
+/* ログインエラー・退会メッセージ */
+.login-error-message {
+    color: #c62828;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.6;
+    margin: 0 0 16px;
+}
+
+/* ログアウト完了メッセージ */
+.login-success-message {
+    color: #2e7d32;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.6;
+    margin: 0 0 16px;
+}
