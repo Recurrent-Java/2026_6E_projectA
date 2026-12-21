@@ -25,7 +25,9 @@
 		<p th:if="${message != null}" th:text="${message}" class="successMessage">
 		</p>
 
-		<form th:action="@{/admin/orderDetail}" th:object="${deliveryDto}" method="post">
+		<form th:action="@{/admin/orderDetail}" th:object="${deliveryDto}" method="post" th:with="currentStatus=${order != null and order.deliveryDto != null
+				? order.deliveryDto.deliveryStatusId
+				: null}">
 
 			<input type="hidden" th:field="*{orderId}">
 
@@ -139,8 +141,8 @@
 										<!-- 1杯の値段 -->
 										<span>
 											1杯の値段：
-											<span
-												th:text="|${#numbers.formatInteger(dish.totalPrice, 1, 'COMMA')}円|"></span>
+											<span th:text="|${#numbers.formatInteger(dish.totalPrice, 1, 'COMMA')}円|">
+											</span>
 										</span>
 
 										<!-- 数量 -->
@@ -152,8 +154,8 @@
 										<!-- 小計 -->
 										<span>
 											小計：
-											<span
-												th:text="|${#numbers.formatInteger(dish.subtotal, 1, 'COMMA')}円|"></span>
+											<span th:text="|${#numbers.formatInteger(dish.subtotal, 1, 'COMMA')}円|">
+											</span>
 										</span>
 
 									</div>
@@ -199,42 +201,101 @@
 					</td>
 				</tr>
 
+				<!-- 配達ステータス -->
 				<tr>
 
 					<th>配達ステータス</th>
 
 					<td>
 
-						<div class="statusBox" th:if="${order != null and order.deliveryDto != null}">
+						<div th:if="${currentStatus != null}">
 
-							<label>
-								<input type="radio" th:field="*{deliveryStatusId}" value="1">
-								準備中
-							</label>
+							<!-- 現在の配達ステータス -->
+							<div class="currentDeliveryStatus">
 
-							<label>
-								<input type="radio" th:field="*{deliveryStatusId}" value="2">
-								配達中
-							</label>
+								現在のステータス：
 
-							<label>
-								<input type="radio" th:field="*{deliveryStatusId}" value="3">
-								配達完了
-							</label>
+								<span th:text="${order.deliveryDto.deliveryStatusName}"
+									th:classappend="|deliveryStatus-${currentStatus}|">
+								</span>
 
-							<label>
-								<input type="radio" th:field="*{deliveryStatusId}" value="4">
-								キャンセル
-							</label>
+							</div>
+
+							<!-- 配達ステータス選択 -->
+							<div class="statusBox">
+
+								<!-- 準備中 -->
+								<label>
+									<input type="radio" th:field="*{deliveryStatusId}" value="1"
+										th:disabled="${currentStatus != 1}">
+									準備中
+								</label>
+
+								<!-- 配達中 -->
+								<label>
+									<input type="radio" th:field="*{deliveryStatusId}" value="2" th:disabled="${currentStatus != 1
+				                            and currentStatus != 2}">
+									配達中
+								</label>
+
+								<!-- 配達完了 -->
+								<label>
+									<input type="radio" th:field="*{deliveryStatusId}" value="3"
+										th:disabled="${currentStatus != 2}">
+									配達完了
+								</label>
+
+								<!-- キャンセル -->
+								<label>
+									<input type="radio" th:field="*{deliveryStatusId}" value="4" th:disabled="${currentStatus != 1
+				                            and currentStatus != 2}">
+									キャンセル
+								</label>
+
+							</div>
+
+							<!-- 配達完了時のメッセージ -->
+							<p th:if="${currentStatus == 3}">
+								配達完了後はステータスを変更できません。
+							</p>
+
+							<!-- キャンセル時のメッセージ -->
+							<p th:if="${currentStatus == 4}">
+								キャンセル後はステータスを変更できません。
+							</p>
 
 						</div>
 
-						<span th:if="${order == null or order.deliveryDto == null}">
+						<span th:if="${currentStatus == null}">
 							未設定
 						</span>
 
 					</td>
 
+				</tr>
+
+				<!-- 配達開始日時 -->
+				<tr>
+					<th>配達開始日時</th>
+					<td th:text="${order != null
+						and order.deliveryDto != null
+						and order.deliveryDto.departureAt != null
+						? #temporals.format(
+							order.deliveryDto.departureAt,
+							'yyyy/MM/dd HH:mm')
+						: '未開始'}"></td>
+				</tr>
+
+				<!-- 配達完了日時 -->
+				<tr>
+					<th>配達完了日時</th>
+					<td th:text="${order != null
+						and order.deliveryDto != null
+						and order.deliveryDto.completedAt != null
+						? #temporals.format(
+							order.deliveryDto.completedAt,
+							'yyyy/MM/dd HH:mm')
+						: '未完了'}"></td>
 				</tr>
 
 			</table>
@@ -243,7 +304,8 @@
 
 				<a th:href="@{/admin/orderList}" class="backButton">戻る</a>
 
-				<button type="submit" class="actionButton">
+				<!-- 変更可能なステータスが選択された場合のみ更新可能 -->
+				<button type="submit" id="deliveryStatusUpdateButton" class="actionButton" disabled>
 					更新
 				</button>
 
@@ -252,6 +314,44 @@
 		</form>
 
 	</main>
+
+	<script>
+
+		// 配達ステータスのラジオボタンを取得
+		const deliveryStatusRadios =
+			document.querySelectorAll(
+				'input[type="radio"][name="deliveryStatusId"]'
+			);
+
+		// 更新ボタンを取得
+		const updateButton =
+			document.getElementById("deliveryStatusUpdateButton");
+
+		// 更新ボタンの有効・無効を切り替える
+		function updateButtonState() {
+
+			// 選択中のラジオボタンを取得
+			const selectedStatus =
+				document.querySelector(
+					'input[type="radio"][name="deliveryStatusId"]:checked'
+				);
+
+			// 変更可能なステータスが選択されている場合のみ有効化
+			updateButton.disabled =
+				selectedStatus === null || selectedStatus.disabled;
+		}
+
+		// 配達ステータス変更時
+		deliveryStatusRadios.forEach(function (radio) {
+
+			radio.addEventListener("change", updateButtonState);
+
+		});
+
+		// 初期表示時の更新ボタンの状態を設定
+		updateButtonState();
+
+	</script>
 
 </body>
 
