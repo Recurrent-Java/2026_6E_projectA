@@ -4,22 +4,25 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
+
     <!-- 共通META -->
-    <div th:replace="~{fragment :: meta}"></div>
+    <th:block th:replace="~{fragment :: meta}"></th:block>
 
     <title>配送先｜いただき麻辣湯</title>
 
     <!-- 共通CSS -->
-    <div th:replace="~{fragment :: styles}"></div>
+    <th:block th:replace="~{fragment :: styles}"></th:block>
 
     <!-- ページ専用CSS -->
     <link rel="stylesheet" th:href="@{/css/shippingAddress.css}">
+
 </head>
 
 <body class="shippingAddress-body">
 
     <!-- ヘッダー -->
     <header class="site-header">
+
         <div class="container header-inner">
 
             <!-- ロゴ -->
@@ -43,7 +46,9 @@
                 </a>
 
             </div>
+
         </div>
+
     </header>
 
     <!-- メインコンテンツ -->
@@ -69,6 +74,7 @@
 
                     <!-- お名前 -->
                     <div class="shippingAddress-field">
+
                         <label for="name">
                             お名前
                             <span class="shippingAddress-required">
@@ -79,12 +85,15 @@
                         <input type="text"
                                id="name"
                                name="name"
+                               th:value="${shippingAddress.name}"
                                autocomplete="name"
                                required>
+
                     </div>
 
                     <!-- 電話番号 -->
                     <div class="shippingAddress-field">
+
                         <label for="phone">
                             電話番号
                             <span class="shippingAddress-required">
@@ -95,12 +104,15 @@
                         <input type="tel"
                                id="phone"
                                name="phone"
+                               th:value="${shippingAddress.phone}"
                                autocomplete="tel"
                                required>
+
                     </div>
 
                     <!-- 郵便番号 -->
                     <div class="shippingAddress-field">
+
                         <label for="postalCode">
                             郵便番号
                             <span class="shippingAddress-required">
@@ -111,13 +123,16 @@
                         <input type="text"
                                id="postalCode"
                                name="postalCode"
+                               th:value="${shippingAddress.postalCode}"
                                autocomplete="postal-code"
                                inputmode="numeric"
                                required>
+
                     </div>
 
                     <!-- 都道府県 -->
                     <div class="shippingAddress-field">
+
                         <label for="prefecture">
                             都道府県
                             <span class="shippingAddress-required">
@@ -128,12 +143,15 @@
                         <input type="text"
                                id="prefecture"
                                name="prefecture"
+                               th:value="${shippingAddress.prefecture}"
                                autocomplete="address-level1"
                                required>
+
                     </div>
 
                     <!-- 市区町村 -->
                     <div class="shippingAddress-field">
+
                         <label for="city">
                             市区町村
                             <span class="shippingAddress-required">
@@ -144,12 +162,15 @@
                         <input type="text"
                                id="city"
                                name="city"
+                               th:value="${shippingAddress.city}"
                                autocomplete="address-level2"
                                required>
+
                     </div>
 
                     <!-- 番地・建物名 -->
                     <div class="shippingAddress-field">
+
                         <label for="address">
                             番地・建物名
                             <span class="shippingAddress-required">
@@ -160,8 +181,10 @@
                         <input type="text"
                                id="address"
                                name="address"
+                               th:value="${shippingAddress.address}"
                                autocomplete="street-address"
                                required>
+
                     </div>
 
                 </div>
@@ -187,9 +210,11 @@
 
             <!-- まーたん -->
             <div class="shippingAddress-decoration">
+
                 <img th:src="@{/images/logo-mascot.png}"
                      class="shippingAddress-mascot"
                      alt="まーたん">
+
             </div>
 
         </div>
