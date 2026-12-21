@@ -16,15 +16,20 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.recurrent.projectA.dto.CartOrderDto;
 import com.recurrent.projectA.dto.OrderDto;
 import com.recurrent.projectA.security.UserDetailsImpl;
+import com.recurrent.projectA.service.CartService;
 import com.recurrent.projectA.service.OrderService;
 
 @Controller
 public class OrderController {
 
     private final OrderService orderService;
+    private final CartService cartService;
 
-    public OrderController(OrderService orderService) {
+    public OrderController(OrderService orderService,
+                           CartService cartService) {
+
         this.orderService = orderService;
+        this.cartService = cartService;
     }
 
     /**
@@ -193,16 +198,90 @@ public class OrderController {
                     "successMessage",
                     "ご注文が完了しました。");
 
-            // 注文完了画面ができるまでの仮の遷移先
             return "redirect:/orderHistory";
 
         } catch (IllegalArgumentException e) {
 
-            // 入力内容などに問題がある場合
+            e.printStackTrace();
+
             redirectAttributes.addFlashAttribute(
                     "errorMessage", e.getMessage());
 
             return "redirect:/orderConfirm";
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            throw e;
+        }
+    }
+
+    /**
+     * 再注文処理
+     * 過去の注文内容で既存カートを上書きする
+     */
+    @PostMapping("/order/reorder")
+    public String reorder(
+            @RequestParam("orderId") Integer orderId,
+            @AuthenticationPrincipal UserDetailsImpl userDetails,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+
+        // 未ログインの場合
+        if (userDetails == null) {
+            return "redirect:/login";
+        }
+
+        try {
+
+            // 過去の注文情報を取得
+            OrderDto order =
+                    orderService.findByOrderId(orderId);
+
+            // 注文が存在しない、または本人の注文でない場合
+            if (order == null
+                    || !userDetails.getUserId().equals(
+                            order.getUserId())) {
+
+                return "redirect:/orderHistory";
+            }
+
+            // 過去の注文内容でカートを上書き保存
+            List<CartOrderDto> cartItems =
+                    cartService.reorder(
+                            userDetails.getUserId(),
+                            order);
+
+            // セッションにも反映
+            session.setAttribute("cartItems", cartItems);
+
+            // 支払方法をリセット
+            session.removeAttribute("paymentMethodId");
+            session.removeAttribute("paymentMethodName");
+
+            // 成功メッセージ
+            redirectAttributes.addFlashAttribute(
+                    "successMessage",
+                    "過去の注文内容をカートに反映しました。");
+
+            // カート画面へ遷移
+            return "redirect:/cart";
+
+        } catch (IllegalArgumentException e) {
+
+            e.printStackTrace();
+
+            redirectAttributes.addFlashAttribute(
+                    "errorMessage", e.getMessage());
+
+            return "redirect:/orderDetail?orderId=" + orderId;
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            throw e;
         }
     }
 }

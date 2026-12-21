@@ -1,186 +1,235 @@
 @charset "UTF-8";
 
 .order-detail-page {
-	background-color: #FFFFFF;
-	padding: 20px 0 60px;
+    background-color: #FFFFFF;
+    padding: 20px 0 60px;
 }
 
 .order-detail-container {
-	width: 80%;
-	max-width: 1100px;
-	min-height: 420px;
-	margin: 0 auto;
-	padding: 30px 8%;
-	box-sizing: border-box;
-	background-color: #FAF5F1;
-	border-radius: 15px;
+    width: 80%;
+    max-width: 1100px;
+    min-height: 420px;
+    margin: 0 auto;
+    padding: 30px 8%;
+    box-sizing: border-box;
+    background-color: #FAF5F1;
+    border-radius: 15px;
 }
 
 .order-detail-title {
-	margin: 0 0 28px;
-	color: #5B1714;
-	font-size: 20px;
-	font-weight: bold;
+    margin: 0 0 28px;
+    color: #5B1714;
+    font-size: 20px;
+    font-weight: bold;
 }
 
 /* 注文カード */
 
 .order-detail-card {
-	display: grid;
-	grid-template-columns: 22% minmax(0, 1fr);
-	width: 80%;
-	margin: 0 auto;
-	padding-bottom: 15px;
-	background-color: #FFFFFF;
-	border: 1px solid #E5D9D0;
-	border-radius: 8px;
-	overflow: hidden;
-	box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 22% minmax(0, 1fr);
+    width: 80%;
+    margin: 0 auto;
+    padding-bottom: 15px;
+    background-color: #FFFFFF;
+    border: 1px solid #E5D9D0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-sizing: border-box;
 }
 
 /* 見出し */
 
 .order-detail-heading {
-	display: grid;
-	grid-column: 1 / -1;
-	grid-template-columns: 22% 1fr 15%;
-	align-items: center;
-	min-height: 32px;
-	background-color: #F0F0F0;
-	border-bottom: 1px solid #E5D9D0;
-	color: #3F1715;
-	font-size: 14px;
-	font-weight: bold;
-	text-align: center;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 22% 1fr 15%;
+    align-items: center;
+    min-height: 32px;
+    background-color: #F0F0F0;
+    border-bottom: 1px solid #E5D9D0;
+    color: #3F1715;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
 }
 
 /* 注文日 */
 
 .order-detail-date {
-	grid-column: 1;
-	grid-row: 2;
-	margin: 25px 20px;
-	color: #5B1714;
-	font-size: 12px;
-	text-align: center;
-
+    grid-column: 1;
+    grid-row: 2;
+    margin: 25px 20px;
+    color: #5B1714;
+    font-size: 12px;
+    text-align: center;
 }
 
 /* 注文内容 */
 
 .order-detail-content {
-	grid-column: 2;
-	min-width: 0;
-	margin: 15px 20px 0 0;
-	color: #5B1714;
-	font-size: 12px;
+    grid-column: 2;
+    min-width: 0;
+    margin: 15px 20px 0 0;
+    color: #5B1714;
+    font-size: 12px;
 }
 
 .order-detail-dish {
-	margin-bottom: 10px;
+    margin-bottom: 10px;
 }
 
 /* スープ名 */
 
 .order-detail-soup {
-	padding: 8px 0;
-	border-bottom: 1px dotted #A98C85;
-	font-weight: bold;
+    padding: 8px 0;
+    border-bottom: 1px dotted #A98C85;
+    font-weight: bold;
 }
 
 /* 具材名と価格 */
 
 .order-detail-ingredients {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) 15%;
-	align-items: center;
-	border-bottom: 1px dotted #A98C85;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15%;
+    align-items: center;
+    border-bottom: 1px dotted #A98C85;
 }
 
 .order-detail-ingredient-name {
-	padding: 7px 35px;
-	font-weight: bold;
+    padding: 7px 35px;
+    font-weight: bold;
 }
 
 .order-detail-ingredient-price {
-	padding: 7px 20px 7px 0;
-	text-align: right;
-	white-space: nowrap;
+    padding: 7px 20px 7px 0;
+    text-align: right;
+    white-space: nowrap;
 }
 
 /* 合計 */
 
 .order-detail-total {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) 15%;
-	align-items: center;
-	margin-top: 10px;
-	text-align: right;
-	padding-right: 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15%;
+    align-items: center;
+    margin-top: 10px;
+    text-align: right;
+    padding-right: 20px;
 }
 
-/* ボタン */
+/* ボタン配置 */
 
 .order-detail-actions {
-	grid-column: 1 / -1;
-	display: flex;
-	justify-content: center;
-	margin-top: 15px;
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 0 10px;
 }
 
+.order-detail-actions form {
+    margin: 0;
+}
+
+/* ボタン共通 */
+
+.order-detail-back-button,
+.order-detail-reorder-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 140px;
+    min-height: 36px;
+    padding: 0 10px;
+    border: 1px solid #5B1714;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* 戻るボタン */
+
 .order-detail-back-button {
-	display: inline-flex;
-	justify-content: center;
-	align-items: center;
-	width: 140px;
-	min-height: 36px;
-	border: 1px solid #5B1714;
-	border-radius: 8px;
-	background-color: #FFFFFF;
-	color: #5B1714;
-	font-size: 12px;
-	font-weight: bold;
-	text-decoration: none;
-	box-sizing: border-box;
+    background-color: #FFFFFF;
+    color: #5B1714;
 }
 
 .order-detail-back-button:hover {
-	background-color: #F7EDEA;
+    background-color: #F7EDEA;
+}
+
+/* 再注文ボタン */
+
+.order-detail-reorder-button {
+    background-color: #801710;
+    color: #FFFFFF;
+}
+
+.order-detail-reorder-button:hover {
+    background-color: #5B1714;
+}
+
+/* エラーメッセージ */
+
+.order-detail-error {
+    margin: 0 0 20px;
+    color: #B00020;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
 }
 
 /* スマートフォン対応 */
 
 @media screen and (max-width: 768px) {
 
-	.order-detail-container {
-		width: 94%;
-		padding: 25px 4%;
-	}
+    .order-detail-container {
+        width: 94%;
+        padding: 25px 4%;
+    }
 
-	.order-detail-card {
-		width: 100%;
-		grid-template-columns: 65px minmax(0, 1fr);
-	}
+    .order-detail-card {
+        width: 100%;
+        grid-template-columns: 65px minmax(0, 1fr);
+    }
 
-	.order-detail-heading {
-		grid-template-columns: 65px minmax(0, 1fr) 60px;
-	}
+    .order-detail-heading {
+        grid-template-columns: 65px minmax(0, 1fr) 60px;
+    }
 
-	.order-detail-date {
-		margin: 25px 8px;
-	}
+    .order-detail-date {
+        margin: 25px 8px;
+    }
 
-	.order-detail-content {
-		margin-right: 8px;
-	}
+    .order-detail-content {
+        margin-right: 8px;
+    }
 
-	.order-detail-ingredient-name {
-		padding-left: 10px;
-		padding-right: 5px;
-	}
+    .order-detail-ingredient-name {
+        padding-left: 10px;
+        padding-right: 5px;
+    }
 
-	.order-detail-ingredients,
-	.order-detail-total {
-		grid-template-columns: minmax(0, 1fr) 60px;
-	}
+    .order-detail-ingredients,
+    .order-detail-total {
+        grid-template-columns: minmax(0, 1fr) 60px;
+    }
+
+    .order-detail-actions {
+        gap: 10px;
+    }
+
+    .order-detail-back-button,
+    .order-detail-reorder-button {
+        width: 120px;
+    }
 }

@@ -44,6 +44,7 @@ public class OrderService {
     private final DeliveryRepository deliveryRepository;
     private final OrderStatusMasterRepository orderStatusMasterRepository;
     private final DeliveryStatusMasterRepository deliveryStatusMasterRepository;
+    private final CartService cartService;
 
     @PersistenceContext
     private EntityManager entityManager;
@@ -57,7 +58,8 @@ public class OrderService {
             OrderDishIngredientRepository orderDishIngredientRepository,
             DeliveryRepository deliveryRepository,
             DeliveryStatusMasterRepository deliveryStatusMasterRepository,
-            OrderStatusMasterRepository orderStatusMasterRepository) {
+            OrderStatusMasterRepository orderStatusMasterRepository,
+            CartService cartService) {
 
         this.orderRepository = orderRepository;
         this.orderDishRepository = orderDishRepository;
@@ -65,8 +67,8 @@ public class OrderService {
         this.deliveryRepository = deliveryRepository;
         this.deliveryStatusMasterRepository = deliveryStatusMasterRepository;
         this.orderStatusMasterRepository = orderStatusMasterRepository;
+        this.cartService = cartService;
     }
-
     /**
      * すべての注文情報をDTO化して取得
      */
@@ -541,8 +543,11 @@ public class OrderService {
         delivery.setAddressLine(
                 shippingAddress.get("address"));
 
-        // deliveriesテーブルに保存
+     // deliveriesテーブルに保存
         deliveryRepository.save(delivery);
+
+        // 注文確定後にDBのカート内容を削除
+        cartService.clearCart(userId);
 
         // 保存した注文IDを返す
         return order.getOrderId();

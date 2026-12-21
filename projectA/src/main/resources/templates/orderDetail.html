@@ -81,13 +81,29 @@
 
 			    </div>
 
-			    <!-- ボタン -->
-			    <div class="order-detail-actions">
-			        <a th:href="@{/orderHistory}"
-			           class="order-detail-back-button">
-			            戻る
-			        </a>
-			    </div>
+				<!-- ボタン -->
+				<div class="order-detail-actions">
+
+				    <a th:href="@{/orderHistory}"
+				       class="order-detail-back-button">
+				        戻る
+				    </a>
+
+				    <form th:action="@{/order/reorder}" method="post">
+
+				        <input type="hidden"
+				               name="orderId"
+				               th:value="${order.orderId}">
+
+				        <button type="submit"
+				                class="order-detail-reorder-button"
+				                onclick="return confirm('現在のカート内容を上書きします。よろしいですか？');">
+				            再注文する
+				        </button>
+
+				    </form>
+
+				</div>
 
 			</div>
         </div>
