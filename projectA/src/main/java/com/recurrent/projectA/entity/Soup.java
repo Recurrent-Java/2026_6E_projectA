@@ -53,4 +53,12 @@ public class Soup {
 	// 更新日時
 	@Column(name = "updated_at", insertable = false, updatable = false)
 	private LocalDateTime updatedAt;
+	
+	// 削除フラグ
+	@Column(name = "is_deleted", nullable = false)
+	private Boolean isDeleted = false;
+
+	// 削除日時
+	@Column(name = "deleted_at")
+	private LocalDateTime deletedAt;
 }
