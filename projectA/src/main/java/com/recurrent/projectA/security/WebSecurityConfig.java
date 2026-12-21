@@ -104,8 +104,21 @@ public class WebSecurityConfig {
 						.loginProcessingUrl("/admin/login")
 						// ログイン成功時のリダイレクト先URL
 						.defaultSuccessUrl("/admin/home", true)
-						// ログイン失敗時のリダイレクト先URL
-						.failureUrl("/admin/login?error")
+						// ログイン失敗時の処理
+						.failureHandler((request, response, exception) -> {
+
+							// 入力されたメールアドレスを取得
+							String email = request.getParameter("email");
+
+							// メールアドレスをセッションに一時保存
+							request.getSession().setAttribute(
+									"adminLoginEmail",
+									email);
+
+							// ログイン画面へリダイレクト
+							response.sendRedirect(
+									request.getContextPath() + "/admin/login?error");
+						})
 						// メールアドレスのname属性
 						.usernameParameter("email")
 						// パスワードのname属性

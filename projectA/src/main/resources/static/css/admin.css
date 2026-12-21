@@ -416,58 +416,58 @@ th {
 
 /* 商品画像プレビュー */
 .productPage .productImagePreview {
-    display: block;
-    width: 180px;
-    height: auto;
-    max-height: 180px;
-    object-fit: contain;
-    object-position: left top;
-    margin: 0 0 10px;
+	display: block;
+	width: 180px;
+	height: auto;
+	max-height: 180px;
+	object-fit: contain;
+	object-position: left top;
+	margin: 0 0 10px;
 }
 
 /* 商品編集画面のカテゴリ */
-.productPage .formRow > div > select {
-    width: 100%;
-    padding: 8px 12px;
-    border: 1px solid #999999;
-    border-radius: 5px;
-    box-sizing: border-box;
-    font-size: 16px;
+.productPage .formRow>div>select {
+	width: 100%;
+	padding: 8px 12px;
+	border: 1px solid #999999;
+	border-radius: 5px;
+	box-sizing: border-box;
+	font-size: 16px;
 }
 
 /* 変更不可のカテゴリ */
 .productPage .productForm select:disabled {
-    background-color: #F5F5F5;
-    color: #666666;
-    cursor: not-allowed;
-    opacity: 1;
+	background-color: #F5F5F5;
+	color: #666666;
+	cursor: not-allowed;
+	opacity: 1;
 }
 
 /* 商品削除ボタン */
 .productPage .deleteButton {
-    display: inline-block;
-    width: 150px;
-    padding: 10px 0;
-    background-color: white;
-    color: #AD3D38;
-    border: 1px solid #AD3D38;
-    border-radius: 5px;
-    text-align: center;
-    font-size: 16px;
-    box-sizing: border-box;
-    cursor: pointer;
+	display: inline-block;
+	width: 150px;
+	padding: 10px 0;
+	background-color: white;
+	color: #AD3D38;
+	border: 1px solid #AD3D38;
+	border-radius: 5px;
+	text-align: center;
+	font-size: 16px;
+	box-sizing: border-box;
+	cursor: pointer;
 }
 
 /* 商品削除ボタンのホバー */
 .productPage .deleteButton:hover {
-    background-color: #FCE8E6;
+	background-color: #FCE8E6;
 }
 
 /* 商品削除確認モーダルのボタン */
 .productPage .modalButtons .backButton,
 .productPage .modalButtons .actionButton {
-    width: 140px;
-    font-size: 14px;
+	width: 140px;
+	font-size: 14px;
 }
 
 /* ==========================
@@ -707,36 +707,50 @@ dialog p {
 
 /* 配達ステータスを横並びにする */
 .orderPage .statusBox {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 20px;
 }
 
 /* ラジオボタンと文字を横並びにする */
 .orderPage .statusBox label {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin: 0;
-    white-space: nowrap;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	white-space: nowrap;
 }
 
 /* ラジオボタンの余白を調整 */
 .orderPage .statusBox input[type="radio"] {
-    margin: 0;
+	margin: 0;
 }
 
 /* 選択できないステータスの文字色 */
 .orderPage .statusBox label:has(input:disabled) {
-    color: #999;
-    cursor: not-allowed;
+	color: #999;
+	cursor: not-allowed;
 }
 
 /* 現在の配達ステータス */
 .orderPage .currentDeliveryStatus {
-    margin-bottom: 12px;
-    font-weight: bold;
-    text-align: center;
+	margin-bottom: 12px;
+	font-weight: bold;
+	text-align: center;
+}
+
+/* ==========================
+   管理者ログイン：メッセージ表示
+========================== */
+
+/* ログイン画面のメッセージ */
+.loginPage .loginMessage {
+	width: 600px;
+	max-width: calc(100% - 40px);
+	margin: 20px auto 25px;
+	text-align: center;
+	font-size: 16px;
+	line-height: 1.5;
 }
