@@ -403,7 +403,7 @@ public class CartService {
             throw new IllegalArgumentException("注文情報が見つかりません。");
         }
 
-        List<CartOrderDto> cartItems = new ArrayList<>();
+        List<CartOrderDto> cartItems = getCart(userId);
 
         // 注文料理ごとにカート情報を作成
         for (OrderDishDto dish : order.getOrderDishDtos()) {
