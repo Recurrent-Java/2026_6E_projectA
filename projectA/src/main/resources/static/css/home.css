@@ -1,0 +1,34 @@
+/* スライダーの外枠（1枚分だけ表示して他は隠す） */
+		.main-swiper {
+			width: 100%;
+			overflow: hidden;
+			position: relative;
+		}
+
+		/* 画像を横一列に並べる */
+		.swiper-wrapper {
+			display: flex !important;
+			flex-direction: row !important;
+			width: 100%;
+			transition: transform 0.6s ease-in-out;
+			cursor: grab;
+		}
+
+		.swiper-wrapper:active {
+			cursor: grabbing;
+		}
+
+		/* 各スライドを画面幅100%に固定 */
+		.swiper-slide {
+			flex: 0 0 100% !important;
+			width: 100% !important;
+			max-width: 100% !important;
+		}
+
+		.main-visual-img {
+			width: 100%;
+			height: auto;
+			display: block;
+			user-select: none;
+			-webkit-user-drag: none;
+		}
