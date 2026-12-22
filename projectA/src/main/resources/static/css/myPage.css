@@ -129,8 +129,11 @@
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+	justify-content: center;
+	align-items: center;
     margin-top: 52px;
 }
+
 
 .edit-button {
     display: inline-flex;
