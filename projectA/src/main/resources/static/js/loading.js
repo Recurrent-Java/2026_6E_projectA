@@ -3,11 +3,11 @@ const loadingScreen = document.getElementById("loading");
 // ローディング画面を表示
 loadingScreen?.classList.remove("hidden");
 
-// 読み込み完了から0.8秒後に非表示
+// 読み込み完了から0.01秒後に非表示
 function hideLoading() {
     setTimeout(() => {
         loadingScreen?.classList.add("hidden");
-    }, 800);
+    }, 10);
 }
 
 if (document.readyState === "complete") {
@@ -24,6 +24,4 @@ window.addEventListener("pageshow", (event) => {
 });
 
 // 読み込みが長引いた場合の対策
-setTimeout(() => {
-    loadingScreen?.classList.add("hidden");
-}, 10000);
+setTimeout(hideLoading, 10000);
