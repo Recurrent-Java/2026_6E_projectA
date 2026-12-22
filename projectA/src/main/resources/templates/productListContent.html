@@ -70,7 +70,7 @@
 				<!-- なし -->
 				<label class="spice-option">
 					<input type="radio" name="spicyLevel" value="0"
-						th:checked="${presetSpicyLevel == null or presetSpicyLevel == 0}"
+						th:checked="${(presetSpicyLevel == null ? 0 : presetSpicyLevel) == 0}"
 						sec:authorize="isAuthenticated()">
 
 					<span class="spice-icons"></span>
@@ -80,7 +80,7 @@
 				<!-- ちょい辛 -->
 				<label class="spice-option">
 					<input type="radio" name="spicyLevel" value="1"
-						th:checked="${presetSpicyLevel == null or presetSpicyLevel == 0}"
+						th:checked="${(presetSpicyLevel == null ? 0 : presetSpicyLevel) == 1}"
 						sec:authorize="isAuthenticated()">
 
 					<span class="spice-icons">
@@ -92,7 +92,7 @@
 				<!-- 小辛 -->
 				<label class="spice-option">
 					<input type="radio" name="spicyLevel" value="2"
-						th:checked="${presetSpicyLevel == null or presetSpicyLevel == 0}"
+						th:checked="${(presetSpicyLevel == null ? 0 : presetSpicyLevel) == 2}"
 						sec:authorize="isAuthenticated()">
 
 					<span class="spice-icons">
@@ -105,7 +105,8 @@
 				<!-- 中辛 -->
 				<label class="spice-option">
 					<input type="radio" name="spicyLevel" value="3"
-						th:checked="${presetSpicyLevel == null or presetSpicyLevel == 0}"
+						th:checked="${(presetSpicyLevel == null ? 0 : presetSpicyLevel) == 3}"
+						
 						sec:authorize="isAuthenticated()">
 
 					<span class="spice-icons">
@@ -119,7 +120,7 @@
 				<!-- 大辛 -->
 				<label class="spice-option">
 					<input type="radio" name="spicyLevel" value="4"
-						th:checked="${presetSpicyLevel == null or presetSpicyLevel == 0}"
+						th:checked="${(presetSpicyLevel == null ? 0 : presetSpicyLevel) == 4}"
 						sec:authorize="isAuthenticated()">
 
 					<span class="spice-icons">
@@ -134,7 +135,7 @@
 				<!-- 激辛 -->
 				<label class="spice-option">
 					<input type="radio" name="spicyLevel" value="5"
-						th:checked="${presetSpicyLevel == null or presetSpicyLevel == 0}"
+						th:checked="${(presetSpicyLevel == null ? 0 : presetSpicyLevel) == 5}"
 						sec:authorize="isAuthenticated()">
 
 					<span class="spice-icons">
