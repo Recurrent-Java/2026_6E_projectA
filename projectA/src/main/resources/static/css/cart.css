@@ -46,7 +46,7 @@
 .cart-content {
     background-color: #FFFFFF;
     border-radius: 16px;
-    min-height: 780px;
+    min-height: auto;
     padding: 30px 35px;
 }
 

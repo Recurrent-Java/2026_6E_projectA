@@ -132,17 +132,7 @@
                     </div>
 
                     <!-- ご注文時の注意事項 -->
-                    <div class="confirm-notice">
-
-                        <p class="confirm-notice-title">
-                            ★ご注文時の注意事項
-                        </p>
-
-                        <p>
-                            注文確定後のキャンセルはできませんので、ご注意ください。
-                        </p>
-
-                    </div>
+					<div th:replace="~{fragment :: orderNotice}"></div>
 
                     <!-- 注文確定フォーム -->
                     <form th:action="@{/order/confirm}" method="post">

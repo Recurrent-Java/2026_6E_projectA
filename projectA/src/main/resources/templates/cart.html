@@ -175,16 +175,8 @@
 
 					</div>
 
-					<!-- 注意事項：常に表示 -->
-					<div class="cart-notice">
-
-						<strong>★ご注文時の注意事項</strong>
-
-						<p>
-							注文確定後のキャンセルはできませんので、ご注意ください。
-						</p>
-
-					</div>
+					<!-- ご注文時の注意事項 -->
+					<div th:replace="~{fragment :: orderNotice}"></div>
 
 				</div>
 
