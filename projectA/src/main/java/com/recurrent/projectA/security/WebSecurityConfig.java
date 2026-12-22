@@ -5,6 +5,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.authorization.AuthorizationDecision;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -14,6 +15,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import com.recurrent.projectA.repository.UserRepository;
+import com.recurrent.projectA.security.admin.AdminDetailsImpl;
 import com.recurrent.projectA.security.admin.AdminDetailsServiceImpl;
 
 /**
@@ -78,23 +80,21 @@ public class WebSecurityConfig {
 				.authorizeHttpRequests(
 						(requests) -> requests
 
-								// // ログイン画面は全員アクセス可能
-								// .requestMatchers(
-								// 		"/admin/login"
-								// ).permitAll()
+								// ログイン画面は全員アクセス可能
+								.requestMatchers(
+										"/admin/login")
+								.permitAll()
 
-								// // 上記以外は管理者のみアクセス可能
-								// .anyRequest().access(
-								// 		(authentication, context) ->
-								// 				new AuthorizationDecision(
-								// 						authentication.get().isAuthenticated()
-								// 						&& authentication.get().getPrincipal()
-								// 								instanceof AdminDetailsImpl
-								// 				)
-								// )
+								// 上記以外は管理者のみアクセス可能
+								.anyRequest().access(
+										(authentication, context) -> new AuthorizationDecision(
+												authentication.get().isAuthenticated()
+														&& authentication.get()
+																.getPrincipal() instanceof AdminDetailsImpl))
 
-								// 開発中のみすべてのアクセスを許可（ローカル・テストデータ限定）
-								.anyRequest().permitAll())
+				// 開発中のみすべてのアクセスを許可
+				// .anyRequest().permitAll()
+				)
 
 				// ログインに関する設定
 				.formLogin((form) -> form
@@ -169,39 +169,37 @@ public class WebSecurityConfig {
 				.authorizeHttpRequests(
 						(requests) -> requests
 
-								// // 静的ファイルへのアクセスを許可
-								// .requestMatchers(
-								// 		"/css/**",
-								// 		"/images/**",
-								// 		"/js/**"
-								// ).permitAll()
+								// 静的ファイルへのアクセスを許可
+								.requestMatchers(
+										"/css/**",
+										"/images/**",
+										"/js/**")
+								.permitAll()
 
-								// // 未ログインでもアクセス可能なURL
-								// .requestMatchers(
-								// 		"/",
-								// 		"/home",
-								// 		"/login",
-								// 		"/userRegister",
-								// 		"/error",
-								// 		"/products",
-								// 		"/aboutAllergy",
-								// 		"/guide",
-								// 		"/contact",
-								// 		"/notation"
-								// ).permitAll()
+								// 未ログインでもアクセス可能なURL
+								.requestMatchers(
+										"/",
+										"/home",
+										"/login",
+										"/userRegister",
+										"/error",
+										"/products",
+										"/aboutAllergy",
+										"/guide",
+										"/contact",
+										"/notation")
+								.permitAll()
 
-								// // 上記以外はユーザーのみアクセス可能
-								// .anyRequest().access(
-								// 		(authentication, context) ->
-								// 				new AuthorizationDecision(
-								// 						authentication.get().isAuthenticated()
-								// 						&& authentication.get().getPrincipal()
-								// 								instanceof UserDetailsImpl
-								// 				)
-								// )
+								// 上記以外はユーザーのみアクセス可能
+								.anyRequest().access(
+										(authentication, context) -> new AuthorizationDecision(
+												authentication.get().isAuthenticated()
+														&& authentication.get()
+																.getPrincipal() instanceof UserDetailsImpl))
 
-								// 開発中のみすべてのアクセスを許可（ローカル・テストデータ限定）
-								.anyRequest().permitAll())
+				// 開発中のみすべてのアクセスを許可
+				// .anyRequest().permitAll()
+				)
 
 				// ログインに関する設定
 				.formLogin((form) -> form
