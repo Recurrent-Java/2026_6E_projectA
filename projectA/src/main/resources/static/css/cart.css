@@ -443,6 +443,87 @@
     .cart-confirm-button {
         width: 100%;
     }
-	
-	
-}
+	}
+	/* =================================
+	   アレルギー確認モーダル
+	================================= */
+
+	/* アレルギー食材一覧 */
+	.allergy-match-list {
+	    display: inline-block;
+	    text-align: left;
+	    margin-bottom: 30px;
+	    color: #351313;
+	    font-weight: bold;
+	}
+
+	.allergy-match-item {
+	    margin-bottom: 15px;
+	}
+
+	/* 該当するアレルギー成分 */
+	.allergy-match-name {
+	    color: #B00020;
+	    font-weight: bold;
+	}
+
+	/* ボタンエリア */
+	.allergy-modal-actions {
+	    display: flex;
+	    justify-content: center;
+	    gap: 20px;
+	    margin-top: 10px;
+	}
+
+	/* 共通ボタン */
+	.allergy-modal-button {
+	    display: inline-flex;
+	    justify-content: center;
+	    align-items: center;
+	    width: 240px;
+	    min-height: 48px;
+	    padding: 10px 20px;
+	    border: 1px solid #570B08;
+	    border-radius: 10px;
+	    font-size: 16px;
+	    font-weight: bold;
+	    text-decoration: none;
+	    cursor: pointer;
+	    transition: background-color 0.2s;
+	}
+
+	/* 注文内容を変更する */
+	.allergy-modal-back {
+	    background-color: #FFFFFF;
+	    color: #570B08;
+	}
+
+	.allergy-modal-back:hover {
+	    background-color: #FAF5F0;
+	    color: #570B08;
+	}
+
+	/* 確定する */
+	.allergy-modal-confirm {
+	    background-color: #570B08;
+	    color: #FFFFFF;
+	}
+
+	.allergy-modal-confirm:hover {
+	    background-color: #B4413D;
+	    color: #FFFFFF;
+	}
+
+	/* スマートフォン */
+	@media screen and (max-width: 767px) {
+	    .allergy-modal-actions {
+	        flex-direction: column;
+	        align-items: center;
+	        gap: 12px;
+	    }
+
+	    .allergy-modal-button {
+	        width: 100%;
+	        max-width: 280px;
+	    }
+	}

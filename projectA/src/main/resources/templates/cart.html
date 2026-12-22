@@ -223,27 +223,33 @@
 							</h4>
 
 							<!-- 一致した料理と食材のリスト -->
-							<div class="d-inline-block text-start mb-4" style="color: #351313; font-weight: bold;">
-								<div th:each="dish : ${allergyCheck.matchedDishes}" class="mb-3">
-									<div th:text="${dish.dishTitle}">麻辣スープ（小辛）</div>
-									<ul class="list-unstyled ps-2 mb-0">
-										<li th:each="item : ${dish.matchedItems}">
-											・<span th:text="${item}">豚肉</span>
-										</li>
-									</ul>
-								</div>
+							<div class="allergy-match-list">
+							    <div th:each="dish : ${allergyCheck.matchedDishes}"
+							         class="allergy-match-item">
+
+							        <div th:text="${dish.dishTitle}"></div>
+
+							        <ul class="list-unstyled mb-0">
+							            <li th:each="item : ${dish.matchedItems}">
+							                ・<span class="allergy-match-name"
+							                       th:text="${item}">豚肉</span>
+							            </li>
+							        </ul>
+							    </div>
 							</div>
 
 							<!-- ボタンエリア -->
-							<div class="d-flex justify-content-center gap-4 mt-2">
-								<button type="button" class="btn btn-outline-custom px-4 py-2"
-									style="min-width: 220px; border-radius: 10px;" data-bs-dismiss="modal">
-									注文内容を変更する
-								</button>
-								<a th:href="@{/order/confirm}" class="btn btn-custom px-4 py-2"
-									style="min-width: 220px; border-radius: 10px;">
-									確定する
-								</a>
+							<div class="allergy-modal-actions">
+							    <button type="button"
+							            class="allergy-modal-button allergy-modal-back"
+							            data-bs-dismiss="modal">
+							        注文内容を変更する
+							    </button>
+
+							    <a th:href="@{/order/confirm}"
+							       class="allergy-modal-button allergy-modal-confirm">
+							        確定する
+							    </a>
 							</div>
 
 						</div>
