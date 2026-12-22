@@ -100,11 +100,15 @@
     white-space: nowrap;
 }
 
-/* カシューナッツの文字サイズ */
-.allergyRegistration-item:has(input[value="cashew"]) span {
-    font-size: 11px;
+/* カシューナッツの表示調整 */
+
+.allergyRegistration-item:has(input[value="9"]) {
+    gap: 5px;
 }
 
+.allergyRegistration-item:has(input[value="9"]) span {
+    font-size: 11px;
+}
 
 
 /* ========================================
@@ -205,3 +209,8 @@
     background-color: #E5E5E5;
 }
 
+
+/* えびの画像サイズ調整 */
+.allergyRegistration-item img[src$="/allergy-shrimp.png"] {
+    transform: scale(0.8);
+}

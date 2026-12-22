@@ -100,8 +100,12 @@
     white-space: nowrap;
 }
 
-/* カシューナッツの文字サイズ */
-.changeAllergy-item:has(input[value="cashew"]) span {
+/* カシューナッツの表示調整 */
+.changeAllergy-item:has(input[value="9"]) {
+    gap: 5px;
+}
+
+.changeAllergy-item:has(input[value="9"]) span {
     font-size: 11px;
 }
 
