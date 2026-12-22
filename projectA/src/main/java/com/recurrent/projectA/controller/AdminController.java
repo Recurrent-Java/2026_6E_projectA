@@ -1,5 +1,8 @@
 package com.recurrent.projectA.controller;
 
+import java.util.Comparator;
+import java.util.List;
+
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Controller;
@@ -389,10 +392,13 @@ public class AdminController {
 	// 注文一覧画面
 	@GetMapping("/orderList")
 	public String orderList(Model model) {
+		
+		List<OrderDto> orderList = orderService.findAll();
+		orderList.sort(Comparator.comparing(OrderDto::getOrderId).reversed());
 
 		model.addAttribute(
 				"orderList",
-				orderService.findAll());
+				orderList);
 
 		return "admin/orderList";
 	}
