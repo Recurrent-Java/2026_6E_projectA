@@ -438,7 +438,7 @@
   --bs-btn-disabled-color: #891c17;
   --bs-btn-disabled-bg: transparent;
   --bs-btn-disabled-border-color: #891c17;
-  --bs-gradient: none;
+  --bs-gradient: none;}
 /* ==============================
    スマートフォン対応
 ============================== */
@@ -491,4 +491,17 @@
         gap: 10px;
     }
 
+}
+
+/* 未ログイン時の注意書き */
+.product-login-notice {
+    margin: 0 0 20px;
+    padding: 15px 20px;
+    background-color: #FFF5F2;
+    border: 1px solid #C66B5D;
+    border-radius: 5px;
+    color: #801B13;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
 }
