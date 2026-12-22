@@ -13,33 +13,36 @@ import lombok.Setter;
 @Setter
 public class ProductListDto {
 
-    // 商品ID
-    private Integer productId;
+	// 商品ID
+	private Integer productId;
 
-    // 商品種別（1：スープ、3：食材）
-    private Integer category;
+	// 商品種別（1：スープ、3：食材）
+	private Integer category;
 
-    // 食材カテゴリID（スープの場合はnull）
-    private Integer ingredientCategoryId;
+	// 食材カテゴリID（スープの場合はnull）
+	private Integer ingredientCategoryId;
 
-    // 商品名
-    private String name;
+	// 商品名
+	private String name;
 
-    // 価格
-    private Integer price;
+	// 価格
+	private Integer price;
 
-    // 在庫数
-    private Integer stock;
+	// 在庫数
+	private Integer stock;
 
-    // 商品画像ファイル名
-    private String imageFileName;
+	// 商品画像ファイル名
+	private String imageFileName;
 
-    // アレルゲン一覧
-    private List<String> allergy;
+	// アレルゲン一覧
+	private List<String> allergy;
 
-    // コメント
-    private String comment;
+	// コメント
+	private String comment;
 
-    // カロリー
-    private Integer calories;
+	// カロリー
+	private Integer calories;
+
+	// 論理削除フラグ
+	private Boolean isDeleted = false;
 }

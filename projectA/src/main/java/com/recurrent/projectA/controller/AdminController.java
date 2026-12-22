@@ -246,6 +246,9 @@ public class AdminController {
 		productFormDto.setImageFileName(
 				product.getImageFileName());
 
+		// 論理削除フラグの設定
+		productFormDto.setIsDeleted(product.getIsDeleted());
+
 		// カテゴリ選択値の設定
 		if (product.getCategory() == 1) {
 
@@ -280,11 +283,12 @@ public class AdminController {
 	/**
 	 * 商品編集画面から送信された商品情報を更新する。
 	 *
-	 * @param category       更新対象の商品種別
-	 * @param id             更新対象の商品ID
-	 * @param productFormDto 商品編集用DTO
-	 * @param bindingResult  バインディング結果
-	 * @param model          画面表示用のModel
+	 * @param category           更新対象の商品種別
+	 * @param id                 更新対象の商品ID
+	 * @param productFormDto     商品編集用DTO
+	 * @param bindingResult      バインディング結果
+	 * @param model              画面表示用のModel
+	 * @param redirectAttributes リダイレクト用の属性
 	 * @return 遷移先の画面
 	 */
 	@PostMapping("/productEdit/{category}/{id}")
@@ -293,7 +297,8 @@ public class AdminController {
 			@PathVariable("id") Integer id,
 			@ModelAttribute ProductFormDto productFormDto,
 			BindingResult bindingResult,
-			Model model) {
+			Model model,
+			RedirectAttributes redirectAttributes) {
 
 		// 更新対象の商品情報を取得
 		ProductListDto product = adminService.getProductById(category, id);
@@ -303,9 +308,22 @@ public class AdminController {
 			return "redirect:/admin/productList";
 		}
 
+		// 削除済み商品の更新を禁止
+		if (Boolean.TRUE.equals(product.getIsDeleted())) {
+
+			redirectAttributes.addFlashAttribute(
+					"error",
+					"削除済みの商品は更新できません。");
+
+			return "redirect:/admin/productEdit/" + category + "/" + id;
+		}
+
 		// URLから取得した商品識別情報を設定
 		productFormDto.setProductId(product.getProductId());
 		productFormDto.setCategory(product.getCategory());
+
+		// DBから取得した論理削除フラグを設定
+		productFormDto.setIsDeleted(product.getIsDeleted());
 
 		// 現在の画像ファイル名を設定
 		productFormDto.setImageFileName(
@@ -392,7 +410,7 @@ public class AdminController {
 	// 注文一覧画面
 	@GetMapping("/orderList")
 	public String orderList(Model model) {
-		
+
 		List<OrderDto> orderList = orderService.findAll();
 		orderList.sort(Comparator.comparing(OrderDto::getOrderId).reversed());
 
@@ -522,6 +540,62 @@ public class AdminController {
 		redirectAttributes.addFlashAttribute(
 				"message",
 				"商品の削除が完了しました。");
+
+		// 商品一覧画面へ遷移
+		return "redirect:/admin/productList";
+	}
+
+	/**
+	 * 指定された商品の論理削除を解除する。
+	 *
+	 * @param category           商品種別（1：スープ、3：食材）
+	 * @param productId          商品ID
+	 * @param redirectAttributes リダイレクト用の属性
+	 * @return 遷移先の画面
+	 */
+	@PostMapping("/productRestore")
+	public String productRestore(
+			@RequestParam(name = "category", required = false) Integer category,
+			@RequestParam(name = "productId", required = false) Integer productId,
+			RedirectAttributes redirectAttributes) {
+
+		// 商品IDの入力チェック
+		if (productId == null || productId <= 0) {
+
+			redirectAttributes.addFlashAttribute(
+					"error",
+					"商品IDが正しくありません。");
+
+			return "redirect:/admin/productList";
+		}
+
+		// 商品区分の入力チェック
+		if (category == null || (category != 1 && category != 3)) {
+
+			redirectAttributes.addFlashAttribute(
+					"error",
+					"商品区分が正しくありません。");
+
+			return "redirect:/admin/productList";
+		}
+
+		// 商品の論理削除解除
+		boolean result = adminService.restoreProduct(category, productId);
+
+		// 論理削除解除に失敗した場合
+		if (!result) {
+
+			redirectAttributes.addFlashAttribute(
+					"error",
+					"商品の追加に失敗しました。");
+
+			return "redirect:/admin/productList";
+		}
+
+		// 追加完了メッセージ
+		redirectAttributes.addFlashAttribute(
+				"message",
+				"商品の追加が完了しました。");
 
 		// 商品一覧画面へ遷移
 		return "redirect:/admin/productList";

@@ -294,6 +294,8 @@ public class AdminService {
 	/**
 	 * スープおよび食材の商品一覧を取得する。
 	 *
+	 * 削除済みの商品も取得対象とする。
+	 *
 	 * @return 商品情報のDTOリスト
 	 */
 	public List<ProductListDto> getProductList() {
@@ -301,8 +303,8 @@ public class AdminService {
 		// 商品一覧の生成
 		List<ProductListDto> productList = new ArrayList<>();
 
-		// 削除されていないスープの取得
-		for (Soup soup : soupRepository.findAllByIsDeletedFalse()) {
+		// スープの全件取得（削除済みを含む）
+		for (Soup soup : soupRepository.findAll()) {
 
 			ProductListDto product = new ProductListDto();
 
@@ -316,13 +318,14 @@ public class AdminService {
 			product.setCalories(soup.getCalories());
 			product.setImageFileName(soup.getImageFileName());
 			product.setComment(soup.getComment());
+			product.setIsDeleted(soup.getIsDeleted());
 
 			// アレルゲン一覧の生成
 			List<String> allergyList = new ArrayList<>();
 
 			// スープのアレルゲン情報を取得
-			for (SoupAllergen allergen : soupAllergenRepository.findBySoup_SoupId(
-					soup.getSoupId())) {
+			for (SoupAllergen allergen : soupAllergenRepository
+					.findBySoup_SoupId(soup.getSoupId())) {
 
 				// アレルゲンID99は対象外
 				if (allergen.getAllergen().getAllergenId() == NO_ALLERGEN_ID) {
@@ -340,8 +343,8 @@ public class AdminService {
 			productList.add(product);
 		}
 
-		// 削除されていない食材の取得
-		for (Ingredient ingredient : ingredientRepository.findAllByIsDeletedFalse()) {
+		// 食材の全件取得（削除済みを含む）
+		for (Ingredient ingredient : ingredientRepository.findAll()) {
 
 			ProductListDto product = new ProductListDto();
 
@@ -357,6 +360,7 @@ public class AdminService {
 			product.setCalories(ingredient.getCalories());
 			product.setImageFileName(ingredient.getImageFileName());
 			product.setComment(ingredient.getComment());
+			product.setIsDeleted(ingredient.getIsDeleted());
 
 			// アレルゲン一覧の生成
 			List<String> allergyList = new ArrayList<>();
@@ -846,6 +850,37 @@ public class AdminService {
 	public IngredientUnitSetting getIngredientUnitSetting() {
 		return ingredientUnitSettingRepository.findById(1)
 				.orElseThrow(() -> new IllegalStateException("食材基本単位設定が存在しません"));
+	}
+
+	/**
+	 * 指定された商品の論理削除を解除する。
+	 *
+	 * @param category 商品種別（1：スープ、3：食材）
+	 * @param productId 商品ID
+	 * @return 論理削除解除の成否
+	 */
+	@Transactional
+	public boolean restoreProduct(Integer category, Integer productId) {
+
+		// 商品IDの入力チェック
+		if (productId == null || productId <= 0) {
+			return false;
+		}
+
+		// 商品種別の入力チェック
+		if (category == null
+				|| (category != CATEGORY_SOUP
+						&& category != CATEGORY_INGREDIENT)) {
+			return false;
+		}
+
+		// スープの論理削除解除
+		if (category == CATEGORY_SOUP) {
+			return soupRepository.restoreById(productId) > 0;
+		}
+
+		// 食材の論理削除解除（麺類を含む）
+		return ingredientRepository.restoreById(productId) > 0;
 	}
 
 	/**
