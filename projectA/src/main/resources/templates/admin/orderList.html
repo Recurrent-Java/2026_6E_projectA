@@ -28,7 +28,7 @@
 					<th>注文者</th>
 					<th>合計金額</th>
 					<th>配達ステータス</th>
-					<th>編集</th>
+					<th>詳細/編集</th>
 				</tr>
 			</thead>
 
@@ -51,7 +51,7 @@
 					    : '未設定'}"></td>
 
 					<td>
-						<a th:href="@{/admin/orderDetail/{id}(id=${order.orderId})}" class="editButton">編集</a>
+						<a th:href="@{/admin/orderDetail/{id}(id=${order.orderId})}" class="editButton">詳細/編集</a>
 					</td>
 
 				</tr>
