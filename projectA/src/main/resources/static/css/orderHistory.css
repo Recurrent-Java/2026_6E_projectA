@@ -46,7 +46,7 @@
 
 .order-history-heading {
     display: grid;
-    width: calc(100% - 149px);
+    width: calc(100% - 164px);
     grid-template-columns: 27fr 34fr 17fr 22fr;
     align-items: center;
     text-align: center;
@@ -180,6 +180,39 @@
     color: #570B08;
 }
 
+/* 配達状況ラベル共通 */
+.order-status {
+    justify-self: center;
+    width: fit-content;
+    min-height: auto !important;
+    padding: 6px 16px !important;
+    border-radius: 20px;
+    font-size: 13px !important;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* 配達中：ブルー */
+.status-delivering {
+    background-color: #E5F1FA;
+    color: #28618B;
+    border: 1px solid #B8D7F0;
+}
+
+/* 準備中：ベージュ */
+.status-preparing {
+    background-color: #FFF0D5;
+    color: #95651B;
+    border: 1px solid #EBD19B;
+}
+
+/* 未登録：グレー */
+.status-unregistered {
+    background-color: #F0EAE5;
+    color: #78665C;
+    border: 1px solid #DDD2CA;
+}
+
 /* タブレット対応 */
 
 @media screen and (max-width: 1024px) {
@@ -203,6 +236,7 @@
     .order-history-heading {
         width: calc(100% - 135px);
     }
+	
 }
 
 /* スマートフォン対応 */

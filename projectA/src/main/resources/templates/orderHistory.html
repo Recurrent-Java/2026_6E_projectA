@@ -70,14 +70,16 @@
                         </span>
 
                         <!-- 配達状況 -->
-                        <span class="order-status"
-                              th:if="${order.deliveryDto != null}"
-                              th:text="${order.deliveryDto.deliveryStatusName}">
-                        </span>
-                        <span class="order-status"
-                              th:if="${order.deliveryDto == null}">
-                            未登録
-                        </span>
+						<span class="order-status"
+						      th:if="${order.deliveryDto != null}"
+						      th:classappend="${order.deliveryDto.deliveryStatusName == '配達中'} ? ' status-delivering' : (${order.deliveryDto.deliveryStatusName == '準備中'} ? ' status-preparing' : '')"
+						      th:text="${order.deliveryDto.deliveryStatusName}">
+						</span>
+
+						<span class="order-status status-unregistered"
+						      th:if="${order.deliveryDto == null}">
+						    未登録
+						</span>
 
                     </div>
 
