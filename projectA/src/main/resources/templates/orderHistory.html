@@ -69,10 +69,10 @@
                             <span th:text="${#numbers.formatInteger(order.totalAmount, 1, 'COMMA')}"></span>円
                         </span>
 
-                        <!-- 配達状況 -->
+						<!-- 配達状況 -->
 						<span class="order-status"
 						      th:if="${order.deliveryDto != null}"
-						      th:classappend="${order.deliveryDto.deliveryStatusName == '配達中'} ? ' status-delivering' : (${order.deliveryDto.deliveryStatusName == '準備中'} ? ' status-preparing' : '')"
+						      th:classappend="${order.deliveryDto.deliveryStatusName == '配達中'} ? ' status-delivering' : (${order.deliveryDto.deliveryStatusName == '準備中'} ? ' status-preparing' : (${order.deliveryDto.deliveryStatusName == '配達完了'} ? ' status-completed' : ''))"
 						      th:text="${order.deliveryDto.deliveryStatusName}">
 						</span>
 

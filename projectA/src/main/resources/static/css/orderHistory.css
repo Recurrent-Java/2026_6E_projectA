@@ -213,6 +213,13 @@
     border: 1px solid #DDD2CA;
 }
 
+/* 配達完了：グリーン */
+.status-completed {
+    background-color: #E5F2E8;
+    color: #39734A;
+    border: 1px solid #B9D9C1;
+}
+
 /* タブレット対応 */
 
 @media screen and (max-width: 1024px) {
