@@ -574,3 +574,68 @@ a {
 	background-color: var(--text-base);
 	color: #fff;
 }
+
+/* ========================================
+   共通エラーモーダル
+======================================== */
+
+/* モーダル全体 */
+.common-error-modal-content {
+	border: none;
+	border-radius: 20px;
+	padding: 30px 20px;
+	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* モーダルタイトル */
+.common-error-modal-title {
+	color: #801717;
+	font-size: 24px;
+	font-weight: bold;
+	margin-bottom: 25px;
+}
+
+/* エラーメッセージ */
+.common-error-modal-message {
+	color: #333333;
+	font-size: 16px;
+	line-height: 1.8;
+	margin-bottom: 10px;
+	overflow-wrap: anywhere;
+}
+
+/* 操作案内 */
+.common-error-modal-guide {
+	color: #333333;
+	font-size: 16px;
+	line-height: 1.8;
+	margin-top: 15px;
+	margin-bottom: 0;
+}
+
+/* 閉じるボタン */
+.common-error-modal-button {
+	width: 200px;
+	max-width: 100%;
+	padding: 12px 20px;
+	margin-top: 25px;
+	background-color: #801717;
+	color: #ffffff;
+	border: none;
+	border-radius: 10px;
+	font-size: 16px;
+	font-weight: bold;
+	cursor: pointer;
+	transition: background-color 0.2s;
+}
+
+/* 閉じるボタンのホバー */
+.common-error-modal-button:hover {
+	background-color: #641310;
+}
+
+/* キーボード操作時 */
+.common-error-modal-button:focus-visible {
+	outline: 3px solid #801717;
+	outline-offset: 3px;
+}

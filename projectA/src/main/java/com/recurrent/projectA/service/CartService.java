@@ -38,429 +38,409 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class CartService {
 
-    private final SoupRepository soupRepository;
-    private final IngredientRepository ingredientRepository;
-    private final IngredientUnitSettingRepository ingredientUnitSettingRepository;
-    private final UserAllergenRepository userAllergenRepository;
-    private final SoupAllergenRepository soupAllergenRepository;
-    private final IngredientAllergenRepository ingredientAllergenRepository;
+	private final SoupRepository soupRepository;
+	private final IngredientRepository ingredientRepository;
+	private final IngredientUnitSettingRepository ingredientUnitSettingRepository;
+	private final UserAllergenRepository userAllergenRepository;
+	private final SoupAllergenRepository soupAllergenRepository;
+	private final IngredientAllergenRepository ingredientAllergenRepository;
 
-    // カート保存用Repository
-    private final CartRepository cartRepository;
-    private final CartDishRepository cartDishRepository;
-    private final CartDishIngredientRepository cartDishIngredientRepository;
-    private final UserRepository userRepository;
+	// カート保存用Repository
+	private final CartRepository cartRepository;
+	private final CartDishRepository cartDishRepository;
+	private final CartDishIngredientRepository cartDishIngredientRepository;
+	private final UserRepository userRepository;
 
+	// 在庫管理用Service
+	private final StockService stockService;
 
-    // カート内容の作成
-    public CartOrderDto createCartOrder(CartAddFormDto form) {
+	// カート内容の作成
+	public CartOrderDto createCartOrder(CartAddFormDto form) {
 
-        CartOrderDto order = new CartOrderDto();
+		CartOrderDto order = new CartOrderDto();
 
-        var soup = soupRepository.findById(form.getSoupId())
-                .orElseThrow(() ->
-                        new IllegalArgumentException("スープが見つかりません"));
+		var soup = soupRepository.findById(form.getSoupId())
+				.orElseThrow(() -> new IllegalArgumentException("スープが見つかりません"));
 
-        order.setSoupId(soup.getSoupId());
-        order.setSoupName(soup.getSoupName());
+		order.setSoupId(soup.getSoupId());
+		order.setSoupName(soup.getSoupName());
 
-        order.setSpicyLevel(convertSpicyLevelName(form.getSpicyLevel()));
+		order.setSpicyLevel(convertSpicyLevelName(form.getSpicyLevel()));
 
-        int commonUnitPrice = ingredientUnitSettingRepository.findAll().stream()
-                .findFirst()
-                .map(setting -> setting.getUnitPrice())
-                .orElse(200);
+		int commonUnitPrice = ingredientUnitSettingRepository.findAll().stream()
+				.findFirst()
+				.map(setting -> setting.getUnitPrice())
+				.orElse(200);
 
-        List<CartIngredientDto> selectedIngredients = new ArrayList<>();
+		List<CartIngredientDto> selectedIngredients = new ArrayList<>();
 
-        int oneBowlPrice = 0;
+		int oneBowlPrice = 0;
 
-        int oneBowlCalories =
-                soup.getCalories() != null ? soup.getCalories() : 0;
+		int oneBowlCalories = soup.getCalories() != null ? soup.getCalories() : 0;
 
-        if (form.getIngredientQuantities() != null) {
+		if (form.getIngredientQuantities() != null) {
 
-            for (Map.Entry<Integer, Integer> entry :
-                    form.getIngredientQuantities().entrySet()) {
+			for (Map.Entry<Integer, Integer> entry : form.getIngredientQuantities().entrySet()) {
 
-                Integer ingredientId = entry.getKey();
-                Integer qty = entry.getValue();
+				Integer ingredientId = entry.getKey();
+				Integer qty = entry.getValue();
 
-                if (qty != null && qty > 0) {
+				if (qty != null && qty > 0) {
 
-                    var ingredient = ingredientRepository.findById(ingredientId)
-                            .orElseThrow(() ->
-                                    new IllegalArgumentException("具材が見つかりません"));
+					var ingredient = ingredientRepository.findById(ingredientId)
+							.orElseThrow(() -> new IllegalArgumentException("具材が見つかりません"));
 
-                    int itemCalories =
-                            ingredient.getCalories() != null
-                            ? ingredient.getCalories() : 0;
+					int itemCalories = ingredient.getCalories() != null
+							? ingredient.getCalories()
+							: 0;
 
-                    CartIngredientDto itemDto = new CartIngredientDto();
+					CartIngredientDto itemDto = new CartIngredientDto();
 
-                    itemDto.setIngredientId(ingredient.getIngredientId());
-                    itemDto.setIngredientName(ingredient.getIngredientName());
-                    itemDto.setUnitPrice(commonUnitPrice);
-                    itemDto.setCalories(itemCalories);
-                    itemDto.setQuantity(qty);
+					itemDto.setIngredientId(ingredient.getIngredientId());
+					itemDto.setIngredientName(ingredient.getIngredientName());
+					itemDto.setUnitPrice(commonUnitPrice);
+					itemDto.setCalories(itemCalories);
+					itemDto.setQuantity(qty);
 
-                    selectedIngredients.add(itemDto);
+					selectedIngredients.add(itemDto);
 
-                    oneBowlPrice += commonUnitPrice * qty;
-                    oneBowlCalories += itemCalories * qty;
-                }
-            }
-        }
+					oneBowlPrice += commonUnitPrice * qty;
+					oneBowlCalories += itemCalories * qty;
+				}
+			}
+		}
 
-        order.setIngredients(selectedIngredients);
-        order.setQuantity(1);
-        order.setTotalPrice(oneBowlPrice);
-        order.setTotalCalories(oneBowlCalories);
-        order.setSubtotal(oneBowlPrice);
+		order.setIngredients(selectedIngredients);
+		order.setQuantity(1);
+		order.setTotalPrice(oneBowlPrice);
+		order.setTotalCalories(oneBowlCalories);
+		order.setSubtotal(oneBowlPrice);
 
-        order.setSpicyLevelValue(
-                form.getSpicyLevel() != null ? form.getSpicyLevel() : 0);
+		order.setSpicyLevelValue(
+				form.getSpicyLevel() != null ? form.getSpicyLevel() : 0);
 
-        return order;
-    }
+		return order;
+	}
 
+	// DBからカートを取得
+	@Transactional(readOnly = true)
+	public List<CartOrderDto> getCart(Integer userId) {
 
-    // DBからカートを取得
-    @Transactional(readOnly = true)
-    public List<CartOrderDto> getCart(Integer userId) {
+		List<CartOrderDto> cartItems = new ArrayList<>();
 
-        List<CartOrderDto> cartItems = new ArrayList<>();
+		Cart cart = cartRepository.findByUser_UserId(userId)
+				.orElse(null);
 
-        Cart cart = cartRepository.findByUser_UserId(userId)
-                .orElse(null);
+		// カートが存在しない場合
+		if (cart == null) {
+			return cartItems;
+		}
 
-        // カートが存在しない場合
-        if (cart == null) {
-            return cartItems;
-        }
+		List<CartDish> dishes = cartDishRepository.findByCart_CartIdOrderByCartDishIdAsc(
+				cart.getCartId());
 
-        List<CartDish> dishes =
-                cartDishRepository.findByCart_CartIdOrderByCartDishIdAsc(
-                        cart.getCartId());
+		for (CartDish dish : dishes) {
 
-        for (CartDish dish : dishes) {
+			CartOrderDto order = new CartOrderDto();
 
-            CartOrderDto order = new CartOrderDto();
+			var soup = dish.getSoup();
 
-            var soup = dish.getSoup();
+			order.setSoupId(soup.getSoupId());
+			order.setSoupName(soup.getSoupName());
 
-            order.setSoupId(soup.getSoupId());
-            order.setSoupName(soup.getSoupName());
+			order.setSpicyLevelValue(dish.getSpicyLevel());
+			order.setSpicyLevel(
+					convertSpicyLevelName(dish.getSpicyLevel()));
 
-            order.setSpicyLevelValue(dish.getSpicyLevel());
-            order.setSpicyLevel(
-                    convertSpicyLevelName(dish.getSpicyLevel()));
+			order.setQuantity(dish.getQuantity());
+			order.setTotalPrice(dish.getTotalPrice());
+			order.setSubtotal(dish.getSubtotal());
 
-            order.setQuantity(dish.getQuantity());
-            order.setTotalPrice(dish.getTotalPrice());
-            order.setSubtotal(dish.getSubtotal());
+			int totalCalories = soup.getCalories() != null ? soup.getCalories() : 0;
 
-            int totalCalories =
-                    soup.getCalories() != null ? soup.getCalories() : 0;
+			List<CartIngredientDto> ingredients = new ArrayList<>();
 
-            List<CartIngredientDto> ingredients = new ArrayList<>();
+			List<CartDishIngredient> dishIngredients = cartDishIngredientRepository
+					.findByCartDish_CartDishId(dish.getCartDishId());
 
-            List<CartDishIngredient> dishIngredients =
-                    cartDishIngredientRepository
-                            .findByCartDish_CartDishId(dish.getCartDishId());
+			for (CartDishIngredient dishIngredient : dishIngredients) {
 
-            for (CartDishIngredient dishIngredient : dishIngredients) {
+				var ingredient = dishIngredient.getIngredient();
 
-                var ingredient = dishIngredient.getIngredient();
+				CartIngredientDto dto = new CartIngredientDto();
 
-                CartIngredientDto dto = new CartIngredientDto();
+				int calories = ingredient.getCalories() != null
+						? ingredient.getCalories()
+						: 0;
 
-                int calories = ingredient.getCalories() != null
-                        ? ingredient.getCalories() : 0;
+				dto.setIngredientId(ingredient.getIngredientId());
+				dto.setIngredientName(ingredient.getIngredientName());
+				dto.setUnitPrice(dishIngredient.getUnitPrice());
+				dto.setQuantity(dishIngredient.getQuantity());
+				dto.setCalories(calories);
 
-                dto.setIngredientId(ingredient.getIngredientId());
-                dto.setIngredientName(ingredient.getIngredientName());
-                dto.setUnitPrice(dishIngredient.getUnitPrice());
-                dto.setQuantity(dishIngredient.getQuantity());
-                dto.setCalories(calories);
+				ingredients.add(dto);
 
-                ingredients.add(dto);
+				totalCalories += calories * dishIngredient.getQuantity();
+			}
 
-                totalCalories += calories * dishIngredient.getQuantity();
-            }
+			order.setIngredients(ingredients);
+			order.setTotalCalories(totalCalories);
 
-            order.setIngredients(ingredients);
-            order.setTotalCalories(totalCalories);
+			cartItems.add(order);
+		}
 
-            cartItems.add(order);
-        }
+		return cartItems;
+	}
 
-        return cartItems;
-    }
+	// カートをDBに保存・上書き
+	@Transactional
+	public void saveCart(Integer userId, List<CartOrderDto> cartItems) {
 
+		// 既存のカートを取得
+		Cart cart = cartRepository.findByUser_UserId(userId)
+				.orElse(null);
 
-    // カートをDBに保存・上書き
-    @Transactional
-    public void saveCart(Integer userId, List<CartOrderDto> cartItems) {
+		// カートが存在しない場合は新規作成
+		if (cart == null) {
 
-        // 既存のカートを取得
-        Cart cart = cartRepository.findByUser_UserId(userId)
-                .orElse(null);
+			var user = userRepository.findById(userId)
+					.orElseThrow(() -> new IllegalArgumentException("ユーザーが見つかりません"));
 
-        // カートが存在しない場合は新規作成
-        if (cart == null) {
+			cart = new Cart();
+			cart.setUser(user);
 
-            var user = userRepository.findById(userId)
-                    .orElseThrow(() ->
-                            new IllegalArgumentException("ユーザーが見つかりません"));
+			cart = cartRepository.save(cart);
+		}
 
-            cart = new Cart();
-            cart.setUser(user);
+		// 既存のカート内容を削除
+		deleteCartContents(cart.getCartId());
 
-            cart = cartRepository.save(cart);
-        }
+		// 新しいカート内容を保存
+		for (CartOrderDto order : cartItems) {
 
-        // 既存のカート内容を削除
-        deleteCartContents(cart.getCartId());
+			var soup = soupRepository.findById(order.getSoupId())
+					.orElseThrow(() -> new IllegalArgumentException("スープが見つかりません"));
 
-        // 新しいカート内容を保存
-        for (CartOrderDto order : cartItems) {
+			CartDish dish = new CartDish();
 
-            var soup = soupRepository.findById(order.getSoupId())
-                    .orElseThrow(() ->
-                            new IllegalArgumentException("スープが見つかりません"));
+			dish.setCart(cart);
+			dish.setSoup(soup);
+			dish.setSpicyLevel(order.getSpicyLevelValue());
+			dish.setTotalPrice(order.getTotalPrice());
+			dish.setQuantity(order.getQuantity());
+			dish.setSubtotal(order.getSubtotal());
 
-            CartDish dish = new CartDish();
+			dish = cartDishRepository.save(dish);
 
-            dish.setCart(cart);
-            dish.setSoup(soup);
-            dish.setSpicyLevel(order.getSpicyLevelValue());
-            dish.setTotalPrice(order.getTotalPrice());
-            dish.setQuantity(order.getQuantity());
-            dish.setSubtotal(order.getSubtotal());
+			// 料理に紐づく具材を保存
+			for (CartIngredientDto item : order.getIngredients()) {
 
-            dish = cartDishRepository.save(dish);
+				var ingredient = ingredientRepository
+						.findById(item.getIngredientId())
+						.orElseThrow(() -> new IllegalArgumentException("具材が見つかりません"));
 
-            // 料理に紐づく具材を保存
-            for (CartIngredientDto item : order.getIngredients()) {
+				CartDishIngredient dishIngredient = new CartDishIngredient();
 
-                var ingredient = ingredientRepository
-                        .findById(item.getIngredientId())
-                        .orElseThrow(() ->
-                                new IllegalArgumentException("具材が見つかりません"));
+				dishIngredient.setCartDish(dish);
+				dishIngredient.setIngredient(ingredient);
+				dishIngredient.setQuantity(item.getQuantity());
+				dishIngredient.setUnitPrice(item.getUnitPrice());
 
-                CartDishIngredient dishIngredient =
-                        new CartDishIngredient();
+				cartDishIngredientRepository.save(dishIngredient);
+			}
+		}
+	}
 
-                dishIngredient.setCartDish(dish);
-                dishIngredient.setIngredient(ingredient);
-                dishIngredient.setQuantity(item.getQuantity());
-                dishIngredient.setUnitPrice(item.getUnitPrice());
+	// カートを空にする
+	@Transactional
+	public void clearCart(Integer userId) {
 
-                cartDishIngredientRepository.save(dishIngredient);
-            }
-        }
-    }
+		Cart cart = cartRepository.findByUser_UserId(userId)
+				.orElse(null);
 
+		if (cart != null) {
+			deleteCartContents(cart.getCartId());
+		}
+	}
 
-    // カートを空にする
-    @Transactional
-    public void clearCart(Integer userId) {
+	// カート内の料理・具材を削除
+	private void deleteCartContents(Integer cartId) {
 
-        Cart cart = cartRepository.findByUser_UserId(userId)
-                .orElse(null);
+		List<CartDish> dishes = cartDishRepository.findByCart_CartIdOrderByCartDishIdAsc(cartId);
 
-        if (cart != null) {
-            deleteCartContents(cart.getCartId());
-        }
-    }
+		// 先に具材を削除
+		for (CartDish dish : dishes) {
 
+			cartDishIngredientRepository
+					.deleteByCartDish_CartDishId(dish.getCartDishId());
+		}
 
-    // カート内の料理・具材を削除
-    private void deleteCartContents(Integer cartId) {
+		cartDishIngredientRepository.flush();
 
-        List<CartDish> dishes =
-                cartDishRepository.findByCart_CartIdOrderByCartDishIdAsc(cartId);
+		// 次に料理を削除
+		cartDishRepository.deleteByCart_CartId(cartId);
 
-        // 先に具材を削除
-        for (CartDish dish : dishes) {
+		cartDishRepository.flush();
+	}
 
-            cartDishIngredientRepository
-                    .deleteByCartDish_CartDishId(dish.getCartDishId());
-        }
+	// 辛さの表示名変換
+	private String convertSpicyLevelName(Integer level) {
 
-        cartDishIngredientRepository.flush();
+		if (level == null) {
+			return "なし";
+		}
 
-        // 次に料理を削除
-        cartDishRepository.deleteByCart_CartId(cartId);
+		return switch (level) {
+			case 0 -> "なし";
+			case 1 -> "ちょい辛";
+			case 2 -> "小辛";
+			case 3 -> "中辛";
+			case 4 -> "大辛";
+			case 5 -> "激辛";
+			default -> "なし";
+		};
+	}
 
-        cartDishRepository.flush();
-    }
+	// アレルギーチェック
+	public AllergyCheckResultDto checkAllergies(
+			Integer userId, List<CartOrderDto> cartItems) {
 
+		AllergyCheckResultDto result = new AllergyCheckResultDto();
 
-    // 辛さの表示名変換
-    private String convertSpicyLevelName(Integer level) {
+		List<Integer> userAllergenIds = userAllergenRepository.findAllergenIdsByUserId(userId);
 
-        if (level == null) {
-            return "なし";
-        }
+		if (userAllergenIds == null || userAllergenIds.isEmpty()) {
 
-        return switch (level) {
-            case 0 -> "なし";
-            case 1 -> "ちょい辛";
-            case 2 -> "小辛";
-            case 3 -> "中辛";
-            case 4 -> "大辛";
-            case 5 -> "激辛";
-            default -> "なし";
-        };
-    }
+			result.setStatus("UNREGISTERED");
 
+			return result;
+		}
 
-    // アレルギーチェック
-    public AllergyCheckResultDto checkAllergies(
-            Integer userId, List<CartOrderDto> cartItems) {
+		Set<Integer> userAllergenSet = new HashSet<>(userAllergenIds);
 
-        AllergyCheckResultDto result = new AllergyCheckResultDto();
+		List<AllergyCheckResultDto.MatchedDishDto> matchedDishes = new ArrayList<>();
 
-        List<Integer> userAllergenIds =
-                userAllergenRepository.findAllergenIdsByUserId(userId);
+		for (CartOrderDto order : cartItems) {
 
-        if (userAllergenIds == null || userAllergenIds.isEmpty()) {
+			List<String> matchedItemNames = new ArrayList<>();
 
-            result.setStatus("UNREGISTERED");
+			List<Integer> soupAllergens = soupAllergenRepository
+					.findAllergenIdsBySoupId(order.getSoupId());
 
-            return result;
-        }
+			boolean soupMatched = soupAllergens.stream().anyMatch(userAllergenSet::contains);
 
-        Set<Integer> userAllergenSet = new HashSet<>(userAllergenIds);
+			if (soupMatched) {
+				matchedItemNames.add(order.getSoupName() + "（スープ）");
+			}
 
-        List<AllergyCheckResultDto.MatchedDishDto> matchedDishes =
-                new ArrayList<>();
+			for (CartIngredientDto ing : order.getIngredients()) {
 
-        for (CartOrderDto order : cartItems) {
+				List<Integer> ingAllergens = ingredientAllergenRepository
+						.findAllergenIdsByIngredientId(
+								ing.getIngredientId());
 
-            List<String> matchedItemNames = new ArrayList<>();
+				boolean ingMatched = ingAllergens.stream().anyMatch(userAllergenSet::contains);
 
-            List<Integer> soupAllergens =
-                    soupAllergenRepository
-                            .findAllergenIdsBySoupId(order.getSoupId());
+				if (ingMatched) {
+					matchedItemNames.add(ing.getIngredientName());
+				}
+			}
 
-            boolean soupMatched =
-                    soupAllergens.stream().anyMatch(userAllergenSet::contains);
+			if (!matchedItemNames.isEmpty()) {
 
-            if (soupMatched) {
-                matchedItemNames.add(order.getSoupName() + "（スープ）");
-            }
+				AllergyCheckResultDto.MatchedDishDto dishDto = new AllergyCheckResultDto.MatchedDishDto();
 
-            for (CartIngredientDto ing : order.getIngredients()) {
+				dishDto.setDishTitle(
+						order.getSoupName() + "（" + order.getSpicyLevel() + "）");
 
-                List<Integer> ingAllergens =
-                        ingredientAllergenRepository
-                                .findAllergenIdsByIngredientId(
-                                        ing.getIngredientId());
+				dishDto.setMatchedItems(matchedItemNames);
 
-                boolean ingMatched =
-                        ingAllergens.stream().anyMatch(userAllergenSet::contains);
+				matchedDishes.add(dishDto);
+			}
+		}
 
-                if (ingMatched) {
-                    matchedItemNames.add(ing.getIngredientName());
-                }
-            }
+		if (!matchedDishes.isEmpty()) {
 
-            if (!matchedItemNames.isEmpty()) {
+			result.setStatus("MATCHED");
+			result.setMatchedDishes(matchedDishes);
 
-                AllergyCheckResultDto.MatchedDishDto dishDto =
-                        new AllergyCheckResultDto.MatchedDishDto();
+		} else {
 
-                dishDto.setDishTitle(
-                        order.getSoupName() + "（" + order.getSpicyLevel() + "）");
+			result.setStatus("NONE");
+		}
 
-                dishDto.setMatchedItems(matchedItemNames);
+		return result;
+	}
 
-                matchedDishes.add(dishDto);
-            }
-        }
+	// 過去の注文内容でカートを上書きする
+	@Transactional
+	public List<CartOrderDto> reorder(Integer userId, OrderDto order) {
 
-        if (!matchedDishes.isEmpty()) {
+		// 本人の注文か確認
+		if (order == null || !userId.equals(order.getUserId())) {
+			throw new IllegalArgumentException("注文情報が見つかりません。");
+		}
 
-            result.setStatus("MATCHED");
-            result.setMatchedDishes(matchedDishes);
+		List<CartOrderDto> cartItems = getCart(userId);
 
-        } else {
+		// 注文料理ごとにカート情報を作成
+		for (OrderDishDto dish : order.getOrderDishDtos()) {
 
-            result.setStatus("NONE");
-        }
+			// スープの存在・削除確認
+			var soup = soupRepository.findById(dish.getSoupId())
+					.orElseThrow(() -> new IllegalArgumentException("スープが見つかりません。"));
 
-        return result;
-    }
- // 過去の注文内容でカートを上書きする
-    @Transactional
-    public List<CartOrderDto> reorder(Integer userId, OrderDto order) {
+			if (Boolean.TRUE.equals(soup.getIsDeleted())) {
+				throw new IllegalArgumentException("販売終了したスープが含まれています。");
+			}
 
-        // 本人の注文か確認
-        if (order == null || !userId.equals(order.getUserId())) {
-            throw new IllegalArgumentException("注文情報が見つかりません。");
-        }
+			Map<Integer, Integer> ingredientQuantities = new HashMap<>();
 
-        List<CartOrderDto> cartItems = getCart(userId);
+			// 注文時の具材と数量を取得
+			for (OrderDishIngredientDto ingredient : dish.getOrderDishIngredients()) {
 
-        // 注文料理ごとにカート情報を作成
-        for (OrderDishDto dish : order.getOrderDishDtos()) {
+				var currentIngredient = ingredientRepository
+						.findById(ingredient.getIngredientId())
+						.orElseThrow(() -> new IllegalArgumentException("具材が見つかりません。"));
 
-            // スープの存在・削除確認
-            var soup = soupRepository.findById(dish.getSoupId())
-                    .orElseThrow(() ->
-                        new IllegalArgumentException("スープが見つかりません。"));
+				if (Boolean.TRUE.equals(currentIngredient.getIsDeleted())) {
+					throw new IllegalArgumentException("販売終了した具材が含まれています。");
+				}
 
-            if (Boolean.TRUE.equals(soup.getIsDeleted())) {
-                throw new IllegalArgumentException("販売終了したスープが含まれています。");
-            }
+				ingredientQuantities.put(
+						ingredient.getIngredientId(),
+						ingredient.getQuantity());
+			}
 
-            Map<Integer, Integer> ingredientQuantities = new HashMap<>();
+			// カート追加用フォームを生成
+			CartAddFormDto form = new CartAddFormDto();
 
-            // 注文時の具材と数量を取得
-            for (OrderDishIngredientDto ingredient : dish.getOrderDishIngredients()) {
+			form.setSoupId(dish.getSoupId());
+			form.setSpicyLevel(dish.getSpyceLevel());
+			form.setIngredientQuantities(ingredientQuantities);
 
-                var currentIngredient = ingredientRepository
-                        .findById(ingredient.getIngredientId())
-                        .orElseThrow(() ->
-                            new IllegalArgumentException("具材が見つかりません。"));
+			// 現在の価格でカート情報を生成
+			CartOrderDto cartItem = createCartOrder(form);
 
-                if (Boolean.TRUE.equals(currentIngredient.getIsDeleted())) {
-                    throw new IllegalArgumentException("販売終了した具材が含まれています。");
-                }
+			// 過去の注文数量を反映
+			cartItem.setQuantity(dish.getQuantity());
+			cartItem.setSubtotal(
+					cartItem.getTotalPrice() * dish.getQuantity());
 
-                ingredientQuantities.put(
-                        ingredient.getIngredientId(),
-                        ingredient.getQuantity());
-            }
+			cartItems.add(cartItem);
+		}
 
-            // カート追加用フォームを生成
-            CartAddFormDto form = new CartAddFormDto();
+		if (cartItems.isEmpty()) {
+			throw new IllegalArgumentException("注文内容がありません。");
+		}
 
-            form.setSoupId(dish.getSoupId());
-            form.setSpicyLevel(dish.getSpyceLevel());
-            form.setIngredientQuantities(ingredientQuantities);
+		// カート全体の在庫チェック
+		stockService.checkStock(cartItems);
 
-            // 現在の価格でカート情報を生成
-            CartOrderDto cartItem = createCartOrder(form);
+		// 在庫チェック成功後にカートを保存
+		saveCart(userId, cartItems);
 
-            // 過去の注文数量を反映
-            cartItem.setQuantity(dish.getQuantity());
-            cartItem.setSubtotal(
-                    cartItem.getTotalPrice() * dish.getQuantity());
-
-            cartItems.add(cartItem);
-        }
-
-        if (cartItems.isEmpty()) {
-            throw new IllegalArgumentException("注文内容がありません。");
-        }
-
-        // 既存のカートを上書き保存
-        saveCart(userId, cartItems);
-
-        return cartItems;
-    }
+		return cartItems;
+	}
 }

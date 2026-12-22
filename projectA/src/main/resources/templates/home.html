@@ -167,115 +167,300 @@
 	<!-- JavaScript -->
 	<div th:replace="~{fragment :: scripts}"></div>
 
-	<!--アニメーションscripts-->
+	<!-- アニメーションscripts -->
 	<script>
 		document.addEventListener("DOMContentLoaded", () => {
+
 			const wrapper = document.querySelector(".swiper-wrapper");
 			const slides = document.querySelectorAll(".swiper-slide");
 			const dotsContainer = document.querySelector(".slider-dots");
-			if (!wrapper || slides.length === 0) return;
 
-			let currentIndex = 0;
+			if (!wrapper || slides.length === 0 || !dotsContainer) {
+				return;
+			}
+
 			const totalSlides = slides.length;
-			let autoSlideTimer;
-			let isSwiped = false; // スライド操作したかの判定
 
-			// 1. 点々（ドット）を作成
+			let currentIndex = 1;
+			let autoSlideTimer;
+			let isSwiped = false;
+			let isAnimating = false;
+
+			// ========================================
+			// 1. 無限ループ用の複製画像を作成
+			// ========================================
+
+			// 先頭画像を複製
+			const firstClone = slides[0].cloneNode(true);
+
+			// 最後の画像を複製
+			const lastClone = slides[totalSlides - 1].cloneNode(true);
+
+			// 複製画像を末尾に追加
+			wrapper.appendChild(firstClone);
+
+			// 複製画像を先頭に追加
+			wrapper.insertBefore(lastClone, slides[0]);
+
+			// 初期表示を本来の画像1に設定
+			wrapper.style.transition = "none";
+			wrapper.style.transform = "translateX(-100%)";
+
+			// ========================================
+			// 2. ドットを作成
+			// ========================================
+
 			const dots = [];
+
 			slides.forEach((_, index) => {
+
 				const dot = document.createElement("button");
+
 				dot.type = "button";
 				dot.classList.add("slider-dot");
-				if (index === 0) dot.classList.add("active");
+
+				if (index === 0) {
+					dot.classList.add("active");
+				}
 
 				dot.addEventListener("click", () => {
-					goToSlide(index);
+
+					goToSlide(index + 1);
 					startAutoSlide();
+
 				});
 
 				dotsContainer.appendChild(dot);
 				dots.push(dot);
+
 			});
 
-			// 2. スライドを切り替える関数
-			const goToSlide = (index) => {
-				if (index < 0) {
-					currentIndex = totalSlides - 1;
-				} else if (index >= totalSlides) {
-					currentIndex = 0;
-				} else {
-					currentIndex = index;
-				}
-				wrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+			// ========================================
+			// 3. ドットの選択状態を更新
+			// ========================================
 
-				dots.forEach((dot, i) => {
-					dot.classList.toggle("active", i === currentIndex);
+			const updateDots = () => {
+
+				const realIndex =
+					(currentIndex - 1 + totalSlides) % totalSlides;
+
+				dots.forEach((dot, index) => {
+
+					dot.classList.toggle(
+						"active",
+						index === realIndex
+					);
+
 				});
+
 			};
 
-			// 3. 自動再生（4秒ごと）
+			// ========================================
+			// 4. スライド切り替え処理
+			// ========================================
+
+			const goToSlide = (index) => {
+
+				// アニメーション中の連続操作を防止
+				if (isAnimating) {
+					return;
+				}
+
+				// 同じ画像の場合は処理しない
+				if (index === currentIndex) {
+					return;
+				}
+
+				isAnimating = true;
+				currentIndex = index;
+
+				wrapper.style.transition = "transform 0.6s ease";
+
+				wrapper.style.transform =
+					`translateX(-${currentIndex * 100}%)`;
+
+				updateDots();
+
+			};
+
+			// ========================================
+			// 5. 無限ループ処理
+			// ========================================
+
+			wrapper.addEventListener("transitionend", (event) => {
+
+				if (event.target !== wrapper
+					|| event.propertyName !== "transform") {
+					return;
+				}
+
+				// 末尾の複製画像1に到達した場合
+				if (currentIndex === totalSlides + 1) {
+
+					wrapper.style.transition = "none";
+
+					currentIndex = 1;
+
+					wrapper.style.transform =
+						`translateX(-${currentIndex * 100}%)`;
+
+				}
+
+				// 先頭の複製画像3に到達した場合
+				else if (currentIndex === 0) {
+
+					wrapper.style.transition = "none";
+
+					currentIndex = totalSlides;
+
+					wrapper.style.transform =
+						`translateX(-${currentIndex * 100}%)`;
+
+				}
+
+				// アニメーションなしの位置変更を確定
+				void wrapper.offsetWidth;
+
+				isAnimating = false;
+
+				updateDots();
+
+			});
+
+			// ========================================
+			// 6. 自動再生（4秒ごと）
+			// ========================================
+
 			const startAutoSlide = () => {
+
 				clearInterval(autoSlideTimer);
+
 				autoSlideTimer = setInterval(() => {
+
 					goToSlide(currentIndex + 1);
+
 				}, 4000);
+
 			};
 
-			// 4. スライド操作の判定（画像は追従させず、方向だけ判定する）
+			// ========================================
+			// 7. スライド操作の判定
+			// ========================================
+
 			let startX = 0;
 			let isPointerDown = false;
 
 			const handleStart = (clientX) => {
+
 				isPointerDown = true;
 				isSwiped = false;
 				startX = clientX;
+
 			};
 
 			const handleEnd = (clientX) => {
-				if (!isPointerDown) return;
+
+				if (!isPointerDown) {
+					return;
+				}
+
 				isPointerDown = false;
 
 				const diff = clientX - startX;
 
-				// 40px以上スライドしたら次のバナーへ切り替え
+				// 40px以上移動した場合
 				if (Math.abs(diff) > 40) {
+
 					isSwiped = true;
+
 					if (diff < 0) {
-						goToSlide(currentIndex + 1); // 左へスライド → 次へ
+
+						// 左へスライド：次の画像
+						goToSlide(currentIndex + 1);
+
 					} else {
-						goToSlide(currentIndex - 1); // 右へスライド → 前へ
+
+						// 右へスライド：前の画像
+						goToSlide(currentIndex - 1);
+
 					}
-					startAutoSlide(); // タイマーをリセットして再開
+
+					// 自動再生タイマーをリセット
+					startAutoSlide();
+
 				}
+
 			};
 
-			// スライド操作直後のリンク誤爆を防止（ただのクリックならリンク先に飛ぶ）
+			// ========================================
+			// 8. スライド操作時のリンク遷移を防止
+			// ========================================
+
 			wrapper.querySelectorAll("a").forEach((link) => {
-				link.addEventListener("click", (e) => {
+
+				link.addEventListener("click", (event) => {
+
 					if (isSwiped) {
-						e.preventDefault();
+
+						event.preventDefault();
 						isSwiped = false;
+
 					}
+
 				});
+
 			});
 
-			// マウス操作
-			wrapper.addEventListener("mousedown", (e) => {
-				e.preventDefault(); // ブラウザ標準の画像ドラッグ現象を完全に防ぐ
-				handleStart(e.clientX);
+			// ========================================
+			// 9. マウス操作
+			// ========================================
+
+			wrapper.addEventListener("mousedown", (event) => {
+
+				// ブラウザ標準の画像ドラッグを防止
+				event.preventDefault();
+
+				handleStart(event.clientX);
+
 			});
-			window.addEventListener("mouseup", (e) => handleEnd(e.clientX));
 
-			// スマホのタッチ操作
-			wrapper.addEventListener("touchstart", (e) => handleStart(e.touches[0].clientX), {passive: true});
-			window.addEventListener("touchend", (e) => handleEnd(e.changedTouches[0].clientX));
+			window.addEventListener("mouseup", (event) => {
 
-			// 初回スタート
+				handleEnd(event.clientX);
+
+			});
+
+			// ========================================
+			// 10. スマートフォンのタッチ操作
+			// ========================================
+
+			wrapper.addEventListener("touchstart", (event) => {
+
+				handleStart(event.touches[0].clientX);
+
+			}, {passive: true});
+
+			window.addEventListener("touchend", (event) => {
+
+				handleEnd(event.changedTouches[0].clientX);
+
+			});
+
+			window.addEventListener("touchcancel", () => {
+
+				isPointerDown = false;
+				isSwiped = false;
+
+			});
+
+			// ========================================
+			// 11. 自動再生開始
+			// ========================================
+
 			startAutoSlide();
+
 		});
 	</script>
-
-
 
 </body>
 

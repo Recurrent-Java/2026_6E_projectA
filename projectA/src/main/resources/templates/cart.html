@@ -30,7 +30,6 @@
 				<h1 class="cart-title">カート</h1>
 
 				<div class="cart-content">
-
 					<!-- カートが空の場合 -->
 					<div class="cart-empty" th:if="${cartItems == null or #lists.isEmpty(cartItems)}">
 
@@ -133,20 +132,20 @@
 							<!-- 注文ごとの操作ボタン -->
 							<div class="cart-button-area">
 
-							    <!-- 内容修正 -->
-							    <a th:href="@{/cart/edit(index=${iterStat.index})}"
-							        class="cart-edit-button text-center text-decoration-none d-inline-flex justify-content-center align-items-center">
-							        内容を修正する
-							    </a>
+								<!-- 内容修正 -->
+								<a th:href="@{/cart/edit(index=${iterStat.index})}"
+									class="cart-edit-button text-center text-decoration-none d-inline-flex justify-content-center align-items-center">
+									内容を修正する
+								</a>
 
-							    <!-- この注文だけ削除 -->
-							    <form th:action="@{/cart/remove}" method="post" class="m-0">
-							        <input type="hidden" name="index" th:value="${iterStat.index}">
-							        <button type="submit" class="cart-delete-button"
-							            onclick="return confirm('この注文を削除しますか？');">
-							            この注文を削除
-							        </button>
-							    </form>
+								<!-- この注文だけ削除 -->
+								<form th:action="@{/cart/remove}" method="post" class="m-0">
+									<input type="hidden" name="index" th:value="${iterStat.index}">
+									<button type="submit" class="cart-delete-button"
+										onclick="return confirm('この注文を削除しますか？');">
+										この注文を削除
+									</button>
+								</form>
 
 							</div>
 
@@ -216,32 +215,28 @@
 
 							<!-- 一致した料理と食材のリスト -->
 							<div class="allergy-match-list">
-							    <div th:each="dish : ${allergyCheck.matchedDishes}"
-							         class="allergy-match-item">
+								<div th:each="dish : ${allergyCheck.matchedDishes}" class="allergy-match-item">
 
-							        <div th:text="${dish.dishTitle}"></div>
+									<div th:text="${dish.dishTitle}"></div>
 
-							        <ul class="list-unstyled mb-0">
-							            <li th:each="item : ${dish.matchedItems}">
-							                ・<span class="allergy-match-name"
-							                       th:text="${item}">豚肉</span>
-							            </li>
-							        </ul>
-							    </div>
+									<ul class="list-unstyled mb-0">
+										<li th:each="item : ${dish.matchedItems}">
+											・<span class="allergy-match-name" th:text="${item}">豚肉</span>
+										</li>
+									</ul>
+								</div>
 							</div>
 
 							<!-- ボタンエリア -->
 							<div class="allergy-modal-actions">
-							    <button type="button"
-							            class="allergy-modal-button allergy-modal-back"
-							            data-bs-dismiss="modal">
-							        注文内容を変更する
-							    </button>
+								<button type="button" class="allergy-modal-button allergy-modal-back"
+									data-bs-dismiss="modal">
+									注文内容を変更する
+								</button>
 
-							    <a th:href="@{/order/confirm}"
-							       class="allergy-modal-button allergy-modal-confirm">
-							        確定する
-							    </a>
+								<a th:href="@{/order/confirm}" class="allergy-modal-button allergy-modal-confirm">
+									確定する
+								</a>
 							</div>
 
 						</div>
@@ -277,10 +272,13 @@
 					</div>
 				</div>
 			</div>
+
+		</div><!-- cart-container -->
+
 	</main>
 
-
-	</main>
+	<!-- 共通エラーモーダル -->
+	<th:block th:replace="~{fragment :: errorModal}"></th:block>
 
 	<!-- フッター -->
 	<div th:replace="~{fragment :: footer}"></div>

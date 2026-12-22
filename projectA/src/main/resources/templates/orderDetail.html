@@ -2,115 +2,119 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <th:block th:replace="~{fragment :: meta}"></th:block>
-    <title>注文詳細 | いただき麻辣湯</title>
-    <th:block th:replace="~{fragment :: styles}"></th:block>
-    <link rel="stylesheet" th:href="@{/css/orderDetail.css}">
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+	<title>注文詳細 | いただき麻辣湯</title>
+	<th:block th:replace="~{fragment :: styles}"></th:block>
+	<link rel="stylesheet" th:href="@{/css/orderDetail.css}">
 </head>
 
 <body>
 
-    <div class="sticky-header">
-        <div th:replace="~{fragment :: header}"></div>
-        <div th:replace="~{fragment :: nav}"></div>
-    </div>
+	<div class="sticky-header">
+		<div th:replace="~{fragment :: header}"></div>
+		<div th:replace="~{fragment :: nav}"></div>
+	</div>
 
-    <main class="order-detail-page">
-        <div class="order-detail-container">
+	<main class="order-detail-page">
 
-            <h1 class="order-detail-title">注文詳細</h1>
+		<div class="order-detail-container">
 
-            <div class="order-detail-card">
+			<h1 class="order-detail-title">注文詳細</h1>
 
-                <!-- 見出し -->
-                <div class="order-detail-heading">
-                    <span>日付</span>
-                    <span>注文内容</span>
-                    <span>価格</span>
-                </div>
+			<div class="order-detail-card">
 
-                <!-- 注文日 -->
-                <div class="order-detail-date">
-                    <span th:text="${#temporals.format(order.orderDate, 'MM/dd')}">
-                        10/30
-                    </span>
-                </div>
+				<!-- 見出し -->
+				<div class="order-detail-heading">
+					<span>日付</span>
+					<span>注文内容</span>
+					<span>価格</span>
+				</div>
 
-                <!-- 注文内容 -->
-                <div class="order-detail-content">
+				<!-- 注文日 -->
+				<div class="order-detail-date">
+					<span th:text="${#temporals.format(order.orderDate, 'MM/dd')}">
+						10/30
+					</span>
+				</div>
 
-                    <div class="order-detail-dish"
-                         th:each="dish : ${order.orderDishDtos}">
+				<!-- 注文内容 -->
+				<div class="order-detail-content">
 
-                        <!-- スープ名・辛さ -->
-                        <div class="order-detail-soup">
-                            <span th:text="${dish.soupName}">麻辣スープ</span>
-                            <span>（</span>
-                            <span th:text="${dish.spicyLevelName}">中辛</span>
-                            <span>）</span>
-                        </div>
+					<div class="order-detail-dish" th:each="dish : ${order.orderDishDtos}">
 
-                        <!-- 具材一覧 -->
-                        <div class="order-detail-ingredients"
-                             th:each="ingredient : ${dish.orderDishIngredients}">
+						<!-- スープ名・辛さ -->
+						<div class="order-detail-soup">
+							<span th:text="${dish.soupName}">麻辣スープ</span>
+							<span>（</span>
+							<span th:text="${dish.spicyLevelName}">中辛</span>
+							<span>）</span>
+						</div>
 
-                            <span class="order-detail-ingredient-name"
-                                  th:text="|${ingredient.ingredientName}（${ingredient.quantity}）|">
-                                豚肉（2）
-                            </span>
+						<!-- 具材一覧 -->
+						<div class="order-detail-ingredients" th:each="ingredient : ${dish.orderDishIngredients}">
 
-                            <span class="order-detail-ingredient-price">
-                                <span th:text="${#numbers.formatInteger(ingredient.unitPrice * ingredient.quantity, 1, 'COMMA')}">
-                                    300
-                                </span>円
-                            </span>
+							<span class="order-detail-ingredient-name"
+								th:text="|${ingredient.ingredientName}（${ingredient.quantity}）|">
+								豚肉（2）
+							</span>
 
-                        </div>
+							<span class="order-detail-ingredient-price">
+								<span
+									th:text="${#numbers.formatInteger(ingredient.unitPrice * ingredient.quantity, 1, 'COMMA')}">
+									300
+								</span>円
+							</span>
 
-                    </div>
+						</div>
 
-                    <!-- 合計金額 -->
-                    <div class="order-detail-total">
-                        <span>合計</span>
-                        <span>
-                            <span th:text="${#numbers.formatInteger(order.totalAmount, 1, 'COMMA')}">
-                                1,050
-                            </span>円
-                        </span>
-                    </div>
+					</div>
 
-                </div>
+					<!-- 合計金額 -->
+					<div class="order-detail-total">
+						<span>合計</span>
+						<span>
+							<span th:text="${#numbers.formatInteger(order.totalAmount, 1, 'COMMA')}">
+								1,050
+							</span>円
+						</span>
+					</div>
 
-                <!-- ボタン -->
-                <div class="order-detail-actions">
+				</div>
 
-                    <a th:href="@{/orderHistory}"
-                       class="order-detail-back-button">
-                        戻る
-                    </a>
+				<!-- ボタン -->
+				<div class="order-detail-actions">
 
-                    <form th:action="@{/order/reorder}" method="post">
+					<a th:href="@{/orderHistory}" class="order-detail-back-button">
+						戻る
+					</a>
 
-                        <input type="hidden"
-                               name="orderId"
-                               th:value="${order.orderId}">
+					<form th:action="@{/order/reorder}" method="post">
 
-                        <button type="submit"
-                                class="order-detail-reorder-button">
-                            再注文する
-                        </button>
+						<input type="hidden" name="orderId" th:value="${order.orderId}">
 
-                    </form>
+						<button type="submit" class="order-detail-reorder-button">
+							再注文する
+						</button>
 
-                </div>
+					</form>
 
-            </div>
+				</div>
 
-        </div>
-    </main>
+			</div>
 
-    <div th:replace="~{fragment :: footer}"></div>
-    <div th:replace="~{fragment :: scripts}"></div>
+		</div>
+
+	</main>
+
+	<!-- 共通エラーモーダル -->
+	<th:block th:replace="~{fragment :: errorModal}"></th:block>
+
+	<!-- フッター -->
+	<div th:replace="~{fragment :: footer}"></div>
+
+	<!-- 共通JavaScript -->
+	<div th:replace="~{fragment :: scripts}"></div>
 
 </body>
+
 </html>

@@ -62,6 +62,9 @@ public class OrderService {
 	private final DeliveryStatusMasterRepository deliveryStatusMasterRepository;
 	private final CartService cartService;
 
+	// 在庫管理用Service
+	private final StockService stockService;
+
 	@PersistenceContext
 
 	private EntityManager entityManager;
@@ -71,33 +74,22 @@ public class OrderService {
 	 */
 
 	public OrderService(
-
 			OrderRepository orderRepository,
-
 			OrderDishRepository orderDishRepository,
-
 			OrderDishIngredientRepository orderDishIngredientRepository,
-
 			DeliveryRepository deliveryRepository,
-
 			DeliveryStatusMasterRepository deliveryStatusMasterRepository,
-
 			OrderStatusMasterRepository orderStatusMasterRepository,
-			CartService cartService) {
-
+			CartService cartService,
+			StockService stockService) {
 		this.orderRepository = orderRepository;
-
 		this.orderDishRepository = orderDishRepository;
-
 		this.orderDishIngredientRepository = orderDishIngredientRepository;
-
 		this.deliveryRepository = deliveryRepository;
-
 		this.deliveryStatusMasterRepository = deliveryStatusMasterRepository;
-
 		this.orderStatusMasterRepository = orderStatusMasterRepository;
 		this.cartService = cartService;
-
+		this.stockService = stockService;
 	}
 
 	/**
@@ -523,12 +515,12 @@ public class OrderService {
 
 		}
 
+		// スープ・食材の在庫チェックおよび在庫減算
+		stockService.decreaseStock(cartItems);
+
 		// 初期注文ステータス（注文済み）
-
 		OrderStatusMaster orderStatus = orderStatusMasterRepository.findById(1)
-
 				.orElseThrow(() -> new IllegalStateException(
-
 						"注文ステータスが存在しません。"));
 
 		// 初期配達ステータス（準備中）

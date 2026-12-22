@@ -12,6 +12,7 @@
 
 	<!-- CSS・外部ライブラリ -->
 	<div th:fragment="styles" th:remove="tag">
+
 		<!-- Web Font -->
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 
@@ -36,7 +37,6 @@
 
 	<!-- ヘッダー -->
 	<div th:fragment="header" th:remove="tag">
-
 
 		<header class="site-header">
 
@@ -84,9 +84,7 @@
 							</button>
 						</form>
 
-
 					</th:block>
-
 
 					<!-- 会員未ログイン時 -->
 					<th:block
@@ -115,7 +113,6 @@
 		</header>
 
 	</div>
-
 
 	<!-- ナビゲーション -->
 	<div th:fragment="nav" th:remove="tag">
@@ -212,7 +209,7 @@
 
 	</div>
 
-	<!--　メイン　-->
+	<!-- メイン -->
 	<div th:fragment="main" th:remove="tag" class="main">
 
 	</div>
@@ -224,24 +221,78 @@
 	    </div>
 	</div>
 
-
 	<!-- フッター -->
 	<div th:fragment="footer" th:remove="tag">
 
 		<footer class="site-footer">
+
 			<p>&copy; itadaki ma-ra tan 2026</p>
-			<a class="text-decoration-underline" th:href="@{/notation}"> 特定商取引法に基づく表記</a>
+
+			<a class="text-decoration-underline" th:href="@{/notation}">
+				特定商取引法に基づく表記
+			</a>
+
 		</footer>
 
 	</div>
 
+	<!-- ==============================
+	     共通エラーモーダル
+	=============================== -->
+	<th:block th:fragment="errorModal">
+
+		<div th:if="${errorMessage != null}" class="modal fade" id="commonErrorModal" tabindex="-1"
+			aria-labelledby="commonErrorModalTitle" aria-describedby="commonErrorModalMessage" aria-hidden="true">
+
+			<div class="modal-dialog modal-dialog-centered">
+
+				<div class="modal-content common-error-modal-content">
+
+					<div class="modal-body text-center">
+
+						<!-- モーダルタイトル -->
+						<h4 id="commonErrorModalTitle" class="common-error-modal-title"
+							th:text="${errorTitle != null ? errorTitle : 'お知らせ'}">
+							お知らせ
+						</h4>
+
+						<!-- お詫び -->
+						<p class="common-error-modal-message">
+							申し訳ございません。
+						</p>
+
+						<!-- エラーメッセージ -->
+						<p id="commonErrorModalMessage" class="common-error-modal-message" th:text="${errorMessage}">
+						</p>
+
+						<!-- 操作案内 -->
+						<p class="common-error-modal-guide" th:if="${errorGuide != null}" th:text="${errorGuide}">
+						</p>
+
+						<!-- 閉じるボタン -->
+						<button type="button" class="common-error-modal-button" data-bs-dismiss="modal">
+							閉じる
+						</button>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</th:block>
+
 	<!-- JavaScript -->
 	<div th:fragment="scripts" th:remove="tag">
 
-		<!--bootstrap-->
+		<!-- Bootstrap -->
 		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
 		</script>
 
+		<!-- 共通エラーモーダル -->
+		<script th:src="@{/js/commonErrorModal.js}"></script>
 
 	</div>
 

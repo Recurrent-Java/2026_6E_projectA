@@ -23,6 +23,7 @@ import com.recurrent.projectA.dto.CartIngredientDto;
 import com.recurrent.projectA.dto.CartOrderDto;
 import com.recurrent.projectA.security.UserDetailsImpl;
 import com.recurrent.projectA.service.CartService;
+import com.recurrent.projectA.service.StockService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -31,263 +32,419 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class CartController {
 
-    private final CartService cartService;
+	private final CartService cartService;
 
-    private static final String SESSION_CART_KEY = "cartItems";
+	private static final String SESSION_CART_KEY = "cartItems";
 
+	private final StockService stockService;
 
-    // カート画面の表示
-    @GetMapping
-    public String showCart(
-            HttpSession session,
-            Model model,
-            @AuthenticationPrincipal UserDetailsImpl userDetails) {
+	// カート画面の表示
+	@GetMapping
+	public String showCart(
+			HttpSession session,
+			Model model,
+			@AuthenticationPrincipal UserDetailsImpl userDetails) {
 
-        List<CartOrderDto> cartItems =
-                getCartItems(session, userDetails);
+		List<CartOrderDto> cartItems = getCartItems(session, userDetails);
 
-        int totalPrice = cartItems.stream()
-                .mapToInt(CartOrderDto::getSubtotal)
-                .sum();
+		int totalPrice = cartItems.stream()
+				.mapToInt(CartOrderDto::getSubtotal)
+				.sum();
 
-        // アレルギーチェック
-        if (!cartItems.isEmpty() && userDetails != null) {
+		// アレルギーチェック
+		if (!cartItems.isEmpty() && userDetails != null) {
 
-            AllergyCheckResultDto allergyCheck =
-                    cartService.checkAllergies(
-                            userDetails.getUserId(), cartItems);
+			AllergyCheckResultDto allergyCheck = cartService.checkAllergies(
+					userDetails.getUserId(), cartItems);
 
-            model.addAttribute("allergyCheck", allergyCheck);
-        }
+			model.addAttribute("allergyCheck", allergyCheck);
+		}
 
-        model.addAttribute("cartItems", cartItems);
-        model.addAttribute("totalPrice", totalPrice);
+		model.addAttribute("cartItems", cartItems);
+		model.addAttribute("totalPrice", totalPrice);
 
-        return "cart";
-    }
+		return "cart";
+	}
 
+	// カートへの商品追加・編集
+	@PostMapping("/add")
+	public String addToCart(
+			@ModelAttribute CartAddFormDto form,
+			@RequestParam(value = "editIndex", required = false) Integer editIndex,
+			HttpSession session,
+			@AuthenticationPrincipal UserDetailsImpl userDetails,
+			RedirectAttributes redirectAttributes) {
 
-    // カートへの商品追加・編集
-    @PostMapping("/add")
-    public String addToCart(
-            @ModelAttribute CartAddFormDto form,
-            @RequestParam(value = "editIndex", required = false)
-                    Integer editIndex,
-            HttpSession session,
-            @AuthenticationPrincipal UserDetailsImpl userDetails,
-            RedirectAttributes redirectAttributes) {
+		boolean hasIngredient = form.getIngredientQuantities() != null
+				&& form.getIngredientQuantities().values().stream()
+						.anyMatch(q -> q != null && q > 0);
 
-        boolean hasIngredient =
-                form.getIngredientQuantities() != null
-                && form.getIngredientQuantities().values().stream()
-                        .anyMatch(q -> q != null && q > 0);
+		try {
 
-        if (!hasIngredient) {
+			// 食材が選択されていない場合
+			if (!hasIngredient) {
 
-            redirectAttributes.addFlashAttribute(
-                    "errorMessage",
-                    "※具材は最低でも１個選択してください");
+				throw new IllegalArgumentException(
+						"※具材は最低でも１個選択してください");
+			}
 
-            return "redirect:/products";
-        }
+			// カート追加用DTOを生成
+			CartOrderDto newOrder = cartService.createCartOrder(form);
 
-        CartOrderDto newOrder = cartService.createCartOrder(form);
+			// 変更前のカート情報を取得
+			List<CartOrderDto> beforeItems = getCartItems(session, userDetails);
 
-        List<CartOrderDto> cartItems =
-                getCartItems(session, userDetails);
+			// 変更後のカート情報を作成
+			List<CartOrderDto> cartItems = new ArrayList<>(beforeItems);
 
-        // 編集の場合
-        if (editIndex != null
-                && editIndex >= 0
-                && editIndex < cartItems.size()) {
+			// 編集の場合
+			if (editIndex != null) {
 
-            int oldQty = cartItems.get(editIndex).getQuantity();
+				// 編集対象の確認
+				if (editIndex < 0
+						|| editIndex >= cartItems.size()) {
 
-            newOrder.setQuantity(oldQty);
-            newOrder.setSubtotal(newOrder.getTotalPrice() * oldQty);
+					throw new IllegalArgumentException(
+							"編集対象の商品が見つかりません。");
+				}
 
-            cartItems.set(editIndex, newOrder);
+				// 変更前の杯数を引き継ぐ
+				int oldQty = cartItems.get(editIndex).getQuantity();
 
-        } else {
+				newOrder.setQuantity(oldQty);
+				newOrder.setSubtotal(
+						newOrder.getTotalPrice() * oldQty);
 
-            // 新規追加の場合
-            cartItems.add(newOrder);
-        }
+				// 編集後の料理に置き換える
+				cartItems.set(editIndex, newOrder);
 
-        // カート内容を保存
-        saveCartItems(session, userDetails, cartItems);
+			} else {
 
-        return "redirect:/cart";
-    }
+				// 新規追加の場合
+				cartItems.add(newOrder);
+			}
 
+			// 在庫チェック
+			stockService.checkStockChange(
+					beforeItems, cartItems);
 
-    // 注文杯数の変更
-    @PostMapping("/updateQuantity")
-    public String updateQuantity(
-            @RequestParam("index") int index,
-            @RequestParam("delta") int delta,
-            HttpSession session,
-            @AuthenticationPrincipal UserDetailsImpl userDetails) {
+			// 在庫チェック成功後にカート内容を保存
+			saveCartItems(session, userDetails, cartItems);
 
-        List<CartOrderDto> cartItems =
-                getCartItems(session, userDetails);
+			return "redirect:/cart";
 
-        if (index < 0 || index >= cartItems.size()) {
-            return "redirect:/cart";
-        }
+		} catch (IllegalArgumentException e) {
 
-        CartOrderDto order = cartItems.get(index);
+			// 新規追加・編集に応じてタイトルを設定
+			redirectAttributes.addFlashAttribute(
+					"errorTitle",
+					editIndex == null
+							? "カートに追加できませんでした"
+							: "注文内容を変更できませんでした");
 
-        int currentQuantity =
-                order.getQuantity() != null
-                ? order.getQuantity() : 1;
+			// エラーメッセージ
+			redirectAttributes.addFlashAttribute(
+					"errorMessage", e.getMessage());
 
-        int newQuantity = Math.max(1, currentQuantity + delta);
+			// 操作案内
+			redirectAttributes.addFlashAttribute(
+					"errorGuide",
+					"選択内容をご確認のうえ、再度お試しください。");
 
-        order.setQuantity(newQuantity);
+			// 選択済みのスープを維持
+			redirectAttributes.addFlashAttribute(
+					"presetSoupId", form.getSoupId());
 
-        int unitPrice =
-                order.getTotalPrice() != null
-                ? order.getTotalPrice() : 0;
+			// 選択済みの辛さを維持
+			redirectAttributes.addFlashAttribute(
+					"presetSpicyLevel", form.getSpicyLevel());
 
-        order.setSubtotal(unitPrice * newQuantity);
+			// 選択済みの食材数量を維持
+			redirectAttributes.addFlashAttribute(
+					"presetQuantities",
+					form.getIngredientQuantities());
 
-        // 変更したカート内容を保存
-        saveCartItems(session, userDetails, cartItems);
+			// 編集中の場合は編集対象を維持
+			if (editIndex != null) {
 
-        return "redirect:/cart";
-    }
+				redirectAttributes.addFlashAttribute(
+						"editIndex", editIndex);
+			}
 
+			return "redirect:/products";
+		}
+	}
 
-    // カートを空にする
-    @PostMapping("/clear")
-    public String clearCart(
-            HttpSession session,
-            @AuthenticationPrincipal UserDetailsImpl userDetails) {
+	// 注文杯数の変更
+	@PostMapping("/updateQuantity")
+	public String updateQuantity(
+			@RequestParam("index") int index,
+			@RequestParam("delta") int delta,
+			HttpSession session,
+			@AuthenticationPrincipal UserDetailsImpl userDetails,
+			RedirectAttributes redirectAttributes) {
 
-        // ログイン済みの場合はDBから削除
-        if (userDetails != null) {
+		// 変更前のカート情報を取得
+		List<CartOrderDto> beforeItems = getCartItems(session, userDetails);
 
-            cartService.clearCart(userDetails.getUserId());
-        }
+		// 指定された番号が正しいか確認
+		if (index < 0 || index >= beforeItems.size()) {
 
-        // セッションからも削除
-        session.removeAttribute(SESSION_CART_KEY);
+			return "redirect:/cart";
+		}
 
-        return "redirect:/cart";
-    }
-    
-    // カート内の注文を1件削除
-    @PostMapping("/remove")
-    public String removeCartItem(
-            @RequestParam("index") int index,
-            HttpSession session,
-            @AuthenticationPrincipal UserDetailsImpl userDetails) {
+		try {
 
-        List<CartOrderDto> cartItems =
-                getCartItems(session, userDetails);
+			// 変更後のカート情報を作成
+			List<CartOrderDto> cartItems = new ArrayList<>(beforeItems);
 
-        // 指定された番号が正しいか確認
-        if (index < 0 || index >= cartItems.size()) {
-            return "redirect:/cart";
-        }
+			// 変更対象の料理を取得
+			CartOrderDto beforeOrder = beforeItems.get(index);
 
-        // 指定された注文だけ削除
-        cartItems.remove(index);
+			// 変更対象のDTOをコピー
+			CartOrderDto order = copyCartOrder(beforeOrder);
 
-        // 削除後のカート内容を保存
-        saveCartItems(session, userDetails, cartItems);
+			// 現在の杯数を取得
+			int currentQuantity = order.getQuantity() != null
+					? order.getQuantity()
+					: 1;
 
-        return "redirect:/cart";
-    }
+			// 変更後の杯数を計算
+			long calculatedQuantity = (long) currentQuantity + delta;
 
+			if (calculatedQuantity > Integer.MAX_VALUE) {
 
-    // カート内の商品を編集
-    @GetMapping("/edit")
-    public String editCartItem(
-            @RequestParam("index") int index,
-            HttpSession session,
-            @AuthenticationPrincipal UserDetailsImpl userDetails,
-            RedirectAttributes redirectAttributes) {
+				throw new IllegalArgumentException(
+						"注文数量が正しくありません。");
+			}
 
-        List<CartOrderDto> cartItems =
-                getCartItems(session, userDetails);
+			int newQuantity = (int) Math.max(1L, calculatedQuantity);
 
-        if (index < 0 || index >= cartItems.size()) {
-            return "redirect:/cart";
-        }
+			// 変更後の杯数を設定
+			order.setQuantity(newQuantity);
 
-        CartOrderDto targetOrder = cartItems.get(index);
+			// 1杯あたりの金額を取得
+			int unitPrice = order.getTotalPrice() != null
+					? order.getTotalPrice()
+					: 0;
 
-        Map<Integer, Integer> presetQuantities = new HashMap<>();
+			// 小計を計算
+			long subtotal = (long) unitPrice * newQuantity;
 
-        for (CartIngredientDto ing : targetOrder.getIngredients()) {
+			if (subtotal > Integer.MAX_VALUE) {
 
-            presetQuantities.put(
-                    ing.getIngredientId(), ing.getQuantity());
-        }
+				throw new IllegalArgumentException(
+						"注文金額が上限を超えています。");
+			}
 
-        redirectAttributes.addFlashAttribute("editIndex", index);
+			order.setSubtotal((int) subtotal);
 
-        redirectAttributes.addFlashAttribute(
-                "presetSoupId", targetOrder.getSoupId());
+			// 変更後の料理に置き換える
+			cartItems.set(index, order);
 
-        redirectAttributes.addFlashAttribute(
-                "presetSpicyLevel", targetOrder.getSpicyLevelValue());
+			// 杯数が増加する場合のみ在庫チェック
+			if (newQuantity > currentQuantity) {
 
-        redirectAttributes.addFlashAttribute(
-                "presetQuantities", presetQuantities);
+				stockService.checkStockChange(
+						beforeItems, cartItems);
+			}
 
-        return "redirect:/products";
-    }
+			// カート内容を保存
+			saveCartItems(session, userDetails, cartItems);
 
+		} catch (IllegalArgumentException e) {
 
-    // カート内容の取得
-    private List<CartOrderDto> getCartItems(
-            HttpSession session,
-            UserDetailsImpl userDetails) {
+			// エラーモーダルのタイトル
+			redirectAttributes.addFlashAttribute(
+					"errorTitle",
+					"注文数量を変更できませんでした");
 
-        // ログイン済みの場合はDBから取得
-        if (userDetails != null) {
+			// エラーメッセージ
+			redirectAttributes.addFlashAttribute(
+					"errorMessage", e.getMessage());
 
-            List<CartOrderDto> cartItems =
-                    cartService.getCart(userDetails.getUserId());
+			// 操作案内
+			redirectAttributes.addFlashAttribute(
+					"errorGuide",
+					"料理の内容または注文数量をご確認ください。");
+		}
 
-            // 既存のセッション利用処理との互換性を維持
-            session.setAttribute(SESSION_CART_KEY, cartItems);
+		return "redirect:/cart";
+	}
 
-            return cartItems;
-        }
+	// カートを空にする
+	@PostMapping("/clear")
+	public String clearCart(
+			HttpSession session,
+			@AuthenticationPrincipal UserDetailsImpl userDetails) {
 
-        // 未ログインの場合はセッションから取得
-        @SuppressWarnings("unchecked")
-        List<CartOrderDto> cartItems =
-                (List<CartOrderDto>)
-                        session.getAttribute(SESSION_CART_KEY);
+		// ログイン済みの場合はDBから削除
+		if (userDetails != null) {
 
-        if (cartItems == null) {
+			cartService.clearCart(userDetails.getUserId());
+		}
 
-            cartItems = new ArrayList<>();
-        }
+		// セッションからも削除
+		session.removeAttribute(SESSION_CART_KEY);
 
-        return cartItems;
-    }
+		return "redirect:/cart";
+	}
 
+	// カート内の注文を1件削除
+	@PostMapping("/remove")
+	public String removeCartItem(
+			@RequestParam("index") int index,
+			HttpSession session,
+			@AuthenticationPrincipal UserDetailsImpl userDetails) {
 
-    // カート内容の保存
-    private void saveCartItems(
-            HttpSession session,
-            UserDetailsImpl userDetails,
-            List<CartOrderDto> cartItems) {
+		List<CartOrderDto> cartItems = getCartItems(session, userDetails);
 
-        // ログイン済みの場合はDBに保存
-        if (userDetails != null) {
+		// 指定された番号が正しいか確認
+		if (index < 0 || index >= cartItems.size()) {
+			return "redirect:/cart";
+		}
 
-            cartService.saveCart(
-                    userDetails.getUserId(), cartItems);
-        }
+		// 指定された注文だけ削除
+		cartItems.remove(index);
 
-        // セッションにも保存
-        session.setAttribute(SESSION_CART_KEY, cartItems);
-    }
+		// 削除後のカート内容を保存
+		saveCartItems(session, userDetails, cartItems);
+
+		return "redirect:/cart";
+	}
+
+	// カート内の商品を編集
+	@GetMapping("/edit")
+	public String editCartItem(
+			@RequestParam("index") int index,
+			HttpSession session,
+			@AuthenticationPrincipal UserDetailsImpl userDetails,
+			RedirectAttributes redirectAttributes) {
+
+		List<CartOrderDto> cartItems = getCartItems(session, userDetails);
+
+		if (index < 0 || index >= cartItems.size()) {
+			return "redirect:/cart";
+		}
+
+		CartOrderDto targetOrder = cartItems.get(index);
+
+		Map<Integer, Integer> presetQuantities = new HashMap<>();
+
+		for (CartIngredientDto ing : targetOrder.getIngredients()) {
+
+			presetQuantities.put(
+					ing.getIngredientId(), ing.getQuantity());
+		}
+
+		redirectAttributes.addFlashAttribute("editIndex", index);
+
+		redirectAttributes.addFlashAttribute(
+				"presetSoupId", targetOrder.getSoupId());
+
+		redirectAttributes.addFlashAttribute(
+				"presetSpicyLevel", targetOrder.getSpicyLevelValue());
+
+		redirectAttributes.addFlashAttribute(
+				"presetQuantities", presetQuantities);
+
+		return "redirect:/products";
+	}
+
+	// カート内容の取得
+	private List<CartOrderDto> getCartItems(
+			HttpSession session,
+			UserDetailsImpl userDetails) {
+
+		// ログイン済みの場合はDBから取得
+		if (userDetails != null) {
+
+			List<CartOrderDto> cartItems = cartService.getCart(userDetails.getUserId());
+
+			// 既存のセッション利用処理との互換性を維持
+			session.setAttribute(SESSION_CART_KEY, cartItems);
+
+			return cartItems;
+		}
+
+		// 未ログインの場合はセッションから取得
+		@SuppressWarnings("unchecked")
+		List<CartOrderDto> cartItems = (List<CartOrderDto>) session.getAttribute(SESSION_CART_KEY);
+
+		if (cartItems == null) {
+
+			cartItems = new ArrayList<>();
+		}
+
+		return cartItems;
+	}
+
+	// カート内容の保存
+	private void saveCartItems(
+			HttpSession session,
+			UserDetailsImpl userDetails,
+			List<CartOrderDto> cartItems) {
+
+		// ログイン済みの場合はDBに保存
+		if (userDetails != null) {
+
+			cartService.saveCart(
+					userDetails.getUserId(), cartItems);
+		}
+
+		// セッションにも保存
+		session.setAttribute(SESSION_CART_KEY, cartItems);
+	}
+
+	/**
+	 * カート内の料理情報をコピーする。
+	 *
+	 * @param source コピー元の料理情報
+	 * @return コピーした料理情報
+	 */
+	private CartOrderDto copyCartOrder(CartOrderDto source) {
+
+		CartOrderDto copy = new CartOrderDto();
+
+		copy.setSoupId(source.getSoupId());
+		copy.setSoupName(source.getSoupName());
+		copy.setSpicyLevelValue(source.getSpicyLevelValue());
+		copy.setSpicyLevel(source.getSpicyLevel());
+		copy.setQuantity(source.getQuantity());
+		copy.setTotalPrice(source.getTotalPrice());
+		copy.setTotalCalories(source.getTotalCalories());
+		copy.setSubtotal(source.getSubtotal());
+
+		// 食材情報をコピー
+		List<CartIngredientDto> ingredients = new ArrayList<>();
+
+		if (source.getIngredients() != null) {
+
+			for (CartIngredientDto ingredient : source.getIngredients()) {
+
+				CartIngredientDto ingredientCopy = new CartIngredientDto();
+
+				ingredientCopy.setIngredientId(
+						ingredient.getIngredientId());
+
+				ingredientCopy.setIngredientName(
+						ingredient.getIngredientName());
+
+				ingredientCopy.setUnitPrice(
+						ingredient.getUnitPrice());
+
+				ingredientCopy.setCalories(
+						ingredient.getCalories());
+
+				ingredientCopy.setQuantity(
+						ingredient.getQuantity());
+
+				ingredients.add(ingredientCopy);
+			}
+		}
+
+		copy.setIngredients(ingredients);
+
+		return copy;
+	}
 }

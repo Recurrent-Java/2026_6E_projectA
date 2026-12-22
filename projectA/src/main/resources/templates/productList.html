@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
-
 <head>
 	<th:block th:replace="~{fragment :: meta}"></th:block>
 	<title>商品一覧・麻辣湯カスタマイズ</title>
@@ -10,6 +9,7 @@
 </head>
 
 <body>
+
 	<div class="sticky-header">
 		<div th:replace="~{fragment :: header}"></div>
 		<div th:replace="~{fragment :: nav}"></div>
@@ -23,8 +23,13 @@
 			会員登録がお済みでない方は新規会員登録をお願いいたします。
 		</p>
 
+		<!-- 商品選択フォーム -->
 		<div th:replace="~{productListContent :: content}"></div>
+
 	</main>
+
+	<!-- 共通エラーモーダル -->
+	<th:block th:replace="~{fragment :: errorModal}"></th:block>
 
 	<!-- フッター -->
 	<div th:replace="~{fragment :: footer}"></div>
