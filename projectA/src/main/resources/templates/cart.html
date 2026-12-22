@@ -17,7 +17,7 @@
 	<!-- ヘッダー・ナビゲーション -->
 	<div class="sticky-header">
 		<div th:replace="~{fragment :: header}"></div>
-		
+
 	</div>
 
 	<main class="cart-page">
@@ -62,8 +62,7 @@
 										<button type="submit" th:disabled="${order.quantity <= 1}">－</button>
 									</form>
 
-									<span class="cart-qty-value"
-									      th:text="${order.quantity}">
+									<span class="cart-qty-value" th:text="${order.quantity}">
 									</span>
 
 									<!-- プラスボタン -->
@@ -133,12 +132,24 @@
 
 							</div>
 
-							<!-- 内容修正 -->
-							<div class="cart-edit-area">
-								<a th:href="@{/cart/edit(index=${iterStat.index})}"
-									class="cart-edit-button text-center text-decoration-none d-inline-flex justify-content-center align-items-center">
-									内容を修正する
-								</a>
+							<!-- 注文ごとの操作ボタン -->
+							<div class="cart-button-area">
+
+							    <!-- 内容修正 -->
+							    <a th:href="@{/cart/edit(index=${iterStat.index})}"
+							        class="cart-edit-button text-center text-decoration-none d-inline-flex justify-content-center align-items-center">
+							        内容を修正する
+							    </a>
+
+							    <!-- この注文だけ削除 -->
+							    <form th:action="@{/cart/remove}" method="post" class="m-0">
+							        <input type="hidden" name="index" th:value="${iterStat.index}">
+							        <button type="submit" class="cart-delete-button"
+							            onclick="return confirm('この注文を削除しますか？');">
+							            この注文を削除
+							        </button>
+							    </form>
+
 							</div>
 
 

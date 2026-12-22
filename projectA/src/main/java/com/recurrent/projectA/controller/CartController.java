@@ -176,6 +176,30 @@ public class CartController {
 
         return "redirect:/cart";
     }
+    
+    // カート内の注文を1件削除
+    @PostMapping("/remove")
+    public String removeCartItem(
+            @RequestParam("index") int index,
+            HttpSession session,
+            @AuthenticationPrincipal UserDetailsImpl userDetails) {
+
+        List<CartOrderDto> cartItems =
+                getCartItems(session, userDetails);
+
+        // 指定された番号が正しいか確認
+        if (index < 0 || index >= cartItems.size()) {
+            return "redirect:/cart";
+        }
+
+        // 指定された注文だけ削除
+        cartItems.remove(index);
+
+        // 削除後のカート内容を保存
+        saveCartItems(session, userDetails, cartItems);
+
+        return "redirect:/cart";
+    }
 
 
     // カート内の商品を編集

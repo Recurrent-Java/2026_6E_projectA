@@ -305,6 +305,44 @@
     background-color: #B4413D;
 }
 
+
+/* 注文ごとの操作ボタン */
+.cart-button-area {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* 内容修正ボタン */
+.cart-button-area .cart-edit-button {
+    margin: 0;
+}
+
+/* 削除フォーム */
+.cart-button-area form {
+    margin: 0;
+}
+
+/* 削除ボタン */
+.cart-delete-button {
+    padding: 10px 25px;
+    border: 1px solid #570B08;
+    border-radius: 8px;
+    background-color: #570B08;
+    color: #FFFFFF;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.cart-delete-button:hover {
+    background-color: #B4413D;
+    border-color: #B4413D;
+}
+
+
 /* タブレット対応 */
 
 @media screen and (max-width: 1024px) {
@@ -329,6 +367,7 @@
     .cart-notice {
         padding: 0 30px;
     }
+	
 }
 
 /* スマートフォン対応 */
@@ -404,4 +443,6 @@
     .cart-confirm-button {
         width: 100%;
     }
+	
+	
 }
