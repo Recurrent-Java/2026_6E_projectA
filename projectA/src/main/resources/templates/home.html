@@ -4,9 +4,13 @@
 <head>
 	<!-- META要素 -->
 	<th:block th:replace="~{fragment :: meta}"></th:block>
+
 	<title>いただき麻辣湯</title>
+
 	<!-- CSS -->
 	<th:block th:replace="~{fragment :: styles}"></th:block>
+	<!-- ページ専用CSS -->
+	<link rel="stylesheet" th:href="@{/css/home.css}">
 </head>
 
 <body>
@@ -20,9 +24,35 @@
 	<main>
 		<!-- メインビジュアル -->
 		<section class="main-visual">
-			<a th:href="@{/products}">
-				<img th:src="@{/images/topberner.png}" alt="おうちで楽しむ、本格麻辣湯" class="main-visual-img">
-			</a>
+			<!-- Swiperのコンテナ -->
+			<div class="swiper main-swiper">
+				<div class="swiper-wrapper">
+					<!-- スライド1枚目（現在の画像） -->
+					<div class="swiper-slide">
+						<a th:href="@{/products}">
+							<img th:src="@{/images/topberner.png}" alt="おうちで楽しむ、本格麻辣湯" class="main-visual-img">
+						</a>
+					</div>
+					<!-- スライド2枚目 -->
+					<div class="swiper-slide">
+						<a th:href="@{/products(set='standard')}">
+							<img th:src="@{/images/mab.jpg}" alt="麻辣湯セットバナー" class="main-visual-img">
+						</a>
+					</div>
+					<!-- スライド3枚目 -->
+					<div class="swiper-slide">
+						<a th:href="@{/products(set='shrimp')}">
+							<img th:src="@{/images/mab.jpg}" alt="麻辣湯セットバナー" class="main-visual-img">
+						</a>
+					</div>
+				</div>
+
+				<!-- 下部の丸いドット（ページネーション） -->
+				<div class="swiper-pagination"></div>
+				<!-- 左右の矢印ボタン -->
+				<div class="swiper-button-prev"></div>
+				<div class="swiper-button-next"></div>
+			</div>
 		</section>
 
 		<!-- サイトの特徴 -->
@@ -132,10 +162,80 @@
 			</div>
 		</section>
 	</main>
+
 	<!-- フッター -->
 	<div th:replace="~{fragment :: footer}"></div>
+
 	<!-- JavaScript -->
 	<div th:replace="~{fragment :: scripts}"></div>
+
+	<!--アニメーションscripts-->
+	<script>
+		document.addEventListener("DOMContentLoaded", () => {
+			const wrapper = document.querySelector(".swiper-wrapper");
+			const slides = document.querySelectorAll(".swiper-slide");
+			if (!wrapper || slides.length === 0) return;
+
+			let currentIndex = 0;
+			const totalSlides = slides.length;
+			let autoSlideTimer;
+
+			// スライドを移動させる関数
+			const goToSlide = (index) => {
+				if (index < 0) {
+					currentIndex = totalSlides - 1;
+				} else if (index >= totalSlides) {
+					currentIndex = 0;
+				} else {
+					currentIndex = index;
+				}
+				wrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+			};
+
+			// 自動再生の開始（4秒ごと）
+			const startAutoSlide = () => {
+				clearInterval(autoSlideTimer);
+				autoSlideTimer = setInterval(() => {
+					goToSlide(currentIndex + 1);
+				}, 4000);
+			};
+
+			// タッチ・マウスドラッグ操作の対応
+			let startX = 0;
+			let isDragging = false;
+
+			const onDragStart = (clientX) => {
+				isDragging = true;
+				startX = clientX;
+				clearInterval(autoSlideTimer);
+			};
+
+			const onDragEnd = (clientX) => {
+				if (!isDragging) return;
+				isDragging = false;
+				const diff = startX - clientX;
+
+				if (diff > 50) {
+					goToSlide(currentIndex + 1);
+				} else if (diff < -50) {
+					goToSlide(currentIndex - 1);
+				}
+				startAutoSlide();
+			};
+
+			// マウス操作イベント
+			wrapper.addEventListener("mousedown", (e) => onDragStart(e.clientX));
+			window.addEventListener("mouseup", (e) => onDragEnd(e.clientX));
+
+			// スマホのタッチ操作イベント
+			wrapper.addEventListener("touchstart", (e) => onDragStart(e.touches[0].clientX), {passive: true});
+			wrapper.addEventListener("touchend", (e) => onDragEnd(e.changedTouches[0].clientX));
+
+			// 初回スタート
+			startAutoSlide();
+		});
+	</script>
+
 </body>
 
 </html>
