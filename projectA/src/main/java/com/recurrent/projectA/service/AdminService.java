@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
+import org.springframework.validation.BindingResult;
 
 import com.recurrent.projectA.dto.AdminRegisterDto;
 import com.recurrent.projectA.dto.MemberListDto;
@@ -202,65 +203,76 @@ public class AdminService {
 		return "カテゴリを正しく選択してください";
 	}
 
-	// 管理者情報の入力チェック
-	public String validateAdmin(AdminRegisterDto adminRegisterDto) {
+	/**
+	 * 管理者情報の入力チェックを行う。
+	 *
+	 * @param dto 管理者登録用DTO
+	 * @param bindingResult 入力チェック結果
+	 */
+	public void validateAdmin(
+			AdminRegisterDto dto,
+			BindingResult bindingResult) {
 
-		if (adminRegisterDto.getName() == null
-				|| adminRegisterDto.getName().isBlank()) {
-			return "氏名を入力してください";
+		// パスワードのバイト数チェック
+		if (!bindingResult.hasFieldErrors("password")
+				&& dto.getPassword() != null
+				&& dto.getPassword()
+						.getBytes(StandardCharsets.UTF_8).length > 72) {
+
+			bindingResult.rejectValue(
+					"password",
+					"length",
+					"パスワードは72バイト以内で入力してください");
 		}
 
-		if (adminRegisterDto.getName().length() > 50) {
-			return "氏名は50文字以内で入力してください";
-		}
+		// 確認用パスワードの一致チェック
+		if (!bindingResult.hasFieldErrors("password")
+				&& !bindingResult.hasFieldErrors("confirmPassword")
+				&& dto.getPassword() != null
+				&& !dto.getPassword().equals(dto.getConfirmPassword())) {
 
-		if (adminRegisterDto.getEmail() == null
-				|| !adminRegisterDto.getEmail()
-						.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
-			return "メールアドレスを正しく入力してください";
-		}
-
-		if (adminRegisterDto.getEmail().length() > 255) {
-			return "メールアドレスは255文字以内で入力してください";
-		}
-
-		if (adminRegisterDto.getPassword() == null
-				|| adminRegisterDto.getPassword().isBlank()) {
-			return "パスワードを入力してください";
-		}
-
-		if (adminRegisterDto.getPassword()
-				.getBytes(StandardCharsets.UTF_8).length > 72) {
-			return "パスワードは72バイト以内で入力してください";
-		}
-
-		if (!adminRegisterDto.getPassword()
-				.equals(adminRegisterDto.getConfirmPassword())) {
-			return "パスワードが一致しません";
-		}
-
-		return null;
-
-	}
-
-	// 管理者の登録
-	public String registerAdmin(AdminRegisterDto dto) {
-
-		String error = validateAdmin(dto);
-
-		if (error != null) {
-			return error;
+			bindingResult.rejectValue(
+					"confirmPassword",
+					"mismatch",
+					"パスワードと一致しません");
 		}
 
 		// メールアドレスの重複チェック
-		if (administratorRepository.existsByEmail(dto.getEmail())
-				|| userRepository.existsByEmail(dto.getEmail())) {
+		if (!bindingResult.hasFieldErrors("email")
+				&& dto.getEmail() != null) {
 
-			return "このメールアドレスは既に登録されています";
+			if (administratorRepository.existsByEmail(dto.getEmail())) {
+
+				bindingResult.rejectValue(
+						"email",
+						"duplicate",
+						"このメールアドレスは既に登録されています");
+			}
+		}
+	}
+
+	/**
+	 * 管理者情報を登録する。
+	 *
+	 * @param dto 管理者登録用DTO
+	 * @param bindingResult 入力チェック結果
+	 */
+	public void registerAdmin(
+			AdminRegisterDto dto,
+			BindingResult bindingResult) {
+
+		// 管理者情報の入力チェック
+		validateAdmin(dto, bindingResult);
+
+		// 入力エラーが存在する場合は登録しない
+		if (bindingResult.hasErrors()) {
+			return;
 		}
 
+		// 管理者Entityの生成
 		Administrator admin = new Administrator();
 
+		// 管理者情報の設定
 		admin.setAdministratorName(dto.getName());
 		admin.setEmail(dto.getEmail());
 
@@ -270,8 +282,6 @@ public class AdminService {
 
 		// データベースに保存
 		administratorRepository.save(admin);
-
-		return null;
 	}
 
 	// 配送ステータスの入力チェック

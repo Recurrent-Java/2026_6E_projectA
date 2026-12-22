@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.util.List;
 
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -382,22 +383,27 @@ public class AdminController {
 	// 管理者登録処理
 	@PostMapping("/register")
 	public String register(
-			@ModelAttribute AdminRegisterDto adminRegisterDto,
+			@Valid @ModelAttribute AdminRegisterDto adminRegisterDto,
 			BindingResult bindingResult,
 			Model model) {
 
+		// 管理者登録処理
+		adminService.registerAdmin(
+				adminRegisterDto,
+				bindingResult);
+
+		// 入力エラーが存在する場合
 		if (bindingResult.hasErrors()) {
-			model.addAttribute("error", "入力内容を確認してください");
+
+			// パスワードをクリア
+			adminRegisterDto.setPassword(null);
+			adminRegisterDto.setConfirmPassword(null);
+
+			// 管理者登録画面を再表示
 			return "admin/adminRegister";
 		}
 
-		String error = adminService.registerAdmin(adminRegisterDto);
-
-		if (error != null) {
-			model.addAttribute("error", error);
-			return "admin/adminRegister";
-		}
-
+		// 管理者登録完了画面へ遷移
 		return "redirect:/admin/registerComplete";
 	}
 

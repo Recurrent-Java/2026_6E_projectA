@@ -2,13 +2,9 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-
 	<div th:replace="~{admin/fragment :: meta}"></div>
-
 	<div th:replace="~{admin/fragment :: styles}"></div>
-
 	<title>管理者登録</title>
-
 </head>
 
 <body class="registerPage">
@@ -20,72 +16,81 @@
 	<div th:replace="~{admin/fragment :: nav('register')}"></div>
 
 	<main>
-
 		<h2>管理者登録</h2>
 
+		<!-- 共通エラーメッセージ -->
 		<p th:if="${error != null}" th:text="${error}" class="errorMessage">
 		</p>
 
+		<!-- 成功メッセージ -->
 		<p th:if="${message != null}" th:text="${message}" class="successMessage">
 		</p>
 
+		<!-- 管理者登録フォーム -->
 		<form class="registerForm" th:action="@{/admin/register}" th:object="${adminRegisterDto}" method="post"
-			id="registerForm">
+			id="registerForm" novalidate>
 
+			<!-- 氏名 -->
 			<div class="formGroup">
 				<label for="name">氏名</label>
-				<input type="text" id="name" th:field="*{name}" required>
+
+				<input type="text" id="name" th:field="*{name}">
+
+				<!-- 氏名のエラーメッセージ -->
+				<p th:if="${#fields.hasErrors('name')}" th:text="${#fields.errors('name')[0]}" class="fieldError">
+				</p>
 			</div>
 
+			<!-- メールアドレス -->
 			<div class="formGroup">
 				<label for="email">メールアドレス</label>
-				<input type="email" id="email" th:field="*{email}" required>
+
+				<input type="email" id="email" th:field="*{email}">
+
+				<!-- メールアドレスのエラーメッセージ -->
+				<p th:if="${#fields.hasErrors('email')}" th:text="${#fields.errors('email')[0]}" class="fieldError">
+				</p>
 			</div>
 
+			<!-- パスワード -->
 			<div class="formGroup">
 				<label for="password">パスワード</label>
-				<input type="password" id="password" name="password" autocomplete="new-password" required>
+
+				<input type="password" id="password" name="password" autocomplete="new-password">
+
+				<!-- パスワードのエラーメッセージ -->
+				<p th:if="${#fields.hasErrors('password')}" th:text="${#fields.errors('password')[0]}"
+					class="fieldError">
+				</p>
 			</div>
 
+			<!-- 確認用パスワード -->
 			<div class="formGroup">
 				<label for="confirmPassword">
 					パスワード（確認用）
 				</label>
-				<input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required>
+
+				<input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password">
+
+				<!-- 確認用パスワードのエラーメッセージ -->
+				<p th:if="${#fields.hasErrors('confirmPassword')}" th:text="${#fields.errors('confirmPassword')[0]}"
+					class="fieldError">
+				</p>
 			</div>
 
+			<!-- 操作ボタン -->
 			<div class="buttonArea">
-
-				<a th:href="@{/admin/home}" class="backButton">戻る</a>
+				<a th:href="@{/admin/home}" class="backButton">
+					戻る
+				</a>
 
 				<button type="submit" class="actionButton">
 					登録
 				</button>
-
 			</div>
 
 		</form>
-
 	</main>
-
-	<script>
-		document.getElementById("registerForm")
-			.addEventListener("submit", function (event) {
-
-				const password =
-					document.getElementById("password").value;
-
-				const confirmPassword =
-					document.getElementById("confirmPassword").value;
-
-				if (password !== confirmPassword) {
-					event.preventDefault();
-					alert("パスワードが一致していません。");
-				}
-
-			});
-	</script>
-
 </body>
 
 </html>

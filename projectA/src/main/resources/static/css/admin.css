@@ -826,3 +826,18 @@ dialog p {
 .productPage .allergyBox input:disabled {
 	cursor: not-allowed;
 }
+
+/* ==============================
+   管理者登録画面：項目別エラー
+============================== */
+
+/* 入力欄直下のエラーメッセージ */
+.registerPage .registerForm .fieldError {
+	color: #D32F2F;
+	font-size: 13px;
+	font-weight: normal;
+	text-align: left;
+	line-height: 1.5;
+	margin: 4px 0 0;
+	overflow-wrap: anywhere;
+}
