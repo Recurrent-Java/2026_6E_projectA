@@ -183,6 +183,7 @@ public class WebSecurityConfig {
 										"/login",
 										"/register",
 										"/error",
+										"/ranking",
 										"/products",
 										"/allergyRegistration",
 										"/aboutAllergy",

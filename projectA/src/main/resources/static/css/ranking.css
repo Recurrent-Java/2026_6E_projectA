@@ -1,0 +1,375 @@
+@charset "UTF-8";
+
+
+
+/* =====================================
+   人気ランキングページ
+===================================== */
+
+.ranking-page {
+    background: #fffaf2;
+    min-height: 80vh;
+    padding: 50px 20px 80px;
+    color: #4b2922;
+}
+
+/* =====================================
+   ページタイトル
+===================================== */
+
+.ranking-heading {
+    margin: 0 auto 35px;
+}
+
+.ranking-subtitle {
+    color: #b18a3c;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.ranking-heading h1 {
+    color: #8b1e1e;
+    font-size: 34px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.ranking-description {
+    color: #76564c;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.ranking-period {
+    display: inline-block;
+    background: #8b1e1e;
+    color: #fffaf2;
+    border: 1px solid #c9a44d;
+    border-radius: 30px;
+    padding: 8px 25px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* =====================================
+   ランキング切り替えタブ
+===================================== */
+
+.ranking-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 35px auto 45px;
+}
+
+.ranking-tab {
+    display: inline-block;
+    min-width: 190px;
+    padding: 14px 25px;
+    text-align: center;
+    text-decoration: none;
+    color: #8b1e1e;
+    background: #fff;
+    border: 1px solid #c9a44d;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.ranking-tab:hover {
+    background: #f7e7d9;
+    color: #8b1e1e;
+}
+
+.ranking-tab.active {
+    background: #8b1e1e;
+    color: #fff;
+    border-color: #8b1e1e;
+    box-shadow: 0 4px 10px rgba(90, 20, 20, 0.2);
+}
+
+/* =====================================
+   各ランキングのタイトル
+===================================== */
+
+.ranking-section-title {
+    text-align: center;
+    color: #8b1e1e;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.ranking-content {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* =====================================
+   TOP3
+===================================== */
+
+.top-ranking {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 25px;
+    margin-bottom: 60px;
+}
+
+.top-card {
+    position: relative;
+    width: 30%;
+    max-width: 310px;
+    min-height: 370px;
+    padding: 25px 20px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #ead8b5;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(95, 48, 30, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.top-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(95, 48, 30, 0.16);
+}
+
+.rank-first {
+    min-height: 410px;
+    border: 3px solid #d5aa42;
+    background: linear-gradient(
+        180deg,
+        #fff9e9,
+        #fff
+    );
+}
+
+.rank-second {
+    border-top: 5px solid #b8b8b8;
+}
+
+.rank-third {
+    border-top: 5px solid #b8794d;
+}
+
+/* メダル */
+
+.rank-medal {
+    font-size: 38px;
+    margin-bottom: 5px;
+}
+
+.rank-number {
+    color: #8b1e1e;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+/* ランキング画像 */
+
+.soup-image {
+    width: 175px;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #f0dfbd;
+    margin: 0 auto 18px;
+    display: block;
+    background: #fffaf2;
+}
+
+.top-card h2 {
+    color: #5a2b22;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* 注文数 */
+
+.order-count {
+    color: #8b1e1e;
+    font-size: 15px;
+}
+
+.order-count strong {
+    color: #b18a3c;
+    font-size: 27px;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+/* =====================================
+   4位以下
+===================================== */
+
+.other-ranking {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.other-ranking > h2 {
+    color: #8b1e1e;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.other-ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.other-ranking-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #fff;
+    border: 1px solid #ead8b5;
+    border-radius: 14px;
+    padding: 15px 25px;
+    box-shadow: 0 3px 10px rgba(95, 48, 30, 0.06);
+    transition: 0.3s;
+}
+
+.other-ranking-card:hover {
+    transform: translateX(5px);
+    background: #fff9f1;
+}
+
+.other-rank-number {
+    min-width: 55px;
+    color: #8b1e1e;
+    font-size: 21px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.other-soup-image {
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #ead8b5;
+    background: #fffaf2;
+}
+
+.other-soup-info {
+    flex: 1;
+}
+
+.other-soup-info h3 {
+    color: #5a2b22;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.other-soup-info p {
+    color: #76564c;
+    font-size: 14px;
+    margin: 0;
+}
+
+.other-soup-info strong {
+    color: #b18a3c;
+    font-size: 19px;
+}
+
+/* =====================================
+   ランキングデータなし
+===================================== */
+
+.no-ranking {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 50px 20px;
+    background: #fff;
+    border: 1px solid #ead8b5;
+    border-radius: 15px;
+    color: #76564c;
+}
+
+/* =====================================
+   スマートフォン対応
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+    .ranking-page {
+        padding: 35px 15px 55px;
+    }
+
+    .ranking-heading h1 {
+        font-size: 27px;
+    }
+
+    .ranking-description {
+        font-size: 13px;
+    }
+
+    .ranking-tabs {
+        gap: 8px;
+        margin: 25px auto 35px;
+    }
+
+    .ranking-tab {
+        min-width: 0;
+        flex: 1;
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+
+    .ranking-section-title {
+        font-size: 21px;
+    }
+
+    .top-ranking {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .top-card,
+    .rank-first {
+        width: 100%;
+        max-width: 360px;
+        min-height: auto;
+    }
+
+    .soup-image {
+        width: 155px;
+        height: 155px;
+    }
+
+    .other-ranking-card {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .other-rank-number {
+        min-width: 40px;
+        font-size: 17px;
+    }
+
+    .other-soup-image {
+        width: 65px;
+        height: 65px;
+    }
+
+    .other-soup-info h3 {
+        font-size: 16px;
+    }
+
+    .other-soup-info p {
+        font-size: 12px;
+    }
+}

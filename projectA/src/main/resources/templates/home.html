@@ -27,18 +27,21 @@
 		<section class="main-visual">
 			<div class="swiper main-swiper">
 				<div class="swiper-wrapper">
+					
 					<!-- スライド1枚目 -->
 					<div class="swiper-slide">
 						<a th:href="@{/products}">
 							<img th:src="@{/images/topberner.png}" alt="おうちで楽しむ、本格麻辣湯" class="main-visual-img">
 						</a>
 					</div>
+					
 					<!-- スライド2枚目 -->
 					<div class="swiper-slide">
-						<a th:href="@{/products(set='standard')}">
-							<img th:src="@{/images/topberner.png}" alt="麻辣湯セットバナー" class="main-visual-img">
+						<a th:href="@{/ranking}">
+							<img th:src="@{/images/ranking-banner.png}" alt="人気スープランキング" class="main-visual-img">
 						</a>
 					</div>
+					
 					<!-- スライド3枚目 -->
 					<div class="swiper-slide">
 						<a th:href="@{/products(set='shrimp')}">

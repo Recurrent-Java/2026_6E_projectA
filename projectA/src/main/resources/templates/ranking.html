@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<!-- 共通META -->
+	<th:block th:replace="~{fragment :: meta}"></th:block>
+
+	<title>人気ランキング | いただき麻辣湯</title>
+
+	<!-- 共通CSS -->
+	<th:block th:replace="~{fragment :: styles}"></th:block>
+
+	<!-- ランキング専用CSS -->
+	<link rel="stylesheet" th:href="@{/css/ranking.css}">
+</head>
+
+<body>
+
+	<!-- 共通ヘッダー -->
+	<th:block th:replace="~{fragment :: header}"></th:block>
+
+	<!-- 共通ナビゲーション -->
+	<th:block th:replace="~{fragment :: nav}"></th:block>
+
+	<main class="ranking-page">
+
+		<!-- ページタイトル -->
+		<section class="ranking-heading text-center">
+			<p class="ranking-subtitle">POPULAR RANKING</p>
+
+			<h1>人気ランキング</h1>
+
+			<p class="ranking-description">
+				みんなに選ばれている人気のスープと具材をご紹介！
+			</p>
+
+			<span class="ranking-period">累計注文数ランキング</span>
+		</section>
+
+		<!-- ランキング切り替え -->
+		<div class="ranking-tabs">
+
+			<a th:href="@{/ranking(type='soup')}" th:classappend="${rankingType == 'soup'} ? ' active' : ''"
+				class="ranking-tab">
+				スープランキング
+			</a>
+
+			<a th:href="@{/ranking(type='ingredient')}" th:classappend="${rankingType == 'ingredient'} ? ' active' : ''"
+				class="ranking-tab">
+				具材ランキング
+			</a>
+
+		</div>
+
+
+		<!-- ================================= -->
+		<!-- スープランキング -->
+		<!-- ================================= -->
+
+		<section th:if="${rankingType == 'soup'}">
+
+			<h2 class="ranking-section-title">人気スープランキング</h2>
+
+			<!-- データが存在する場合 -->
+			<section th:if="${not #lists.isEmpty(soupRankingList)}" class="ranking-content">
+
+				<!-- TOP3 -->
+				<div class="top-ranking">
+
+					<!-- 1位 -->
+					<div class="top-card rank-first" th:if="${#lists.size(soupRankingList) >= 1}">
+
+						<div class="rank-medal">🥇</div>
+						<p class="rank-number">第1位</p>
+
+						<img class="soup-image" th:if="${soupRankingList[0].imageFileName != null}"
+							th:src="@{/images/{file}(file=${soupRankingList[0].imageFileName})}"
+							th:alt="${soupRankingList[0].soupName}">
+
+						<h2 th:text="${soupRankingList[0].soupName}"></h2>
+
+						<p class="order-count">
+							<strong th:text="${soupRankingList[0].orderCount}"></strong>
+							<span>杯</span>
+						</p>
+					</div>
+
+					<!-- 2位 -->
+					<div class="top-card rank-second" th:if="${#lists.size(soupRankingList) >= 2}">
+
+						<div class="rank-medal">🥈</div>
+						<p class="rank-number">第2位</p>
+
+						<img class="soup-image" th:if="${soupRankingList[1].imageFileName != null}"
+							th:src="@{/images/{file}(file=${soupRankingList[1].imageFileName})}"
+							th:alt="${soupRankingList[1].soupName}">
+
+						<h2 th:text="${soupRankingList[1].soupName}"></h2>
+
+						<p class="order-count">
+							<strong th:text="${soupRankingList[1].orderCount}"></strong>
+							<span>杯</span>
+						</p>
+					</div>
+
+					<!-- 3位 -->
+					<div class="top-card rank-third" th:if="${#lists.size(soupRankingList) >= 3}">
+
+						<div class="rank-medal">🥉</div>
+						<p class="rank-number">第3位</p>
+
+						<img class="soup-image" th:if="${soupRankingList[2].imageFileName != null}"
+							th:src="@{/images/{file}(file=${soupRankingList[2].imageFileName})}"
+							th:alt="${soupRankingList[2].soupName}">
+
+						<h2 th:text="${soupRankingList[2].soupName}"></h2>
+
+						<p class="order-count">
+							<strong th:text="${soupRankingList[2].orderCount}"></strong>
+							<span>杯</span>
+						</p>
+					</div>
+
+				</div>
+
+				<!-- 4位以下 -->
+				<section class="other-ranking" th:if="${#lists.size(soupRankingList) > 3}">
+
+					<h2>その他の人気スープ</h2>
+
+					<div class="other-ranking-list">
+
+						<div class="other-ranking-card" th:each="ranking, stat : ${soupRankingList}"
+							th:if="${stat.index >= 3}">
+
+							<span class="other-rank-number" th:text="${stat.index + 1} + '位'">
+							</span>
+
+							<img class="other-soup-image" th:if="${ranking.imageFileName != null}"
+								th:src="@{/images/{file}(file=${ranking.imageFileName})}"
+								th:alt="${ranking.soupName}">
+
+							<div class="other-soup-info">
+
+								<h3 th:text="${ranking.soupName}"></h3>
+
+								<p>
+									注文数：
+									<strong th:text="${ranking.orderCount}"></strong>
+									杯
+								</p>
+
+							</div>
+						</div>
+
+					</div>
+				</section>
+
+			</section>
+
+			<!-- データがない場合 -->
+			<section th:if="${#lists.isEmpty(soupRankingList)}" class="no-ranking text-center">
+
+				<p>現在、スープランキングデータはありません。</p>
+
+			</section>
+
+		</section>
+
+
+		<!-- ================================= -->
+		<!-- 具材ランキング -->
+		<!-- ================================= -->
+
+		<section th:if="${rankingType == 'ingredient'}">
+
+			<h2 class="ranking-section-title">人気具材ランキング</h2>
+
+			<!-- データが存在する場合 -->
+			<section th:if="${not #lists.isEmpty(ingredientRankingList)}" class="ranking-content">
+
+				<!-- TOP3 -->
+				<div class="top-ranking">
+
+					<!-- 1位 -->
+					<div class="top-card rank-first" th:if="${#lists.size(ingredientRankingList) >= 1}">
+
+						<div class="rank-medal">🥇</div>
+						<p class="rank-number">第1位</p>
+
+						<img class="soup-image" th:if="${ingredientRankingList[0].imageFileName != null}"
+							th:src="@{/images/{file}(file=${ingredientRankingList[0].imageFileName})}"
+							th:alt="${ingredientRankingList[0].ingredientName}">
+
+						<h2 th:text="${ingredientRankingList[0].ingredientName}"></h2>
+
+						<p class="order-count">
+							<strong th:text="${ingredientRankingList[0].orderCount}"></strong>
+							<span>個</span>
+						</p>
+					</div>
+
+					<!-- 2位 -->
+					<div class="top-card rank-second" th:if="${#lists.size(ingredientRankingList) >= 2}">
+
+						<div class="rank-medal">🥈</div>
+						<p class="rank-number">第2位</p>
+
+						<img class="soup-image" th:if="${ingredientRankingList[1].imageFileName != null}"
+							th:src="@{/images/{file}(file=${ingredientRankingList[1].imageFileName})}"
+							th:alt="${ingredientRankingList[1].ingredientName}">
+
+						<h2 th:text="${ingredientRankingList[1].ingredientName}"></h2>
+
+						<p class="order-count">
+							<strong th:text="${ingredientRankingList[1].orderCount}"></strong>
+							<span>個</span>
+						</p>
+					</div>
+
+					<!-- 3位 -->
+					<div class="top-card rank-third" th:if="${#lists.size(ingredientRankingList) >= 3}">
+
+						<div class="rank-medal">🥉</div>
+						<p class="rank-number">第3位</p>
+
+						<img class="soup-image" th:if="${ingredientRankingList[2].imageFileName != null}"
+							th:src="@{/images/{file}(file=${ingredientRankingList[2].imageFileName})}"
+							th:alt="${ingredientRankingList[2].ingredientName}">
+
+						<h2 th:text="${ingredientRankingList[2].ingredientName}"></h2>
+
+						<p class="order-count">
+							<strong th:text="${ingredientRankingList[2].orderCount}"></strong>
+							<span>個</span>
+						</p>
+					</div>
+
+				</div>
+
+				<!-- 4位以下 -->
+				<section class="other-ranking" th:if="${#lists.size(ingredientRankingList) > 3}">
+
+					<h2>その他の人気具材</h2>
+
+					<div class="other-ranking-list">
+
+						<div class="other-ranking-card" th:each="ranking, stat : ${ingredientRankingList}"
+							th:if="${stat.index >= 3}">
+
+							<span class="other-rank-number" th:text="${stat.index + 1} + '位'">
+							</span>
+
+							<img class="other-soup-image" th:if="${ranking.imageFileName != null}"
+								th:src="@{/images/{file}(file=${ranking.imageFileName})}"
+								th:alt="${ranking.ingredientName}">
+
+							<div class="other-soup-info">
+
+								<h3 th:text="${ranking.ingredientName}"></h3>
+
+								<p>
+									注文数：
+									<strong th:text="${ranking.orderCount}"></strong>
+									個
+								</p>
+
+							</div>
+						</div>
+
+					</div>
+				</section>
+
+			</section>
+
+			<!-- データがない場合 -->
+			<section th:if="${#lists.isEmpty(ingredientRankingList)}" class="no-ranking text-center">
+
+				<p>現在、具材ランキングデータはありません。</p>
+
+			</section>
+
+		</section>
+
+	</main>
+
+	<!-- 共通フッター -->
+	<th:block th:replace="~{fragment :: footer}"></th:block>
+
+</body>
+
+</html>
