@@ -22,12 +22,14 @@
 
 /* 白い説明文エリア */
 .guide-content {
-	background-color: var(--bg-base1);
-	color: var(--text-base);
-	width: 720px;
-	margin-inline: auto;
-	border-radius: 40px;
-	padding: 45px 25px;
+    background-color: var(--bg-base1);
+    color: var(--text-base);
+    width: 100%;
+    max-width: 720px;
+    box-sizing: border-box;
+    margin-inline: auto;
+    border-radius: 40px;
+    padding: 45px 25px;
 }
 
 /* 各説明項目 */
@@ -125,6 +127,17 @@
 
 	.guide-content h2 {
 		font-size: 16px;
+	}
+	
+	.guide-content p,
+	.guide-content ol,
+	.guide-content ul {
+	    font-size: 13px;
+	    line-height: 1.7;
+	}
+
+	.guide-caution {
+	    font-size: 12px;
 	}
 
 }
