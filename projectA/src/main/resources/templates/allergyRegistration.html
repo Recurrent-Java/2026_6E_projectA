@@ -45,7 +45,8 @@
 
 				<div class="allergyRegistration-status">
 
-					<button type="button" class="allergyRegistration-choice" data-status="yes" aria-pressed="false">
+					<button type="button" class="allergyRegistration-choice active" data-status="yes"
+						aria-pressed="true">
 						あり
 					</button>
 
@@ -53,51 +54,47 @@
 						なし
 					</button>
 
-					<button type="button" class="allergyRegistration-choice active" data-status="unanswered"
-						aria-pressed="true">
-						未回答
-					</button>
-
 				</div>
 
+				<!-- アレルギーの選択状態 -->
 				<input type="hidden" id="allergyStatus" name="allergyStatus"
-					th:value="${allergyStatus != null ? allergyStatus : 'unanswered'}">
+					th:value="${allergyStatus != null ? allergyStatus : 'yes'}">
 
 				<!-- アレルギー情報 -->
 				<h2>■ アレルギー情報</h2>
 
 				<div class="allergyRegistration-grid" th:with="imageMap=${ {
-				        1: 'allergy-shrimp.png',
-				        2: 'crab.png',
-				        3: 'wheat.png',
-				        4: 'soba.png',
-				        5: 'egg.png',
-				        6: 'milk.png',
-				        7: 'peanut.png',
-				        8: 'walnut.png',
-				        9: 'cashew.png',
-				        10: 'sesame.png',
-				        11: 'soybean.png',
-				        12: 'pork.png',
-				        13: 'beef.png',
-				        14: 'chicken.png',
-				        15: 'fish.png'
-				    } }">
+                        1: 'allergy-shrimp.png',
+                        2: 'crab.png',
+                        3: 'wheat.png',
+                        4: 'soba.png',
+                        5: 'egg.png',
+                        6: 'milk.png',
+                        7: 'peanut.png',
+                        8: 'walnut.png',
+                        9: 'cashew.png',
+                        10: 'sesame.png',
+                        11: 'soybean.png',
+                        12: 'pork.png',
+                        13: 'beef.png',
+                        14: 'chicken.png',
+                        15: 'fish.png'
+                    } }">
 
 					<!-- アレルゲンマスタから一覧を表示 -->
 					<label class="allergyRegistration-item" th:each="allergen : ${allergenList}">
 
 						<input type="checkbox" name="allergies" th:value="${allergen.allergenId}" th:checked="${selectedAllergenIds != null
-								and selectedAllergenIds.contains(allergen.allergenId)}">
+                                and selectedAllergenIds.contains(allergen.allergenId)}">
 
 						<img th:if="${imageMap[allergen.allergenId] != null}"
 							th:src="@{/images/{fileName}(fileName=${imageMap[allergen.allergenId]})}" alt="">
 
 						<span th:text="${allergen.allergenId == 5
-							? 'たまご'
-							: allergen.allergenId == 6
-								? '乳製品'
-								: allergen.allergenName}">
+                            ? 'たまご'
+                            : allergen.allergenId == 6
+                                ? '乳製品'
+                                : allergen.allergenName}">
 						</span>
 
 					</label>
@@ -118,15 +115,20 @@
 				<!-- ボタン -->
 				<div class="allergyRegistration-buttons">
 
-					<a th:href="@{/login}" class="allergyRegistration-back">
-						戻る
-					</a>
+					<button type="button" id="unansweredButton" class="allergyRegistration-unanswered">
+						未回答
+					</button>
 
 					<button type="submit" class="allergyRegistration-save">
 						保存する
 					</button>
 
 				</div>
+
+				<!-- 画面遷移についての説明 -->
+				<p class="allergyRegistration-transitionNote">
+					どちらのボタンを押しても、ログイン画面へ進みます。
+				</p>
 
 			</form>
 
@@ -143,16 +145,24 @@
 	<!-- アレルギー登録画面用JavaScript -->
 	<script>
 
-		const form = document.getElementById("allergyRegistration-form");
+		const form = document.getElementById(
+			"allergyRegistration-form"
+		);
 
 		const statusButtons = form.querySelectorAll(
 			".allergyRegistration-choice"
 		);
 
-		const allergyStatus = document.getElementById("allergyStatus");
+		const allergyStatus = document.getElementById(
+			"allergyStatus"
+		);
 
 		const allergyCheckboxes = form.querySelectorAll(
 			'input[name="allergies"]'
+		);
+
+		const unansweredButton = document.getElementById(
+			"unansweredButton"
 		);
 
 
@@ -185,7 +195,7 @@
 		}
 
 
-		// 選択ボタンを押したとき
+		// あり・なしボタンを押したとき
 		statusButtons.forEach(function (button) {
 
 			button.addEventListener("click", function () {
@@ -207,6 +217,31 @@
 				updateAllergyStatus(status);
 
 			});
+
+		});
+
+
+		// 未回答ボタンを押したとき
+		unansweredButton.addEventListener("click", function () {
+
+			const hasInput = form.querySelector(
+				'input[name="allergies"]:checked'
+			);
+
+			// 選択済みのアレルギー情報がある場合
+			if (hasInput) {
+
+				if (!confirm("選択したアレルギー情報をクリアしますか？")) {
+					return;
+				}
+
+			}
+
+			// 未回答に変更
+			updateAllergyStatus("unanswered");
+
+			// 未回答として登録処理を実行
+			form.requestSubmit();
 
 		});
 
