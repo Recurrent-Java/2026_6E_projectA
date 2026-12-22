@@ -13,7 +13,7 @@ import com.recurrent.projectA.entity.Soup;
 
 public interface SoupRepository
 		extends JpaRepository<Soup, Integer> {
-	
+
 	// スープを全件取得する（削除済みを含む）
 	List<Soup> findAll();
 
@@ -25,8 +25,8 @@ public interface SoupRepository
 
 	// 指定されたスープIDの削除されていないスープを取得する
 	Optional<Soup> findBySoupIdAndIsDeletedFalse(
-	        Integer soupId);
-	
+			Integer soupId);
+
 	/**
 	 * スープを論理削除する。
 	 *
@@ -36,14 +36,28 @@ public interface SoupRepository
 	@Transactional
 	@Modifying
 	@Query("""
-	    UPDATE Soup s
-	    SET s.isDeleted = true,
-	        s.deletedAt = CURRENT_TIMESTAMP
-	    WHERE s.soupId = :soupId
-	      AND s.isDeleted = false
-	    """)
-	int logicalDeleteById(
-	    @Param("soupId") Integer soupId
-	);
+			UPDATE Soup s
+			SET s.isDeleted = true,
+			    s.deletedAt = CURRENT_TIMESTAMP
+			WHERE s.soupId = :soupId
+			  AND s.isDeleted = false
+			""")
+	int logicalDeleteById(@Param("soupId") Integer soupId);
 
+	/**
+	 * スープの論理削除を解除する。
+	 *
+	 * @param soupId スープID
+	 * @return 更新件数
+	 */
+	@Transactional
+	@Modifying
+	@Query("""
+			UPDATE Soup s
+			SET s.isDeleted = false,
+			    s.deletedAt = NULL
+			WHERE s.soupId = :soupId
+			  AND s.isDeleted = true
+			""")
+	int restoreById(@Param("soupId") Integer soupId);
 }
