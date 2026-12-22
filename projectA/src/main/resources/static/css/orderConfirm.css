@@ -5,258 +5,251 @@
 ================================= */
 
 .order-confirm-page {
-    background-color: #FFFFFF;
-    color: #3A0705;
-    padding: 25px 80px 30px;
-    min-height: 70vh;
-    box-sizing: border-box;
+	background-color: #FFFFFF;
+	color: #3A0705;
+	padding: 25px 80px 35px;
+	box-sizing: border-box;
+	min-height: 70vh;
 }
 
 .order-confirm-page * {
-    box-sizing: border-box;
+	box-sizing: border-box;
 }
 
 /* コンテンツ幅 */
-
 .order-confirm-container {
-    width: 100%;
-    max-width: 1120px;
-    margin: 0 auto;
+	width: 100%;
+	max-width: 1120px;
+	margin: 0 auto;
 }
 
 /* ベージュの背景 */
-
 .order-confirm-panel {
-    background-color: #F7F2ED;
-    padding: 80px 85px 45px;
-	border-radius: 20px;
+	padding: 20px 60px 35px;
+	background-color: #FAF5F0;
+	border-radius: 16px;
 }
 
 /* ご注文内容の見出し */
-
 .order-confirm-page .page-title {
-    font-size: 24px;
-    font-weight: bold;
-    text-align: left;
-    color: #963B30;
-    margin: 0 0 20px;
+	margin: 0 0 15px;
+	transform: translateY(-4px);
+	font-size: 26px;
+	font-weight: bold;
+	text-align: left;
+	color: #570B08;
 }
 
 /* 注文内容エリア */
-
 .order-confirm-content {
-    width: 100%;
-    max-width: 850px;
-    margin: 0 auto;
-    background-color: transparent;
-    padding: 0;
+	width: 100%;
+	background-color: #FFFFFF;
+	border-radius: 16px;
+	padding: 30px 35px;
+	height: auto;
+	min-height: 0;
 }
+
 
 /* =================================
    注文内容テーブル
 ================================= */
 
 .confirm-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 16px;
-    margin-bottom: 25px;
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 16px;
+	margin-bottom: 25px;
 }
 
 /* テーブル見出し */
-
 .confirm-table thead th {
-    background-color: #D9D9D9;
-    color: #570B08;
-    padding: 15px 18px;
-    text-align: center;
-    font-weight: bold;
+	background-color: #D9D9D9;
+	color: #570B08;
+	padding: 15px 18px;
+	text-align: center;
+	font-weight: bold;
 }
 
 .confirm-table thead th:first-child {
-    width: 60%;
-    text-align: left;
+	width: 60%;
+	text-align: left;
 }
 
 .confirm-table thead th:nth-child(2),
 .confirm-table thead th:nth-child(3) {
-    width: 20%;
+	width: 20%;
 }
 
 /* 商品一覧 */
-
 .confirm-table tbody td {
-    padding: 12px 18px;
-    border-bottom: 1px dotted #570B08;
-    text-align: center;
-    font-weight: bold;
+	padding: 12px 18px;
+	border-bottom: 1px dotted #570B08;
+	text-align: center;
+	font-weight: bold;
 }
 
 .confirm-table tbody td:first-child {
-    text-align: left;
+	text-align: left;
 }
 
 /* 支払合計 */
-
 .confirm-table tfoot th,
 .confirm-table tfoot td {
-    padding: 18px;
-    font-weight: bold;
-    background-color: transparent;
+	padding: 18px;
+	font-weight: bold;
+	background-color: transparent;
 }
 
 .confirm-table tfoot th {
-    color: #963B30;
-    text-align: left;
+	color: #963B30;
+	text-align: left;
 }
 
 .confirm-table tfoot td {
-    color: #570B08;
-    text-align: center;
+	color: #570B08;
+	text-align: center;
 }
+
 
 /* =================================
    配送先・支払方法
 ================================= */
 
 .confirm-information {
-    margin: 20px 0 0;
+	margin: 20px 0 0;
 }
 
 /* 横並び */
-
 .confirm-info-row {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 20px;
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	margin-bottom: 20px;
 }
 
 /* 項目名 */
-
 .confirm-info-label {
-    width: 115px;
-    flex-shrink: 0;
-    font-size: 18px;
-    font-weight: bold;
-    color: #3A0705;
+	width: 115px;
+	flex-shrink: 0;
+	font-size: 18px;
+	font-weight: bold;
+	color: #3A0705;
 }
 
 /* 配送先住所・支払方法 */
-
 .confirm-info-value {
-    font-size: 18px;
-    line-height: 1.6;
-    color: #3A0705;
-    overflow-wrap: anywhere;
-    min-width: 0;
+	font-size: 18px;
+	line-height: 1.6;
+	color: #3A0705;
+	overflow-wrap: anywhere;
+	min-width: 0;
 }
 
 /* 変更ボタン */
-
 .confirm-change-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 125px;
-    padding: 3px 12px;
-    background-color: #FFFFFF;
-    color: #570B08;
-    border: 1px solid #570B08;
-    border-radius: 20px;
-    text-decoration: none;
-    font-size: 13px;
-    line-height: 1.4;
-    cursor: pointer;
-    transition: background-color 0.2s;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 125px;
+	padding: 3px 12px;
+	background-color: #FFFFFF;
+	color: #570B08;
+	border: 1px solid #570B08;
+	border-radius: 20px;
+	text-decoration: none;
+	font-size: 13px;
+	line-height: 1.4;
+	cursor: pointer;
+	transition: background-color 0.2s;
 }
 
 .confirm-change-button:hover {
-    background-color: #EDE2D9;
+	background-color: #EDE2D9;
 }
+
 
 /* =================================
    ご注文時の注意事項
 ================================= */
 
 .confirm-notice {
-    background-color: #D9D9D9;
-    color: #570B08;
-    padding: 12px 24px;
-    margin-top: 70px;
-    margin-bottom: 35px;
+	background-color: #D9D9D9;
+	color: #570B08;
+	padding: 12px 24px;
+	margin-top: 70px;
+	margin-bottom: 35px;
 }
 
 .confirm-notice p {
-    font-size: 18px;
-    line-height: 1.5;
-    margin: 0;
+	font-size: 18px;
+	line-height: 1.5;
+	margin: 0;
 }
 
 .confirm-notice-title {
-    color: #963B30;
-    font-weight: bold;
+	color: #963B30;
+	font-weight: bold;
 }
+
 
 /* =================================
    下部ボタン
 ================================= */
 
 .confirm-actions {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
 }
 
 .confirm-back-button,
 .confirm-submit-button {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    width: 240px;
-    max-width: 100%;
-    padding: 8px 20px;
-    border: 1px solid #791710;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: bold;
-    line-height: 1.5;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color 0.2s;
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	width: 240px;
+	max-width: 100%;
+	padding: 8px 20px;
+	border: 1px solid #791710;
+	border-radius: 10px;
+	font-size: 16px;
+	font-weight: bold;
+	line-height: 1.5;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.2s;
 }
 
 /* 注文を修正する */
-
 .confirm-back-button {
-    background-color: #FFFFFF;
-    color: #791710;
+	background-color: #FFFFFF;
+	color: #791710;
 }
 
 .confirm-back-button:hover {
-    background-color: #EDE2D9;
+	background-color: #EDE2D9;
 }
 
 /* 注文を確定する */
-
 .confirm-submit-button {
-    background-color: #791710;
-    color: #FFFFFF;
+	background-color: #791710;
+	color: #FFFFFF;
 }
 
 .confirm-submit-button:hover {
-    background-color: #963B30;
+	background-color: #963B30;
 }
 
 /* 注文確定できない場合 */
-
 .confirm-submit-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+	opacity: 0.5;
+	cursor: not-allowed;
 }
+
 
 /* =================================
    タブレット対応
@@ -264,28 +257,28 @@
 
 @media screen and (max-width: 1024px) {
 
-    .order-confirm-page {
-        padding: 25px 40px 30px;
-    }
+	.order-confirm-page {
+		padding: 25px 40px 30px;
+	}
 
-    .order-confirm-panel {
-        padding: 50px 40px 35px;
-    }
+	.order-confirm-panel {
+		padding: 40px 40px 35px;
+	}
 
-    .confirm-info-row {
-        gap: 15px;
-    }
+	.confirm-info-row {
+		gap: 15px;
+	}
 
-    .confirm-info-label {
-        width: 100px;
-        font-size: 16px;
-    }
+	.confirm-info-label {
+		width: 100px;
+		font-size: 16px;
+	}
 
-    .confirm-info-value {
-        font-size: 16px;
-    }
-
+	.confirm-info-value {
+		font-size: 16px;
+	}
 }
+
 
 /* =================================
    スマートフォン対応
@@ -293,69 +286,72 @@
 
 @media screen and (max-width: 767px) {
 
-    .order-confirm-page {
-        padding: 20px 10px 30px;
-    }
+	.order-confirm-page {
+		padding: 20px 10px 30px;
+	}
 
-    .order-confirm-panel {
-        padding: 30px 15px;
-    }
+	.order-confirm-panel {
+		padding: 30px 15px;
+	}
 
-    .order-confirm-page .page-title {
-        font-size: 20px;
-    }
+	.order-confirm-page .page-title {
+		font-size: 20px;
+	}
 
-    .confirm-table {
-        font-size: 13px;
-    }
+	.order-confirm-content {
+		padding: 20px 15px;
+	}
 
-    .confirm-table thead th,
-    .confirm-table tbody td,
-    .confirm-table tfoot th,
-    .confirm-table tfoot td {
-        padding: 10px 8px;
-    }
+	.confirm-table {
+		font-size: 13px;
+	}
 
-    .confirm-info-row {
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 20px;
-    }
+	.confirm-table thead th,
+	.confirm-table tbody td,
+	.confirm-table tfoot th,
+	.confirm-table tfoot td {
+		padding: 10px 8px;
+	}
 
-    .confirm-info-label {
-        width: 100%;
-        font-size: 16px;
-    }
+	.confirm-info-row {
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-bottom: 20px;
+	}
 
-    .confirm-info-value {
-        flex: 1;
-        font-size: 14px;
-    }
+	.confirm-info-label {
+		width: 100%;
+		font-size: 16px;
+	}
 
-    .confirm-change-button {
-        width: 100px;
-        font-size: 12px;
-    }
+	.confirm-info-value {
+		flex: 1;
+		font-size: 14px;
+	}
 
-    .confirm-notice {
-        padding: 12px 15px;
-        margin-top: 35px;
-        margin-bottom: 25px;
-    }
+	.confirm-change-button {
+		width: 100px;
+		font-size: 12px;
+	}
 
-    .confirm-notice p {
-        font-size: 14px;
-    }
+	.confirm-notice {
+		padding: 12px 15px;
+		margin-top: 35px;
+		margin-bottom: 25px;
+	}
 
-    .confirm-actions {
-        flex-direction: column;
-        gap: 12px;
-    }
+	.confirm-notice p {
+		font-size: 14px;
+	}
 
-    .confirm-back-button,
-    .confirm-submit-button {
-        width: 100%;
-        font-size: 14px;
-    }
+	.confirm-actions {
+		flex-direction: column;
+		gap: 12px;
+	}
 
+	.confirm-back-button,
+	.confirm-submit-button {
+		width: 100%;
+		font-size: 14px;
+	}
 }

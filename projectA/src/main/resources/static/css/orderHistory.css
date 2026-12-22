@@ -1,3 +1,4 @@
+@charset "UTF-8";
 
 /* =================================
    注文履歴画面
@@ -24,7 +25,6 @@
     padding: 30px 65px 45px;
     background-color: #FAF5F0;
     border-radius: 16px;
-    min-height: 600px;
 }
 
 /* ページタイトル */
@@ -43,6 +43,7 @@
 }
 
 /* 見出し */
+
 .order-history-heading {
     display: grid;
     width: calc(100% - 149px);
@@ -57,7 +58,6 @@
 .order-history-heading > span:last-child {
     display: none;
 }
-
 
 /* 注文履歴1件分 */
 
@@ -105,18 +105,23 @@
 /* 詳細ボタン */
 
 .order-detail-button {
-    display: inline-block;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
     flex-shrink: 0;
-    width: 125px;
-    padding: 7px 15px;
+    width: 140px;
+    min-height: 40px;
+    padding: 8px 15px;
     background-color: #570B08;
     color: #FFFFFF;
     border: 1px solid #570B08;
-    border-radius: 30px;
+    border-radius: 10px;
+    font-family: inherit;
     font-size: 14px;
     font-weight: bold;
     text-align: center;
     text-decoration: none;
+    cursor: pointer;
     transition: background-color 0.2s;
 }
 
@@ -151,16 +156,22 @@
 /* 戻るボタン */
 
 .order-history-back-button {
-    display: inline-block;
-    width: 125px;
-    padding: 6px 15px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 140px;
+    min-height: 40px;
+    padding: 8px 15px;
     background-color: #FFFFFF;
     color: #570B08;
     border: 1px solid #570B08;
-    border-radius: 30px;
+    border-radius: 10px;
+    font-family: inherit;
     font-size: 14px;
+    font-weight: bold;
     text-align: center;
     text-decoration: none;
+    cursor: pointer;
     transition: background-color 0.2s;
 }
 
@@ -186,11 +197,11 @@
     }
 
     .order-detail-button {
-        width: 100px;
+        width: 120px;
     }
 
     .order-history-heading {
-        grid-template-columns: 27fr 34fr 17fr 22fr 100px;
+        width: calc(100% - 135px);
     }
 }
 
@@ -204,7 +215,6 @@
 
     .order-history-container {
         padding: 20px 12px;
-        min-height: 450px;
     }
 
     .order-history-title {
@@ -213,12 +223,9 @@
     }
 
     .order-history-heading {
+        width: 100%;
         grid-template-columns: 27fr 34fr 17fr 22fr;
         font-size: 12px;
-    }
-
-    .order-history-heading > span:last-child {
-        display: none;
     }
 
     .order-history-row {
@@ -238,7 +245,8 @@
     }
 
     .order-detail-button {
-        width: 90px;
+        width: 100px;
+        min-height: 36px;
         font-size: 12px;
     }
 
