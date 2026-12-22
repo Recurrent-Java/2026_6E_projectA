@@ -3,11 +3,11 @@ const loadingScreen = document.getElementById("loading");
 // ローディング画面を表示
 loadingScreen?.classList.remove("hidden");
 
-// 読み込み完了から0.01秒後に非表示
+// 読み込み完了から0.5秒後に非表示
 function hideLoading() {
     setTimeout(() => {
         loadingScreen?.classList.add("hidden");
-    }, 10);
+    }, 500);
 }
 
 if (document.readyState === "complete") {

@@ -13,11 +13,26 @@
 
 <body>
 
-	<!-- 共通ヘッダー -->
-	<div th:replace="~{fragment :: header}"></div>
+    <!-- ローディング画面 -->
+    <div id="loading" class="loading hidden"
+        role="status" aria-live="polite">
 
-	<main class="register-page">
+        <img th:src="@{/images/loading.gif}" alt="">
 
+        <p>ただいま読み込み中です…</p>
+
+        <div class="loading-dots" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </div>
+
+    <!-- 共通ヘッダー -->
+    <div th:replace="~{fragment :: header}"></div>
+
+    <main class="register-page">
 		<div class="register-container">
 
 			<!-- 雲の装飾 -->
