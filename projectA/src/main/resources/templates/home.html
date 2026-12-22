@@ -22,12 +22,12 @@
 	</div>
 
 	<main>
+
 		<!-- メインビジュアル -->
 		<section class="main-visual">
-			<!-- Swiperのコンテナ -->
 			<div class="swiper main-swiper">
 				<div class="swiper-wrapper">
-					<!-- スライド1枚目（現在の画像） -->
+					<!-- スライド1枚目 -->
 					<div class="swiper-slide">
 						<a th:href="@{/products}">
 							<img th:src="@{/images/topberner.png}" alt="おうちで楽しむ、本格麻辣湯" class="main-visual-img">
@@ -47,13 +47,11 @@
 					</div>
 				</div>
 
-				<!-- 下部の丸いドット（ページネーション） -->
-				<div class="swiper-pagination"></div>
-				<!-- 左右の矢印ボタン -->
-				<div class="swiper-button-prev"></div>
-				<div class="swiper-button-next"></div>
+				<!-- ▼ 何ページ目かわかる点々 ▼ -->
+				<div class="slider-dots"></div>
 			</div>
 		</section>
+
 
 		<!-- サイトの特徴 -->
 		<section class="feature-area">
@@ -174,13 +172,32 @@
 		document.addEventListener("DOMContentLoaded", () => {
 			const wrapper = document.querySelector(".swiper-wrapper");
 			const slides = document.querySelectorAll(".swiper-slide");
+			const dotsContainer = document.querySelector(".slider-dots");
 			if (!wrapper || slides.length === 0) return;
 
 			let currentIndex = 0;
 			const totalSlides = slides.length;
 			let autoSlideTimer;
+			let isSwiped = false; // スライド操作したかの判定
 
-			// スライドを移動させる関数
+			// 1. 点々（ドット）を作成
+			const dots = [];
+			slides.forEach((_, index) => {
+				const dot = document.createElement("button");
+				dot.type = "button";
+				dot.classList.add("slider-dot");
+				if (index === 0) dot.classList.add("active");
+
+				dot.addEventListener("click", () => {
+					goToSlide(index);
+					startAutoSlide();
+				});
+
+				dotsContainer.appendChild(dot);
+				dots.push(dot);
+			});
+
+			// 2. スライドを切り替える関数
 			const goToSlide = (index) => {
 				if (index < 0) {
 					currentIndex = totalSlides - 1;
@@ -190,9 +207,13 @@
 					currentIndex = index;
 				}
 				wrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+				dots.forEach((dot, i) => {
+					dot.classList.toggle("active", i === currentIndex);
+				});
 			};
 
-			// 自動再生の開始（4秒ごと）
+			// 3. 自動再生（4秒ごと）
 			const startAutoSlide = () => {
 				clearInterval(autoSlideTimer);
 				autoSlideTimer = setInterval(() => {
@@ -200,41 +221,61 @@
 				}, 4000);
 			};
 
-			// タッチ・マウスドラッグ操作の対応
+			// 4. スライド操作の判定（画像は追従させず、方向だけ判定する）
 			let startX = 0;
-			let isDragging = false;
+			let isPointerDown = false;
 
-			const onDragStart = (clientX) => {
-				isDragging = true;
+			const handleStart = (clientX) => {
+				isPointerDown = true;
+				isSwiped = false;
 				startX = clientX;
-				clearInterval(autoSlideTimer);
 			};
 
-			const onDragEnd = (clientX) => {
-				if (!isDragging) return;
-				isDragging = false;
-				const diff = startX - clientX;
+			const handleEnd = (clientX) => {
+				if (!isPointerDown) return;
+				isPointerDown = false;
 
-				if (diff > 50) {
-					goToSlide(currentIndex + 1);
-				} else if (diff < -50) {
-					goToSlide(currentIndex - 1);
+				const diff = clientX - startX;
+
+				// 40px以上スライドしたら次のバナーへ切り替え
+				if (Math.abs(diff) > 40) {
+					isSwiped = true;
+					if (diff < 0) {
+						goToSlide(currentIndex + 1); // 左へスライド → 次へ
+					} else {
+						goToSlide(currentIndex - 1); // 右へスライド → 前へ
+					}
+					startAutoSlide(); // タイマーをリセットして再開
 				}
-				startAutoSlide();
 			};
 
-			// マウス操作イベント
-			wrapper.addEventListener("mousedown", (e) => onDragStart(e.clientX));
-			window.addEventListener("mouseup", (e) => onDragEnd(e.clientX));
+			// スライド操作直後のリンク誤爆を防止（ただのクリックならリンク先に飛ぶ）
+			wrapper.querySelectorAll("a").forEach((link) => {
+				link.addEventListener("click", (e) => {
+					if (isSwiped) {
+						e.preventDefault();
+						isSwiped = false;
+					}
+				});
+			});
 
-			// スマホのタッチ操作イベント
-			wrapper.addEventListener("touchstart", (e) => onDragStart(e.touches[0].clientX), {passive: true});
-			wrapper.addEventListener("touchend", (e) => onDragEnd(e.changedTouches[0].clientX));
+			// マウス操作
+			wrapper.addEventListener("mousedown", (e) => {
+				e.preventDefault(); // ブラウザ標準の画像ドラッグ現象を完全に防ぐ
+				handleStart(e.clientX);
+			});
+			window.addEventListener("mouseup", (e) => handleEnd(e.clientX));
+
+			// スマホのタッチ操作
+			wrapper.addEventListener("touchstart", (e) => handleStart(e.touches[0].clientX), {passive: true});
+			window.addEventListener("touchend", (e) => handleEnd(e.changedTouches[0].clientX));
 
 			// 初回スタート
 			startAutoSlide();
 		});
 	</script>
+
+
 
 </body>
 

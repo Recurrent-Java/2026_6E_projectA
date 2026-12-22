@@ -1,34 +1,64 @@
-/* スライダーの外枠（1枚分だけ表示して他は隠す） */
-		.main-swiper {
-			width: 100%;
-			overflow: hidden;
-			position: relative;
-		}
 
-		/* 画像を横一列に並べる */
-		.swiper-wrapper {
-			display: flex !important;
-			flex-direction: row !important;
-			width: 100%;
-			transition: transform 0.6s ease-in-out;
-			cursor: grab;
-		}
+	/* スライダーの外枠 */
+	.main-swiper {
+		width: 100%;
+		overflow: hidden;
+		position: relative;
+	}
 
-		.swiper-wrapper:active {
-			cursor: grabbing;
-		}
+	/* 画像を横一列に並べる */
+	.swiper-wrapper {
+		display: flex !important;
+		flex-direction: row !important;
+		width: 100%;
+		transition: transform 0.6s ease-in-out;
+		cursor: grab;
+	}
 
-		/* 各スライドを画面幅100%に固定 */
-		.swiper-slide {
-			flex: 0 0 100% !important;
-			width: 100% !important;
-			max-width: 100% !important;
-		}
+	.swiper-wrapper:active {
+		cursor: grabbing;
+	}
 
-		.main-visual-img {
-			width: 100%;
-			height: auto;
-			display: block;
-			user-select: none;
-			-webkit-user-drag: none;
-		}
+	/* 各スライドを画面幅100%に固定 */
+	.swiper-slide {
+		flex: 0 0 100% !important;
+		width: 100% !important;
+		max-width: 100% !important;
+	}
+
+	.main-visual-img {
+		width: 100%;
+		height: auto;
+		display: block;
+		user-select: none;
+		-webkit-user-drag: none;
+	}
+
+	/* ▼ 点々（ページネーション）のデザイン ▼ */
+	.slider-dots {
+		position: absolute;
+		bottom: 15px;
+		left: 50%;
+		transform: translateX(-50%);
+		display: flex;
+		gap: 10px;
+		z-index: 10;
+	}
+
+	.slider-dot {
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		border: none;
+		background-color: rgba(255, 255, 255, 0.6);
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+		cursor: pointer;
+		padding: 0;
+		transition: background-color 0.3s, transform 0.3s;
+	}
+
+	/* 現在表示中の点々 */
+	.slider-dot.active {
+		background-color: #d32f2f; /* 麻辣湯イメージの赤 */
+		transform: scale(1.2);
+	}
