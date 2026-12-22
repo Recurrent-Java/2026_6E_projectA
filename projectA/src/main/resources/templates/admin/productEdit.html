@@ -61,7 +61,11 @@
 
 			<!-- カロリー -->
 			<div class="formRow">
-				<label for="calories">カロリー（kcal）</label>
+				<label for="calories" th:text="${productFormDto.category == 1
+						? 'カロリー（kcal/1杯）'
+						: 'カロリー（kcal/50g）'}">
+					カロリー（kcal）
+				</label>
 
 				<input type="number" id="calories" th:field="*{calories}" th:readonly="${productFormDto.isDeleted}"
 					min="0" required />
