@@ -381,34 +381,39 @@ img {
 .allergy-card-body h3 {
 	font-size: 18px;
 	font-weight: 700;
-	line-height: 1.5;
 	margin-bottom: 35px;
+	text-align: justify;
+	text-justify: inter-character;
+
 }
 
 .allergy-card-body p {
 	font-size: 14px;
 	font-weight: 700;
-	line-height: 1.6;
+	line-height: 1.8;
+	text-align: justify;
+	text-justify: inter-character;
 }
 
 /* ==============================
    ★ご注文時の注意事項
 ============================== */
 .order-notice {
-    background-color: #D9D9D9;
-    padding: 16px 24px;
-    color: #6B1712;
-    margin: 30px 0;
+	background-color: #D9D9D9;
+	padding: 16px 24px;
+	color: #6B1712;
+	margin: 30px 0;
 }
 
 .order-notice strong {
-    display: block;
-    font-size: 18px;
+	display: block;
+	font-size: 18px;
 }
 
 .order-notice p {
-    margin: 4px 0 0;
+	margin: 4px 0 0;
 }
+
 /* ==============================
    フッター
 ============================== */
