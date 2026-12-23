@@ -50,11 +50,23 @@
 
             <div class="container header-inner">
 
-                <!-- ロゴ -->
-                <a th:href="@{/home}" class="site-logo">
-                    <img th:src="@{/images/logo.png}"
-                        alt="いただき麻辣湯" class="logo-img">
-                </a>
+				<!-- ロゴ・まーたん -->
+				<div class="site-logo">
+
+				    <!-- 店名ロゴ -->
+				    <a th:href="@{/home}">
+				        <img th:src="@{/images/logo_text.webp}"
+				            alt="いただき麻辣湯" class="logo-img">
+				    </a>
+
+				    <!-- まーたん -->
+				    <a th:href="@{/maatan}" class="maatan-link"
+				        title="まーたんのお部屋へ">
+				        <img th:src="@{/images/maatan.webp}"
+				            alt="まーたん" class="maatan-img">
+				    </a>
+
+				</div>
 
                 <!-- 会員メニュー -->
                 <div class="header-menu">

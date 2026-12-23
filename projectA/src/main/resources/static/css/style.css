@@ -728,3 +728,25 @@ a {
         transition: none;
     }
 }
+/* ロゴ・まーたん */
+.site-logo {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.site-logo .logo-img {
+    width: auto;
+    height: 80px;
+}
+
+.maatan-img {
+    width: auto;
+    height: 80px;
+    transition: transform 0.3s ease;
+}
+
+/* まーたんのホバー演出 */
+.maatan-link:hover .maatan-img {
+    transform: translateY(-5px) scale(1.1);
+}
