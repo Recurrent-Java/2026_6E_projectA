@@ -1,0 +1,526 @@
+@charset "UTF-8";
+
+/* ========================================
+   まーたんのお部屋
+======================================== */
+
+.maatan-page {
+    background: #fff9ef;
+    color: #594033;
+    padding: 25px 15px;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 70vh;
+}
+
+.maatan-page * {
+    box-sizing: border-box;
+}
+
+/* ========================================
+   メインビジュアル
+======================================== */
+
+.maatan-hero {
+    max-width: 800px;
+    text-align: center;
+    margin: 0 auto 20px;
+}
+
+.maatan-subtitle {
+    color: #b62d26;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.maatan-hero h1 {
+    color: #b62d26;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 8px 0;
+}
+
+.maatan-hero > p {
+    margin: 5px 0;
+}
+
+/* ========================================
+   おしゃべりまーたん
+======================================== */
+
+.maatan-talk {
+    text-align: center;
+    margin: 15px auto;
+}
+
+.maatan-character {
+    display: block;
+    width: 140px;
+    max-width: 100%;
+    height: auto;
+    margin: 12px auto;
+    animation: maatan-float 3s ease-in-out infinite;
+}
+
+@keyframes maatan-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* まーたん画像ボタン */
+
+.maatan-talk-button {
+    display: inline-block;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: filter 0.3s ease;
+}
+
+.maatan-talk-button:hover {
+    filter: brightness(1.05);
+}
+
+.maatan-talk-button:focus-visible {
+    outline: 2px dashed #b62d26;
+    outline-offset: 5px;
+    border-radius: 15px;
+}
+
+/* ========================================
+   吹き出し
+======================================== */
+
+.maatan-message {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+    border: 2px solid #efc998;
+    border-radius: 15px;
+
+    max-width: 350px;
+    min-height: 55px;
+    padding: 10px 15px;
+    margin: 10px auto;
+
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+
+    box-shadow: 0 3px 8px rgba(120, 70, 30, 0.08);
+}
+
+.maatan-message::before {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+
+    width: 14px;
+    height: 14px;
+
+    background: #ffffff;
+    border-top: 2px solid #efc998;
+    border-left: 2px solid #efc998;
+
+    transform: translateX(-50%) rotate(225deg);
+}
+
+.maatan-hint {
+    color: #b62d26;
+    font-size: 11px;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+/* ========================================
+   ジャンプアニメーション
+======================================== */
+
+.maatan-jump {
+    animation: maatan-jump 0.5s ease;
+}
+
+@keyframes maatan-jump {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-20px) rotate(-8deg);
+    }
+
+    70% {
+        transform: translateY(-8px) rotate(8deg);
+    }
+}
+
+/* ========================================
+   横並びレイアウト
+======================================== */
+
+.maatan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    max-width: 800px;
+    margin: 15px auto;
+    align-items: start;
+}
+
+/* ========================================
+   各セクション
+======================================== */
+
+.maatan-section {
+    width: 100%;
+    max-width: 800px;
+    min-width: 0;
+
+    margin: 15px auto;
+    padding: 20px 15px;
+
+    background: #ffffff;
+    border: 1px solid #f1dfc8;
+    border-radius: 15px;
+
+    box-shadow: 0 3px 10px rgba(120, 70, 30, 0.06);
+    text-align: center;
+}
+
+/* 横並びの場合の余白 */
+
+.maatan-grid .maatan-section {
+    margin: 0;
+}
+
+/* 見出し */
+
+.maatan-section h2,
+.maatan-action h2 {
+    color: #b62d26;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 0 0 15px;
+}
+
+.maatan-section h2::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: #efbd72;
+    border-radius: 10px;
+    margin: 8px auto 0;
+}
+
+.maatan-section > p {
+    font-size: 13px;
+    margin: 8px 0;
+    line-height: 1.7;
+}
+
+/* ========================================
+   プロフィール・まーたんの一日
+======================================== */
+
+.maatan-profile {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    text-align: left;
+    font-size: 13px;
+    margin: 0;
+}
+
+.maatan-profile dt,
+.maatan-profile dd {
+    padding: 8px 5px;
+    border-bottom: 1px dashed #e8d6c0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.maatan-profile dt {
+    color: #b62d26;
+    font-weight: bold;
+}
+
+.maatan-profile dd {
+    color: #594033;
+}
+
+.maatan-profile dt:last-of-type,
+.maatan-profile dd:last-of-type {
+    border-bottom: none;
+}
+
+/* ========================================
+   まーたんのおみくじ
+======================================== */
+
+.maatan-omikuji {
+    background: #fff5e5;
+    border: 1px solid #efc998;
+}
+
+.omikuji-icon {
+    font-size: 45px;
+    margin: 10px auto;
+}
+
+#omikujiButton {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#omikujiButton:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+/* おみくじ結果 */
+
+.omikuji-result {
+    background: #ffffff;
+    border: 1px solid #efc998;
+    border-radius: 12px;
+    padding: 15px 10px;
+    margin: 15px auto 0;
+    max-width: 350px;
+}
+
+.omikuji-result[hidden] {
+    display: none;
+}
+
+.omikuji-label {
+    color: #94765d;
+    font-size: 11px;
+    font-weight: bold;
+    margin: 8px 0 3px;
+}
+
+/* 運勢 */
+
+#fortuneText {
+    color: #b62d26;
+    font-size: 30px;
+    letter-spacing: 4px;
+    margin: 5px 0 10px;
+}
+
+/* ラッキー具材 */
+
+#luckyIngredient {
+    color: #594033;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 5px 0 10px;
+}
+
+/* まーたんからのメッセージ */
+
+#fortuneMessage {
+    background: #fff5e5;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 5px 0 0;
+    color: #594033;
+    font-size: 12px;
+}
+
+/* おみくじアニメーション */
+
+.omikuji-shake {
+    animation: omikuji-shake 0.6s ease;
+}
+
+@keyframes omikuji-shake {
+    0%, 100% {
+        transform: rotate(0);
+    }
+
+    20%, 60% {
+        transform: rotate(-15deg);
+    }
+
+    40%, 80% {
+        transform: rotate(15deg);
+    }
+}
+
+/* ========================================
+   商品一覧への誘導
+======================================== */
+
+.maatan-action {
+    max-width: 800px;
+    text-align: center;
+
+    background: #fff0d7;
+    border: 1px dashed #efc998;
+    border-radius: 15px;
+
+    margin: 20px auto;
+    padding: 20px 15px;
+}
+
+.maatan-action p {
+    font-size: 13px;
+    margin: 8px 0 15px;
+}
+
+/* 共通ボタン */
+
+.maatan-button {
+    display: inline-block;
+    background: #b62d26;
+    color: #ffffff;
+
+    padding: 10px 25px;
+    border: none;
+    border-radius: 50px;
+
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+
+    box-shadow: 0 3px 0 #8e211c;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.maatan-button:hover {
+    background: #a32420;
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 #8e211c;
+}
+
+.maatan-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #8e211c;
+}
+
+/* ホームに戻るリンク */
+
+.maatan-page a:not(.maatan-button) {
+    color: #b62d26;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.maatan-page a:not(.maatan-button):hover {
+    color: #8e211c;
+}
+
+/* ========================================
+   スマートフォン対応
+======================================== */
+
+@media (max-width: 576px) {
+
+    .maatan-page {
+        padding: 20px 10px;
+    }
+
+    .maatan-hero h1 {
+        font-size: 24px;
+    }
+
+    .maatan-character {
+        width: 120px;
+    }
+
+    .maatan-message {
+        font-size: 12px;
+    }
+
+    .maatan-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .maatan-section {
+        padding: 15px 12px;
+    }
+
+    .maatan-section h2,
+    .maatan-action h2 {
+        font-size: 17px;
+    }
+
+    .maatan-profile {
+        grid-template-columns: 90px minmax(0, 1fr);
+        font-size: 12px;
+    }
+
+    .maatan-profile dt,
+    .maatan-profile dd {
+        padding: 7px 4px;
+    }
+
+    .maatan-button {
+        max-width: 100%;
+    }
+
+}
+
+/* ========================================
+   アニメーション軽減設定
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .maatan-character,
+    .maatan-jump,
+    .omikuji-shake {
+        animation: none;
+    }
+
+    .maatan-button,
+    .maatan-talk-button {
+        transition: none;
+    }
+
+}
+/* 右側のカードを縦に並べる */
+.maatan-right {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 0;
+}
+
+/* ホームに戻る */
+.maatan-back {
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 576px) {
+
+    .maatan-right {
+        gap: 12px;
+    }
+
+}

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <th:block th:replace="~{fragment :: meta}"></th:block>
+
+    <title>まーたんのお部屋 | いただき麻辣湯</title>
+
+    <th:block th:replace="~{fragment :: styles}"></th:block>
+
+    <link rel="stylesheet" th:href="@{/css/maatan.css}">
+
+</head>
+
+<body>
+
+    <!-- 共通ヘッダー -->
+    <div th:replace="~{fragment :: header}"></div>
+
+    <!-- ナビゲーション -->
+    <div th:replace="~{fragment :: nav}"></div>
+
+    <main class="maatan-page">
+
+        <!-- メインビジュアル -->
+        <section class="maatan-hero">
+
+            <p class="maatan-subtitle">
+                WELCOME TO MAATAN'S ROOM
+            </p>
+
+            <h1>まーたんのお部屋</h1>
+
+            <p>いただき麻辣湯 公式キャラクター</p>
+
+            <!-- おしゃべりまーたん -->
+            <div class="maatan-talk">
+
+                <!-- 吹き出し -->
+                <div class="maatan-message"
+                     id="maatanMessage"
+                     aria-live="polite">
+
+                    こんにちは！まーたんだよ！
+
+                </div>
+
+                <!-- まーたん画像ボタン -->
+                <button type="button"
+                        id="maatanButton"
+                        class="maatan-talk-button"
+                        aria-label="まーたんとお話しする">
+
+                    <img th:src="@{/images/maatan.webp}"
+                         alt="まーたん"
+                         class="maatan-character">
+
+                </button>
+
+                <p class="maatan-hint">
+                    まーたんをクリックしてお話ししてね♡
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- 横並びレイアウト -->
+        <div class="maatan-grid">
+
+            <!-- 左側：プロフィール -->
+            <section class="maatan-section">
+
+                <h2>まーたんのプロフィール</h2>
+
+                <dl class="maatan-profile">
+
+                    <dt>名前</dt>
+                    <dd>まーたん</dd>
+
+                    <dt>誕生日</dt>
+                    <dd>3月7日</dd>
+
+                    <dt>性格</dt>
+                    <dd>食いしん坊で元気いっぱい</dd>
+
+                    <dt>好きな食べ物</dt>
+                    <dd>もちろん麻辣湯！</dd>
+
+                    <dt>好きな具材</dt>
+                    <dd>コリコリ食感のきくらげ</dd>
+
+                    <dt>趣味</dt>
+                    <dd>おいしい具材を探すこと</dd>
+
+                    <dt>特技</dt>
+                    <dd>おいしい麻辣湯の組み合わせを考えること</dd>
+
+                    <dt>苦手なこと</dt>
+                    <dd>つまみ食いを我慢すること</dd>
+
+                    <dt>夢</dt>
+                    <dd>麻辣湯でみんなを笑顔にすること</dd>
+
+                </dl>
+
+            </section>
+
+            <!-- 右側 -->
+            <div class="maatan-right">
+
+                <!-- 誕生秘話 -->
+                <section class="maatan-section">
+
+                    <h2>まーたんの誕生秘話</h2>
+
+                    <p>
+                        麻辣湯が大好きなまーたん。
+                    </p>
+
+                    <p>
+                        自分だけの一杯を作る楽しさを、
+                        もっとたくさんの人に知ってほしい！
+                    </p>
+
+                    <p>
+                        そんな思いから、
+                        いただき麻辣湯の公式キャラクターとして
+                        まーたんは誕生したよ。
+                    </p>
+
+                    <p>
+                        今日もおいしい麻辣湯を届けるために、
+                        元気いっぱいお手伝いしているよ♡
+                    </p>
+
+                </section>
+
+                <!-- まーたんのおみくじ -->
+                <section class="maatan-section maatan-omikuji">
+
+                    <h2>まーたんのおみくじ</h2>
+
+                    <p>今日の運勢を占ってみよう！</p>
+
+                    <div class="omikuji-icon"
+                         id="omikujiIcon">
+
+                        🎋
+
+                    </div>
+
+                    <button type="button"
+                            id="omikujiButton"
+                            class="maatan-button">
+
+                        おみくじを引く！
+
+                    </button>
+
+                    <!-- おみくじの結果 -->
+                    <div id="omikujiResult"
+                         class="omikuji-result"
+                         aria-live="polite"
+                         hidden>
+
+                        <p class="omikuji-label">
+                            今日の運勢
+                        </p>
+
+                        <h3 id="fortuneText"></h3>
+
+                        <p class="omikuji-label">
+                            ラッキー具材
+                        </p>
+
+                        <p id="luckyIngredient"></p>
+
+                        <p class="omikuji-label">
+                            まーたんからのメッセージ
+                        </p>
+
+                        <p id="fortuneMessage"></p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+        <!-- 商品一覧への誘導 -->
+        <section class="maatan-action">
+
+            <h2>自分だけの麻辣湯を作ろう！</h2>
+
+            <p>
+                まーたんと一緒に
+                お気に入りの具材を見つけてね♡
+            </p>
+
+            <a th:href="@{/products}"
+               class="maatan-button">
+
+                麻辣湯を作りにいく！
+
+            </a>
+
+        </section>
+
+        <!-- ホームに戻る -->
+        <div class="maatan-back">
+
+            <a th:href="@{/home}">
+                ホームに戻る
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- 共通フッター -->
+    <div th:replace="~{fragment :: footer}"></div>
+
+    <!-- 共通JavaScript -->
+    <th:block th:replace="~{fragment :: scripts}"></th:block>
+
+    <!-- まーたん専用JavaScript -->
+    <script th:src="@{/js/maatan.js}"></script>
+
+</body>
+
+</html>
