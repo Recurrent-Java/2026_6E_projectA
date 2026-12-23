@@ -1,21 +1,39 @@
 <!DOCTYPE html>
-<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
 <head>
-    <meta charset="UTF-8">
-    <title>管理者エラー画面</title>
-    <link rel="stylesheet" th:href="@{/css/admin.css}">
+	<meta charset="UTF-8">
+	<title>管理者エラー画面</title>
+	<link rel="stylesheet" th:href="@{/css/admin.css}">
 </head>
+
 <body>
 
-    <div th:replace="~{admin/fragment :: header}"></div>
+	<div th:replace="~{admin/fragment :: header}"></div>
 
-    <div style="text-align: center; margin-top: 100px;">
-        <h2 style="color: red;">エラーが発生しました</h2>
+	<div style="text-align: center; margin-top: 100px;">
+		<h2 style="color: red;">エラーが発生しました</h2>
 
-        <p>処理を正常に完了できませんでした。</p>
+		<p>処理を正常に完了できませんでした。</p>
 
-        <a th:href="@{/admin/home}">管理者ホームへ戻る</a>
-    </div>
+		<!-- 管理者ログイン済み -->
+		<div sec:authorize="isAuthenticated()">
+			<a th:if="${#authentication.principal.class.simpleName == 'AdminDetailsImpl'}" th:href="@{/admin/home}">
+				管理者ホームへ戻る
+			</a>
+
+			<!-- 一般ユーザーログイン済み -->
+			<a th:if="${#authentication.principal.class.simpleName == 'UserDetailsImpl'}" th:href="@{/home}">
+				ホームへ戻る
+			</a>
+		</div>
+
+		<!-- 未ログイン -->
+		<a sec:authorize="isAnonymous()" th:href="@{/admin/login}">
+			管理者ログイン画面へ戻る
+		</a>
+	</div>
 
 </body>
+
 </html>
