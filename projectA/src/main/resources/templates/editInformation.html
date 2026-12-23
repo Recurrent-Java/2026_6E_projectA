@@ -32,9 +32,9 @@
 				変更したい会員情報を入力してください
 			</p>
 
-
 			<!-- 会員情報修正フォーム -->
-			<form id="register-form" class="register-form" th:action="@{/editInformation}" method="post">
+			<form id="register-form" class="register-form" th:action="@{/editInformation}"
+				th:object="${editInformationDto}" method="post">
 
 				<!-- エラーメッセージ -->
 				<p th:if="${errorMessage}" th:text="${errorMessage}" class="text-danger">
@@ -44,12 +44,16 @@
 
 					<!-- お名前 -->
 					<div class="register-field">
-						<label for="name">
+						<label for="userName">
 							お名前
 							<span class="register-required">必須</span>
 						</label>
-						<input type="text" id="name" name="userName" th:value="${memberName}" autocomplete="name"
-							maxlength="50" required>
+
+						<input type="text" id="userName" th:field="*{userName}" autocomplete="name" maxlength="50"
+							required>
+
+						<p class="text-danger" th:if="${#fields.hasErrors('userName')}" th:errors="*{userName}">
+						</p>
 					</div>
 
 					<!-- メールアドレス -->
@@ -58,8 +62,12 @@
 							メールアドレス
 							<span class="register-required">必須</span>
 						</label>
-						<input type="email" id="email" name="email" th:value="${memberEmail}" autocomplete="email"
-							maxlength="100" required>
+
+						<input type="email" id="email" th:field="*{email}" autocomplete="email" maxlength="100"
+							required>
+
+						<p class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">
+						</p>
 					</div>
 
 					<!-- 電話番号 -->
@@ -68,8 +76,12 @@
 							電話番号
 							<span class="register-required">必須</span>
 						</label>
-						<input type="tel" id="phone" name="phone" th:value="${memberPhone}" autocomplete="tel"
+
+						<input type="tel" id="phone" th:field="*{phone}" autocomplete="tel" inputmode="tel"
 							maxlength="15" required>
+
+						<p class="text-danger" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}">
+						</p>
 					</div>
 
 					<!-- 郵便番号 -->
@@ -78,9 +90,13 @@
 							郵便番号
 							<span class="register-required">必須</span>
 						</label>
-						<input type="text" id="postalCode" name="postalCode" th:value="${memberPostalCode}"
-							autocomplete="postal-code" inputmode="numeric" maxlength="8" pattern="[0-9]{7}"
-							title="ハイフンなしの7桁で入力してください" required>
+
+						<input type="text" id="postalCode" th:field="*{postalCode}" autocomplete="postal-code"
+							inputmode="numeric" maxlength="8" pattern="[0-9]{3}-?[0-9]{4}"
+							title="123-4567または1234567の形式で入力してください" placeholder="123-4567" required>
+
+						<p class="text-danger" th:if="${#fields.hasErrors('postalCode')}" th:errors="*{postalCode}">
+						</p>
 					</div>
 
 					<!-- 都道府県 -->
@@ -89,8 +105,12 @@
 							都道府県
 							<span class="register-required">必須</span>
 						</label>
-						<input type="text" id="prefecture" name="prefecture" th:value="${memberPrefecture}"
-							autocomplete="address-level1" maxlength="20" required>
+
+						<input type="text" id="prefecture" th:field="*{prefecture}" autocomplete="address-level1"
+							maxlength="20" required>
+
+						<p class="text-danger" th:if="${#fields.hasErrors('prefecture')}" th:errors="*{prefecture}">
+						</p>
 					</div>
 
 					<!-- 市区町村 -->
@@ -99,42 +119,62 @@
 							市区町村
 							<span class="register-required">必須</span>
 						</label>
-						<input type="text" id="city" name="city" th:value="${memberCity}" autocomplete="address-level2"
-							maxlength="100" required>
+
+						<input type="text" id="city" th:field="*{city}" autocomplete="address-level2" maxlength="100"
+							required>
+
+						<p class="text-danger" th:if="${#fields.hasErrors('city')}" th:errors="*{city}">
+						</p>
 					</div>
 
 					<!-- 番地・建物名 -->
 					<div class="register-field register-fullWidth">
-						<label for="address">
+						<label for="addressLine">
 							番地・建物名
 							<span class="register-required">必須</span>
 						</label>
-						<input type="text" id="address" name="addressLine" th:value="${memberAddressLine}"
-							autocomplete="street-address" maxlength="255" required>
+
+						<input type="text" id="addressLine" th:field="*{addressLine}" autocomplete="street-address"
+							maxlength="255" required>
+
+						<p class="text-danger" th:if="${#fields.hasErrors('addressLine')}" th:errors="*{addressLine}">
+						</p>
 					</div>
 
 				</div>
 
 				<!-- 注意書き -->
+
 				<div class="register-notice">
+
 					<h6>会員情報の修正について</h6>
+
 					<p>
+
 						変更内容をご確認の上、保存してください。
+
 					</p>
+
 				</div>
 
 				<!-- ボタン -->
+
 				<div class="register-buttons">
 
 					<a th:href="@{/myPage}" class="register-reset">
+
 						変更をやめる
+
 					</a>
 
 					<button type="submit" class="register-submit">
+
 						修正して保存する
+
 					</button>
 
 				</div>
+
 
 			</form>
 

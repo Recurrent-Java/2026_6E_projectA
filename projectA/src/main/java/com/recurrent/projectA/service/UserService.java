@@ -4,6 +4,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.recurrent.projectA.dto.EditInformationDto;
 import com.recurrent.projectA.dto.UserDto;
 import com.recurrent.projectA.entity.User;
 import com.recurrent.projectA.repository.UserRepository;
@@ -116,38 +117,28 @@ public class UserService {
      * @return 更新後のユーザー情報
      */
     @Transactional
-    public User updateUser(UserDto userDto, Integer userId) {
+    public User updateUser(EditInformationDto dto, Integer userId) {
 
-        // 退会していないユーザーを取得
-        User user = userRepository
-                .findByUserIdAndIsDeletedFalse(userId)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "会員情報が見つかりません。"));
+        User user = userRepository.findByUserIdAndIsDeletedFalse(userId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("会員情報が見つかりません。"));
 
-        // メールアドレスの入力チェック
-        if (userDto.getEmail() == null
-                || userDto.getEmail().isBlank()) {
-            throw new IllegalArgumentException(
-                    "メールアドレスを入力してください。");
-        }
-
-        // 他の会員とのメールアドレス重複チェック
+        // メールアドレスの重複チェック
         if (userRepository.existsByEmailAndUserIdNot(
-                userDto.getEmail(), userId)) {
+                dto.getEmail(), userId)) {
             throw new IllegalArgumentException(
                     "このメールアドレスは既に使用されています。");
         }
 
         // 会員情報を更新
-        user.setUserName(userDto.getUserName());
-        user.setEmail(userDto.getEmail());
-        user.setPhone(userDto.getPhone());
-        user.setPostalCode(userDto.getPostalCode());
-        user.setPrefecture(userDto.getPrefecture());
-        user.setCity(userDto.getCity());
-        user.setAddressLine(userDto.getAddressLine());
+        user.setUserName(dto.getUserName());
+        user.setEmail(dto.getEmail());
+        user.setPhone(dto.getPhone());
+        user.setPostalCode(dto.getPostalCode());
+        user.setPrefecture(dto.getPrefecture());
+        user.setCity(dto.getCity());
+        user.setAddressLine(dto.getAddressLine());
 
-        // DBに保存
         return userRepository.save(user);
     }
 
