@@ -189,6 +189,7 @@ public class WebSecurityConfig {
 										"/aboutAllergy",
 										"/guide",
 										"/contact",
+										"/maatan",
 										"/notation")
 								.permitAll()
 
