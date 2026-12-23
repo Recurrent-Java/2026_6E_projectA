@@ -1,117 +1,239 @@
-
 /* お問い合わせ画面 */
 .contact-page {
-	width: 100%;
-	max-width: 1120px;
+    width: 100%;
+    max-width: 1120px;
     background-color: var(--bg-base2);
     border-radius: 20px;
-	margin: 20px auto 60px;
-}
-
-/* 見出し */
-.contact-title {
-    color: var(--text-heading);
-    font-size: 28px;
-    font-weight: 700;
-    text-align: center;	
-	margin-bottom: 40px;
-
+    margin: 20px auto 60px;
+    padding: 20px 30px 30px;
+    box-sizing: border-box;
 }
 
 /* お問い合わせ内容 */
 .contact-content {
     position: relative;
-    min-height: 430px;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
+    gap: 0;
+    min-height: 400px;
+    padding: 5px 0 15px;
 }
 
-/* 吹き出し */
+/* まーたん */
+.contact-mascot {
+    position: relative;
+    width: 36%;
+    max-width: 400px;
+    height: auto;
+    flex-shrink: 0;
+    left: 25px;
+    top: 35px;
+    z-index: 1;
+    transform-origin: center;
+    animation: mascot-fuwafuwa 3.5s ease-in-out infinite;
+}
+
+/* ふわふわアニメーション */
+@keyframes mascot-fuwafuwa {
+    0%, 100% {
+        transform: translateY(0) scale(-1.15, 1.15);
+    }
+
+    50% {
+        transform: translateY(-10px) scale(-1.15, 1.15);
+    }
+}
+
+/* もこもこ雲型の吹き出し */
 .contact-bubble {
     position: relative;
-    background-color: var(--bg-base1);
+    background-color: transparent;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 650 440' preserveAspectRatio='none'%3E%3Cpath d='M 90 330 C 20 325 10 235 55 190 C 15 115 90 45 160 65 C 190 5 270 5 325 45 C 380 5 455 10 490 60 C 565 30 630 90 605 160 C 660 205 650 290 600 325 C 620 390 535 435 475 400 C 425 450 350 440 315 410 C 260 450 180 435 145 395 C 110 420 65 410 35 390 Q 90 375 90 330 Z' fill='%23fffdf9' stroke='%23e7d6c3' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+
     color: var(--text-heading);
-    width: 380px;
-    min-height: 250px;
-    border-radius: 50%;
+    width: 64%;
+    min-width: 0;
+    padding: 70px 65px 75px;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
     text-align: center;
-    padding: 55px 20px;
+    box-sizing: border-box;
+
+    filter: drop-shadow(
+        0 8px 10px rgba(120, 70, 30, 0.08)
+    );
 }
 
-/* 吹き出しのしっぽ */
-.contact-bubble::after {
-    content: "";
-    position: absolute;
-    bottom: -15px;
-    left: 35px;
-    width: 65px;
-    height: 65px;
-    background-color: var(--bg-base1);
-    clip-path: polygon(0 100%, 45% 0, 100% 0);
-}
-
-/* お問い合わせ文字 */
-.contact-bubble h2 {
-    font-size: 20px;
+/* お問い合わせメッセージ */
+.contact-message {
+    display: inline-block;
+    font-size: 23px;
     font-weight: 700;
-    margin: 0;
+    margin: 0 0 25px;
+
+    background: linear-gradient(
+        transparent 65%,
+        #f8d8ce 65%
+    );
+}
+
+/* 項目名 */
+.contact-bubble h2 {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 8px;
 }
 
 /* 電話番号 */
 .contact-tel {
-    font-size: 20px;
+    font-size: 30px;
     font-weight: 700;
     margin: 0;
 }
 
 /* 受付時間 */
 .contact-hours {
-    font-size: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+/* 点線 */
+.contact-divider {
+    border: none;
+    border-top: 2px dashed #d9bca5;
+    margin: 25px 0;
+    opacity: 1;
+}
+
+/* メールアドレス */
+.contact-mail {
+    font-size: 18px;
     font-weight: 700;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
 }
 
-/* まーたん */
-.contact-mascot {
+/* 電話・メールリンク */
+.contact-tel a,
+.contact-mail a {
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+.contact-tel a:hover,
+.contact-mail a:hover {
+    opacity: 0.7;
+}
+
+/* 具材リクエスト */
+.contact-request {
+    display: inline-block;
+    background-color: #fce8cc;
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 10px 0 0;
+}
+
+/* 肉球の装飾 */
+.contact-paw {
     position: absolute;
-    width: 240px;
+    right: 5px;
     bottom: 0;
-    left: 17%;
-    transform: scaleX(-1);
+    font-size: 38px;
+    opacity: 0.45;
+    filter: sepia(1) saturate(1.5);
+    transform: rotate(-25deg);
+    pointer-events: none;
 }
 
-/* スマートフォン対応 */
-@media (max-width: 575px) {
+/* タブレット・スマートフォン対応 */
+@media (max-width: 767px) {
+
     .contact-page {
         padding: 20px 10px;
     }
 
-    .contact-title {
-        font-size: 26px;
-    }
-
     .contact-content {
-        min-height: 350px;
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px 5px;
     }
 
     .contact-bubble {
-        width: 95%;
-        min-height: 200px;
-        padding: 40px 10px;
-    }
-
-    .contact-bubble h2,
-    .contact-tel {
-        font-size: 22px;
-    }
-
-    .contact-hours {
-        font-size: 16px;
-        margin-top: 25px;
+        width: 100%;
+        max-width: 600px;
+        padding: 65px 35px 70px;
+        order: 1;
     }
 
     .contact-mascot {
-        width: 160px;
-        left: 5%;
+        width: 65%;
+        max-width: 280px;
+        left: 0;
+        top: 0;
+        order: 2;
+        animation-name: mascot-fuwafuwa-mobile;
+    }
+
+    .contact-message {
+        font-size: 18px;
+    }
+
+    .contact-tel {
+        font-size: 26px;
+    }
+
+    .contact-mail {
+        font-size: 15px;
+    }
+
+    .contact-request {
+        font-size: 12px;
+    }
+
+    .contact-paw {
+        font-size: 30px;
+    }
+}
+
+/* スマートフォン用アニメーション */
+@keyframes mascot-fuwafuwa-mobile {
+    0%, 100% {
+        transform: translateY(0) scaleX(-1);
+    }
+
+    50% {
+        transform: translateY(-8px) scaleX(-1);
+    }
+}
+
+/* アニメーションを控える設定への対応 */
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-mascot {
+        animation: none;
+        transform: scale(-1.15, 1.15);
+    }
+}
+
+@media (max-width: 767px)
+       and (prefers-reduced-motion: reduce) {
+
+    .contact-mascot {
+        transform: scaleX(-1);
     }
 }

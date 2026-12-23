@@ -1,41 +1,72 @@
-
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <th:block th:replace="~{fragment :: meta}"></th:block>
     <title>お問い合わせ | いただき麻辣湯</title>
     <th:block th:replace="~{fragment :: styles}"></th:block>
     <link rel="stylesheet" th:href="@{/css/contact.css}">
 </head>
+
 <body>
 
-	<div class="sticky-header">
-	    <div th:replace="~{fragment :: header}"></div>
-	    <div th:replace="~{fragment :: nav}"></div>
-	</div>
-	
+    <div class="sticky-header">
+        <div th:replace="~{fragment :: header}"></div>
+        <div th:replace="~{fragment :: nav}"></div>
+    </div>
+
     <main class="contact-page">
 
         <h1 class="page-title">お問い合わせ</h1>
 
         <div class="contact-content">
 
-            <!-- 吹き出し -->
-            <div class="contact-bubble">
-                <h2>☎ 電話番号</h2>
-                <p class="contact-tel">000-1234-0000</p>
-                <p class="contact-hours">
-                    ■受付時間：10:00〜20:00
-				<p class="contact-tel">✉メールアドレス</p>
-				<p class="contact-hours">具材リクエストはこちらから！<br>
-					itadaki-mala-tan@itadaki.com
-				</p>
-			</div>
-
             <!-- まーたん -->
             <img class="contact-mascot"
-                 th:src="@{/images/logo-mascot.png}"
-                 alt="まーたん">
+                 th:src="@{/images/contact-mascot.png}"
+                 alt="お手紙を持ったまーたん">
+
+            <!-- 吹き出し -->
+            <div class="contact-bubble">
+
+                <p class="contact-message">
+                    お気軽にお問い合わせください♪
+                </p>
+
+                <!-- 電話番号 -->
+                <h2>☎ 電話番号</h2>
+
+                <p class="contact-tel">
+                    <a href="tel:00012340000">
+                        000-1234-0000
+                    </a>
+                </p>
+
+                <p class="contact-hours">
+                    受付時間：10:00〜20:00
+                </p>
+
+                <hr class="contact-divider">
+
+                <!-- メールアドレス -->
+                <h2>✉ メールアドレス</h2>
+
+                <p class="contact-mail">
+                    <a href="mailto:itadaki-mala-tan@itadaki.com">
+                        itadaki-mala-tan@itadaki.com
+                    </a>
+                </p>
+
+                <p class="contact-request">
+                    具材リクエストもお待ちしています！
+                </p>
+
+            </div>
+
+            <!-- 肉球の装飾 -->
+            <div class="contact-paw" aria-hidden="true">
+                🐾
+            </div>
 
         </div>
 
