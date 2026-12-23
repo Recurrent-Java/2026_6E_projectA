@@ -23,48 +23,82 @@
 
     <main class="maatan-page">
 
-        <!-- メインビジュアル -->
-        <section class="maatan-hero">
+		<!-- メインビジュアル -->
+		<section class="maatan-hero">
 
-            <p class="maatan-subtitle">
-                WELCOME TO MAATAN'S ROOM
-            </p>
+		    <p class="maatan-subtitle">
+		        WELCOME TO MAATAN'S ROOM
+		    </p>
 
-            <h1>まーたんのお部屋</h1>
+		    <h1>まーたんのお部屋</h1>
 
-            <p>いただき麻辣湯 公式キャラクター</p>
+		    <p>いただき麻辣湯 公式キャラクター</p>
 
-            <!-- おしゃべりまーたん -->
-            <div class="maatan-talk">
+		    <!-- お部屋 -->
+		    <div class="maatan-room" id="maatanRoom">
 
-                <!-- 吹き出し -->
-                <div class="maatan-message"
-                     id="maatanMessage"
-                     aria-live="polite">
+				<!-- 背景画像 -->
+				<img th:src="@{/images/maatan_room.webp}"
+				     class="room-background"
+				     alt="まーたんのお部屋">
+					 
+					 <!-- 揺れるランタン -->
+					 <img th:src="@{/images/maatan_lantern.png}"
+					      class="room-lantern lantern-large"
+					      alt="">
 
-                    こんにちは！まーたんだよ！
+					 <img th:src="@{/images/maatan_lantern.png}"
+					      class="room-lantern lantern-small"
+					      alt="">
 
-                </div>
+		        <!-- 時間帯による明るさ -->
+		        <div class="room-lighting"></div>
 
-                <!-- まーたん画像ボタン -->
-                <button type="button"
-                        id="maatanButton"
-                        class="maatan-talk-button"
-                        aria-label="まーたんとお話しする">
+		        <!-- 電飾 -->
+		        <div class="room-lights">
+		            <span></span>
+		            <span></span>
+		            <span></span>
+		            <span></span>
+		            <span></span>
+		            <span></span>
+		        </div>
 
-                    <img th:src="@{/images/maatan.webp}"
-                         alt="まーたん"
-                         class="maatan-character">
+		        <!-- 麻辣湯の湯気 -->
+		        <div class="room-steam">
+		            <span></span>
+		            <span></span>
+		            <span></span>
+		        </div>
 
-                </button>
+		        <!-- 吹き出し -->
+		        <div class="maatan-message"
+		             id="maatanMessage"
+		             aria-live="polite">
 
-                <p class="maatan-hint">
-                    まーたんをクリックしてお話ししてね♡
-                </p>
+		            こんにちは！まーたんだよ！
 
-            </div>
+		        </div>
 
-        </section>
+		        <!-- まーたん -->
+		        <button type="button"
+		                id="maatanButton"
+		                class="maatan-talk-button"
+		                aria-label="まーたんとお話しする">
+
+						<img th:src="@{/images/maatan_relax.webp}"
+						     alt="まーたん"
+						     class="maatan-character">
+
+		        </button>
+
+		    </div>
+
+		    <p class="maatan-hint">
+		        まーたんをクリックしてお話ししてね♡
+		    </p>
+
+		</section>
 
         <!-- 横並びレイアウト -->
         <div class="maatan-grid">
