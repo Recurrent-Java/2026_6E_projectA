@@ -59,7 +59,7 @@
 							<span class="register-required">必須</span>
 						</label>
 						<input type="email" id="email" name="email" th:value="${memberEmail}" autocomplete="email"
-							maxlength="255" required>
+							maxlength="100" required>
 					</div>
 
 					<!-- 電話番号 -->
@@ -79,7 +79,7 @@
 							<span class="register-required">必須</span>
 						</label>
 						<input type="text" id="postalCode" name="postalCode" th:value="${memberPostalCode}"
-							autocomplete="postal-code" inputmode="numeric" maxlength="7" pattern="[0-9]{7}"
+							autocomplete="postal-code" inputmode="numeric" maxlength="8" pattern="[0-9]{7}"
 							title="ハイフンなしの7桁で入力してください" required>
 					</div>
 
@@ -90,7 +90,7 @@
 							<span class="register-required">必須</span>
 						</label>
 						<input type="text" id="prefecture" name="prefecture" th:value="${memberPrefecture}"
-							autocomplete="address-level1" maxlength="10" required>
+							autocomplete="address-level1" maxlength="20" required>
 					</div>
 
 					<!-- 市区町村 -->
@@ -100,7 +100,7 @@
 							<span class="register-required">必須</span>
 						</label>
 						<input type="text" id="city" name="city" th:value="${memberCity}" autocomplete="address-level2"
-							maxlength="50" required>
+							maxlength="100" required>
 					</div>
 
 					<!-- 番地・建物名 -->
