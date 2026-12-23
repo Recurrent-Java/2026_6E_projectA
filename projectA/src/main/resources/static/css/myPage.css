@@ -5,15 +5,15 @@
 
 .myPage {
     width: 100%;
-    padding: 28px 20px 40px;
+    padding: 20px 20px 40px;
     background-color: #ffffff;
 }
 
+
 .mypage-container {
     max-width: 1120px;
-    min-height: 600px;
     margin: 0 auto;
-    padding: 0px 63px 35px;
+	padding: 0 30px 36px;
     background-color: #faf5f1;
     border-radius: 22px;
     position: relative;

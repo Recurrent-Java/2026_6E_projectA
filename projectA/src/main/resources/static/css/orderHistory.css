@@ -5,9 +5,12 @@
 ================================= */
 
 .order-history-page {
+    width: 100%;
+    max-width: 1120px;
+    margin: 20px auto 60px;
+    padding: 0;
     background-color: #FFFFFF;
     color: #3A0705;
-    padding: 25px 80px 40px;
     min-height: 70vh;
     box-sizing: border-box;
 }
@@ -20,12 +23,14 @@
 
 .order-history-container {
     width: 100%;
-    max-width: 1120px;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
     padding: 30px 65px 45px;
     background-color: #FAF5F0;
     border-radius: 16px;
 }
+
+
 
 /* ページタイトル */
 
