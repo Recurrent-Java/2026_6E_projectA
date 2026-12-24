@@ -3,11 +3,8 @@
 
 <head>
 	<th:block th:replace="~{fragment :: meta}"></th:block>
-
 	<title>会員情報修正 | いただき麻辣湯</title>
-
 	<th:block th:replace="~{fragment :: styles}"></th:block>
-
 	<link rel="stylesheet" th:href="@{/css/register.css}">
 </head>
 
@@ -17,7 +14,6 @@
 	<div th:replace="~{fragment :: header}"></div>
 
 	<main class="register-page">
-
 		<div class="register-container">
 
 			<!-- 雲の装飾 -->
@@ -49,8 +45,7 @@
 							<span class="register-required">必須</span>
 						</label>
 
-						<input type="text" id="userName" th:field="*{userName}" autocomplete="name" maxlength="50"
-							required>
+						<input type="text" id="userName" th:field="*{userName}" autocomplete="name">
 
 						<p class="text-danger" th:if="${#fields.hasErrors('userName')}" th:errors="*{userName}">
 						</p>
@@ -63,8 +58,7 @@
 							<span class="register-required">必須</span>
 						</label>
 
-						<input type="email" id="email" th:field="*{email}" autocomplete="email" maxlength="100"
-							required>
+						<input type="text" id="email" th:field="*{email}" autocomplete="email">
 
 						<p class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">
 						</p>
@@ -77,8 +71,7 @@
 							<span class="register-required">必須</span>
 						</label>
 
-						<input type="tel" id="phone" th:field="*{phone}" autocomplete="tel" inputmode="tel"
-							maxlength="15" required>
+						<input type="tel" id="phone" th:field="*{phone}" autocomplete="tel" inputmode="tel">
 
 						<p class="text-danger" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}">
 						</p>
@@ -92,8 +85,7 @@
 						</label>
 
 						<input type="text" id="postalCode" th:field="*{postalCode}" autocomplete="postal-code"
-							inputmode="numeric" maxlength="8" pattern="[0-9]{3}-?[0-9]{4}"
-							title="123-4567または1234567の形式で入力してください" placeholder="123-4567" required>
+							inputmode="numeric" placeholder="123-4567">
 
 						<p class="text-danger" th:if="${#fields.hasErrors('postalCode')}" th:errors="*{postalCode}">
 						</p>
@@ -106,8 +98,7 @@
 							<span class="register-required">必須</span>
 						</label>
 
-						<input type="text" id="prefecture" th:field="*{prefecture}" autocomplete="address-level1"
-							maxlength="20" required>
+						<input type="text" id="prefecture" th:field="*{prefecture}" autocomplete="address-level1">
 
 						<p class="text-danger" th:if="${#fields.hasErrors('prefecture')}" th:errors="*{prefecture}">
 						</p>
@@ -120,8 +111,7 @@
 							<span class="register-required">必須</span>
 						</label>
 
-						<input type="text" id="city" th:field="*{city}" autocomplete="address-level2" maxlength="100"
-							required>
+						<input type="text" id="city" th:field="*{city}" autocomplete="address-level2">
 
 						<p class="text-danger" th:if="${#fields.hasErrors('city')}" th:errors="*{city}">
 						</p>
@@ -134,8 +124,7 @@
 							<span class="register-required">必須</span>
 						</label>
 
-						<input type="text" id="addressLine" th:field="*{addressLine}" autocomplete="street-address"
-							maxlength="255" required>
+						<input type="text" id="addressLine" th:field="*{addressLine}" autocomplete="street-address">
 
 						<p class="text-danger" th:if="${#fields.hasErrors('addressLine')}" th:errors="*{addressLine}">
 						</p>
@@ -144,51 +133,33 @@
 				</div>
 
 				<!-- 注意書き -->
-
 				<div class="register-notice">
-
 					<h6>会員情報の修正について</h6>
-
 					<p>
-
 						変更内容をご確認の上、保存してください。
-
 					</p>
-
 				</div>
 
 				<!-- ボタン -->
-
 				<div class="register-buttons">
-
 					<a th:href="@{/myPage}" class="register-reset">
-
 						変更をやめる
-
 					</a>
 
 					<button type="submit" class="register-submit">
-
 						修正して保存する
-
 					</button>
-
 				</div>
 
-
 			</form>
-
 		</div>
-
 	</main>
-
 
 	<!-- 共通フッター -->
 	<div th:replace="~{fragment :: footer}"></div>
 
 	<!-- 共通JavaScript -->
 	<div th:replace="~{fragment :: scripts}"></div>
-
 
 </body>
 

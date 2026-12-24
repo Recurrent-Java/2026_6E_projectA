@@ -28,28 +28,23 @@ public class EditInformationDto {
 
     // 電話番号
     @NotBlank(message = "電話番号を入力してください。")
-    @Pattern(
-        regexp = "^0\\d{1,4}-?\\d{1,4}-?\\d{3,4}$",
-        message = "正しい電話番号を入力してください。"
-    )
+    @Size(max = 15, message = "電話番号は15文字以内で入力してください。")
+    @Pattern(regexp = "^0\\d{1,4}-?\\d{1,4}-?\\d{3,4}$", message = "正しい電話番号を入力してください。")
     private String phone;
 
     // 郵便番号
     @NotBlank(message = "郵便番号を入力してください。")
-    @Pattern(
-        regexp = "^\\d{3}-?\\d{4}$",
-        message = "郵便番号は123-4567または1234567の形式で入力してください。"
-    )
+    @Pattern(regexp = "^\\d{3}-?\\d{4}$", message = "郵便番号は123-4567または1234567の形式で入力してください。")
     private String postalCode;
 
     // 都道府県
     @NotBlank(message = "都道府県を入力してください。")
-    @Size(max = 20, message = "都道府県は20文字以内で入力してください。")
+    @Size(max = 10, message = "都道府県は10文字以内で入力してください。")
     private String prefecture;
 
-    // 市区町村
-    @NotBlank(message = "市区町村を入力してください。")
-    @Size(max = 100, message = "市区町村は100文字以内で入力してください。")
+    // 市町村
+    @NotBlank(message = "市町村を入力してください。")
+    @Size(max = 50, message = "市町村は50文字以内で入力してください。")
     private String city;
 
     // 番地・建物名
