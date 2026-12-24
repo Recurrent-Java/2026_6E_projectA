@@ -156,6 +156,12 @@ public class UserController {
             RedirectAttributes redirectAttributes) {
 
         try {
+        	
+        	// 新しいパスワードの文字数チェック
+        	if (newPassword.length() < 8 || newPassword.length() > 72) {
+        	    throw new IllegalArgumentException(
+        	            "パスワードは8文字以上72文字以内で入力してください。");
+        	}
 
             // 新しいパスワードと確認用パスワードの一致確認
             if (!newPassword.equals(confirmPassword)) {
