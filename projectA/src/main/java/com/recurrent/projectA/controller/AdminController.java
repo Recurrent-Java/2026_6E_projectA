@@ -160,13 +160,13 @@ public class AdminController {
 	 * 商品追加画面から送信された商品情報を登録する。
 	 *
 	 * @param productFormDto 商品登録用DTO
-	 * @param bindingResult  バインディング結果
+	 * @param bindingResult  バリデーション結果
 	 * @param model          画面表示用のModel
 	 * @return 遷移先の画面
 	 */
 	@PostMapping("/productAdd")
 	public String productAdd(
-			@ModelAttribute ProductFormDto productFormDto,
+			@Valid @ModelAttribute ProductFormDto productFormDto,
 			BindingResult bindingResult,
 			Model model) {
 
@@ -180,13 +180,10 @@ public class AdminController {
 				"allergenList",
 				adminService.getAllergenList());
 
-		// バインディングエラーのチェック
+		// バリデーションエラーのチェック
 		if (bindingResult.hasErrors()) {
 
-			model.addAttribute(
-					"error",
-					"入力内容を確認してください");
-
+			// 商品追加画面を再表示
 			return "admin/productAdd";
 		}
 
@@ -287,7 +284,7 @@ public class AdminController {
 	 * @param category           更新対象の商品種別
 	 * @param id                 更新対象の商品ID
 	 * @param productFormDto     商品編集用DTO
-	 * @param bindingResult      バインディング結果
+	 * @param bindingResult      バリデーション結果
 	 * @param model              画面表示用のModel
 	 * @param redirectAttributes リダイレクト用の属性
 	 * @return 遷移先の画面
@@ -296,7 +293,7 @@ public class AdminController {
 	public String productEdit(
 			@PathVariable("category") Integer category,
 			@PathVariable("id") Integer id,
-			@ModelAttribute ProductFormDto productFormDto,
+			@Valid @ModelAttribute ProductFormDto productFormDto,
 			BindingResult bindingResult,
 			Model model,
 			RedirectAttributes redirectAttributes) {
@@ -340,13 +337,10 @@ public class AdminController {
 				"allergenList",
 				adminService.getAllergenList());
 
-		// バインディングエラーのチェック
+		// バリデーションエラーのチェック
 		if (bindingResult.hasErrors()) {
 
-			model.addAttribute(
-					"error",
-					"入力内容を確認してください");
-
+			// 商品編集画面を再表示
 			return "admin/productEdit";
 		}
 

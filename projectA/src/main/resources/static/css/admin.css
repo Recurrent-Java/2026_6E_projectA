@@ -368,7 +368,11 @@ th {
 
 .formRow>input,
 .formRow>select,
-.formRow>textarea {
+.formRow>textarea,
+.productPage .productInputArea>input,
+.productPage .productInputArea>select,
+.productPage .productInputArea>textarea,
+.productPage .productInputArea>div>select {
 	width: 100%;
 	padding: 8px 12px;
 	border: 1px solid #999999;
@@ -833,6 +837,36 @@ dialog p {
 
 /* 入力欄直下のエラーメッセージ */
 .registerPage .registerForm .fieldError {
+	color: #D32F2F;
+	font-size: 13px;
+	font-weight: normal;
+	text-align: left;
+	line-height: 1.5;
+	margin: 4px 0 0;
+	overflow-wrap: anywhere;
+}
+
+/* ==============================
+   商品追加・編集 バリデーション
+============================== */
+
+/* 入力欄とエラーメッセージの表示領域 */
+.productPage .productInputArea {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+}
+
+/* スープのカテゴリ表示領域 */
+.productPage .productInputArea>div {
+	width: 100%;
+}
+
+/* 入力欄直下のエラーメッセージ */
+.productPage .fieldErrorMessage {
 	color: #D32F2F;
 	font-size: 13px;
 	font-weight: normal;

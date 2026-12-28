@@ -25,29 +25,43 @@
 
 		<!-- 商品追加フォーム -->
 		<form class="productForm" th:action="@{/admin/productAdd}" th:object="${productFormDto}" method="post"
-			enctype="multipart/form-data">
+			enctype="multipart/form-data" novalidate>
+
 			<!-- カテゴリ -->
 			<div class="formRow">
 				<label for="categorySelection">カテゴリ</label>
 
-				<select id="categorySelection" th:field="*{categorySelection}" required>
-					<option value="">選択してください</option>
+				<div class="productInputArea">
+					<select id="categorySelection" th:field="*{categorySelection}" required>
 
-					<!-- スープ -->
-					<option value="SOUP">スープ</option>
+						<option value="">選択してください</option>
 
-					<!-- 食材カテゴリ -->
-					<option th:each="category : ${ingredientCategoryList}"
-						th:value="|INGREDIENT_${category.ingredientCategoryId}|"
-						th:text="${category.ingredientCategoryName}"></option>
-				</select>
+						<!-- スープ -->
+						<option value="SOUP">スープ</option>
+
+						<!-- 食材カテゴリ -->
+						<option th:each="category : ${ingredientCategoryList}"
+							th:value="|INGREDIENT_${category.ingredientCategoryId}|"
+							th:text="${category.ingredientCategoryName}">
+						</option>
+					</select>
+
+					<!-- カテゴリのエラーメッセージ -->
+					<p th:if="${#fields.hasErrors('categorySelection')}" th:errors="*{categorySelection}"
+						class="fieldErrorMessage"></p>
+				</div>
 			</div>
 
 			<!-- 商品名 -->
 			<div class="formRow">
 				<label for="name">商品名</label>
 
-				<input type="text" id="name" th:field="*{name}" required />
+				<div class="productInputArea">
+					<input type="text" id="name" th:field="*{name}" required />
+
+					<!-- 商品名のエラーメッセージ -->
+					<p th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="fieldErrorMessage"></p>
+				</div>
 			</div>
 
 			<!-- カロリー -->
@@ -56,14 +70,24 @@
 					カロリー（kcal）
 				</label>
 
-				<input type="number" id="calories" th:field="*{calories}" min="0" required />
+				<div class="productInputArea">
+					<input type="number" id="calories" th:field="*{calories}" min="0" required />
+
+					<!-- カロリーのエラーメッセージ -->
+					<p th:if="${#fields.hasErrors('calories')}" th:errors="*{calories}" class="fieldErrorMessage"></p>
+				</div>
 			</div>
 
 			<!-- 在庫数 -->
 			<div class="formRow">
 				<label for="stock">在庫数</label>
 
-				<input type="number" id="stock" th:field="*{stock}" min="0" required />
+				<div class="productInputArea">
+					<input type="number" id="stock" th:field="*{stock}" min="0" required />
+
+					<!-- 在庫数のエラーメッセージ -->
+					<p th:if="${#fields.hasErrors('stock')}" th:errors="*{stock}" class="fieldErrorMessage"></p>
+				</div>
 			</div>
 
 			<!-- 商品画像 -->
@@ -78,6 +102,13 @@
 					<!-- 画像ファイル選択 -->
 					<input type="file" id="imageFile" name="imageFile" accept=".png,.jpg,.jpeg,.webp" />
 
+					<!-- 画像ファイル名のエラーメッセージ -->
+					<p th:if="${#fields.hasErrors('imageFileName')}" th:errors="*{imageFileName}"
+						class="fieldErrorMessage"></p>
+
+					<!-- 画像ファイルのエラーメッセージ -->
+					<p th:if="${#fields.hasErrors('imageFile')}" th:errors="*{imageFile}" class="fieldErrorMessage"></p>
+
 					<!-- 注意事項 -->
 					<p style="font-size: 12px">
 						対応形式：PNG・JPG・JPEG・WEBP<br />
@@ -91,7 +122,12 @@
 			<div class="formRow">
 				<label for="comment">コメント</label>
 
-				<textarea id="comment" th:field="*{comment}" placeholder="コメントを入力してください"></textarea>
+				<div class="productInputArea">
+					<textarea id="comment" th:field="*{comment}" placeholder="コメントを入力してください"></textarea>
+
+					<!-- コメントのエラーメッセージ -->
+					<p th:if="${#fields.hasErrors('comment')}" th:errors="*{comment}" class="fieldErrorMessage"></p>
+				</div>
 			</div>
 
 			<!-- アレルゲン -->
@@ -113,7 +149,9 @@
 					戻る
 				</a>
 
-				<button type="submit" class="actionButton">登録</button>
+				<button type="submit" class="actionButton">
+					登録
+				</button>
 			</div>
 		</form>
 	</main>
@@ -171,6 +209,7 @@
 
 		// 画像ファイル選択時の処理
 		imageFile.addEventListener("change", function () {
+
 			// 以前のプレビュー用URLを解放
 			if (previewUrl !== null) {
 				URL.revokeObjectURL(previewUrl);
@@ -217,6 +256,7 @@
 
 		// 画像表示エラー時の処理
 		imagePreview.addEventListener("error", function () {
+
 			// プレビュー画像の表示に失敗した場合
 			if (previewUrl !== null) {
 				URL.revokeObjectURL(previewUrl);

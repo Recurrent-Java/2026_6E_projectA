@@ -27,36 +27,52 @@
 		<form class="productForm" th:action="@{/admin/productEdit/{category}/{id}(
                     category=${productFormDto.category},
                     id=${productFormDto.productId}
-                )}" th:object="${productFormDto}" method="post" enctype="multipart/form-data">
+                )}" th:object="${productFormDto}" method="post" enctype="multipart/form-data" novalidate>
+
 			<!-- カテゴリ -->
 			<div class="formRow">
 				<label for="categorySelection">カテゴリ</label>
 
-				<!-- スープの場合 -->
-				<div th:if="${productFormDto.category == 1}">
-					<select id="categorySelection" disabled>
-						<option value="SOUP">スープ</option>
+				<div class="productInputArea">
+
+					<!-- スープの場合 -->
+					<div th:if="${productFormDto.category == 1}">
+						<select id="categorySelection" disabled>
+							<option value="SOUP">スープ</option>
+						</select>
+
+						<input type="hidden" name="categorySelection" value="SOUP" />
+					</div>
+
+					<!-- 食材の場合 -->
+					<select th:if="${productFormDto.category == 3}" id="categorySelection"
+						th:field="*{categorySelection}" th:disabled="${productFormDto.isDeleted}" required>
+
+						<option value="">選択してください</option>
+
+						<option th:each="category : ${ingredientCategoryList}"
+							th:value="|INGREDIENT_${category.ingredientCategoryId}|"
+							th:text="${category.ingredientCategoryName}">
+						</option>
 					</select>
 
-					<input type="hidden" name="categorySelection" value="SOUP" />
+					<!-- カテゴリのエラーメッセージ -->
+					<p th:if="${#fields.hasErrors('categorySelection')}" th:errors="*{categorySelection}"
+						class="fieldErrorMessage"></p>
 				</div>
-
-				<!-- 食材の場合 -->
-				<select th:if="${productFormDto.category == 3}" id="categorySelection" th:field="*{categorySelection}"
-					th:disabled="${productFormDto.isDeleted}" required>
-					<option value="">選択してください</option>
-
-					<option th:each="category : ${ingredientCategoryList}"
-						th:value="|INGREDIENT_${category.ingredientCategoryId}|"
-						th:text="${category.ingredientCategoryName}"></option>
-				</select>
 			</div>
 
 			<!-- 商品名 -->
 			<div class="formRow">
 				<label for="name">商品名</label>
 
-				<input type="text" id="name" th:field="*{name}" th:readonly="${productFormDto.isDeleted}" required />
+				<div class="productInputArea">
+					<input type="text" id="name" th:field="*{name}" th:readonly="${productFormDto.isDeleted}"
+						required />
+
+					<!-- 商品名のエラーメッセージ -->
+					<p th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="fieldErrorMessage"></p>
+				</div>
 			</div>
 
 			<!-- カロリー -->
@@ -67,16 +83,26 @@
 					カロリー（kcal）
 				</label>
 
-				<input type="number" id="calories" th:field="*{calories}" th:readonly="${productFormDto.isDeleted}"
-					min="0" required />
+				<div class="productInputArea">
+					<input type="number" id="calories" th:field="*{calories}" th:readonly="${productFormDto.isDeleted}"
+						min="0" required />
+
+					<!-- カロリーのエラーメッセージ -->
+					<p th:if="${#fields.hasErrors('calories')}" th:errors="*{calories}" class="fieldErrorMessage"></p>
+				</div>
 			</div>
 
 			<!-- 在庫数 -->
 			<div class="formRow">
 				<label for="stock">在庫数</label>
 
-				<input type="number" id="stock" th:field="*{stock}" th:readonly="${productFormDto.isDeleted}" min="0"
-					required />
+				<div class="productInputArea">
+					<input type="number" id="stock" th:field="*{stock}" th:readonly="${productFormDto.isDeleted}"
+						min="0" required />
+
+					<!-- 在庫数のエラーメッセージ -->
+					<p th:if="${#fields.hasErrors('stock')}" th:errors="*{stock}" class="fieldErrorMessage"></p>
+				</div>
 			</div>
 
 			<!-- 商品画像 -->
@@ -105,6 +131,14 @@
 						<!-- 新しい画像ファイル選択 -->
 						<input type="file" id="imageFile" name="imageFile" accept=".png,.jpg,.jpeg,.webp" />
 
+						<!-- 画像ファイル名のエラーメッセージ -->
+						<p th:if="${#fields.hasErrors('imageFileName')}" th:errors="*{imageFileName}"
+							class="fieldErrorMessage"></p>
+
+						<!-- 画像ファイルのエラーメッセージ -->
+						<p th:if="${#fields.hasErrors('imageFile')}" th:errors="*{imageFile}" class="fieldErrorMessage">
+						</p>
+
 						<!-- 画像設定解除 -->
 						<div style="margin-top: 10px">
 							<label for="removeImage">
@@ -128,8 +162,13 @@
 			<div class="formRow">
 				<label for="comment">コメント</label>
 
-				<textarea id="comment" th:field="*{comment}" th:readonly="${productFormDto.isDeleted}"
-					placeholder="コメントを入力してください"></textarea>
+				<div class="productInputArea">
+					<textarea id="comment" th:field="*{comment}" th:readonly="${productFormDto.isDeleted}"
+						placeholder="コメントを入力してください"></textarea>
+
+					<!-- コメントのエラーメッセージ -->
+					<p th:if="${#fields.hasErrors('comment')}" th:errors="*{comment}" class="fieldErrorMessage"></p>
+				</div>
 			</div>
 
 			<!-- アレルゲン -->
@@ -165,6 +204,7 @@
 		<!-- 販売停止中の商品復元フォーム -->
 		<form th:if="${productFormDto.isDeleted}" class="productForm" th:action="@{/admin/productRestore}"
 			method="post">
+
 			<!-- 商品ID -->
 			<input type="hidden" name="productId" th:value="${productFormDto.productId}" />
 

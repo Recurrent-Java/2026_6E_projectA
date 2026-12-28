@@ -2,6 +2,11 @@ package com.recurrent.projectA.dto;
 
 import java.util.List;
 
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
 import org.springframework.web.multipart.MultipartFile;
 
 import lombok.Getter;
@@ -24,18 +29,26 @@ public class ProductFormDto {
 	private Integer category;
 
 	// カテゴリ選択値
+	@NotBlank(message = "カテゴリを選択してください。")
 	private String categorySelection;
 
 	// 商品名
+	@NotBlank(message = "商品名を入力してください。")
+	@Size(max = 50, message = "商品名は50文字以内で入力してください。")
 	private String name;
 
 	// 在庫数
+	@NotNull(message = "在庫数を入力してください。")
+	@Min(value = 0, message = "在庫数は0以上で入力してください。")
 	private Integer stock;
 
 	// カロリー
+	@NotNull(message = "カロリーを入力してください。")
+	@Min(value = 0, message = "カロリーは0以上で入力してください。")
 	private Integer calories;
 
 	// 画像ファイル名
+	@Size(max = 255, message = "画像ファイル名は255文字以内にしてください。")
 	private String imageFileName;
 
 	// アップロードする画像ファイル
@@ -45,6 +58,7 @@ public class ProductFormDto {
 	private boolean removeImage;
 
 	// 商品コメント
+	@Size(max = 255, message = "商品コメントは255文字以内で入力してください。")
 	private String comment;
 
 	// アレルゲン一覧
