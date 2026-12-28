@@ -40,6 +40,11 @@ public class UserDto {
     @Size(max = 72, message = "確認用パスワードは72文字以内で入力してください。")
     private String passwordConfirmation;
 
+    // 郵便番号
+    @NotBlank(message = "郵便番号を入力してください。")
+    @Pattern(regexp = "^\\d{3}-?\\d{4}$", message = "郵便番号は123-4567または1234567の形式で入力してください。")
+    private String postalCode;
+
     // 都道府県
     @NotBlank(message = "都道府県を入力してください。")
     @Size(max = 10, message = "都道府県は10文字以内で入力してください。")
