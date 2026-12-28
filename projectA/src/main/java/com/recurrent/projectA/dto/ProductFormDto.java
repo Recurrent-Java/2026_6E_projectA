@@ -2,6 +2,7 @@ package com.recurrent.projectA.dto;
 
 import java.util.List;
 
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -37,15 +38,17 @@ public class ProductFormDto {
 	@Size(max = 50, message = "商品名は50文字以内で入力してください。")
 	private String name;
 
-	// 在庫数
-	@NotNull(message = "在庫数を入力してください。")
-	@Min(value = 0, message = "在庫数は0以上で入力してください。")
-	private Integer stock;
-
 	// カロリー
 	@NotNull(message = "カロリーを入力してください。")
-	@Min(value = 0, message = "カロリーは0以上で入力してください。")
+	@Min(value = 0, message = "カロリーは0～1000の数値で入力してください。")
+	@Max(value = 1000, message = "カロリーは0～1000の数値で入力してください。")
 	private Integer calories;
+
+	// 在庫数
+	@NotNull(message = "在庫数を入力してください。")
+	@Min(value = 0, message = "在庫数は0～1000の数値で入力してください。")
+	@Max(value = 1000, message = "在庫数は0～1000の数値で入力してください。")
+	private Integer stock;
 
 	// 画像ファイル名
 	@Size(max = 255, message = "画像ファイル名は255文字以内にしてください。")

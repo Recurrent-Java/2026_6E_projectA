@@ -71,7 +71,7 @@
 				</label>
 
 				<div class="productInputArea">
-					<input type="number" id="calories" th:field="*{calories}" min="0" required />
+					<input type="text" id="calories" th:field="*{calories}" inputmode="numeric" required />
 
 					<!-- カロリーのエラーメッセージ -->
 					<p th:if="${#fields.hasErrors('calories')}" th:errors="*{calories}" class="fieldErrorMessage"></p>
@@ -83,7 +83,7 @@
 				<label for="stock">在庫数</label>
 
 				<div class="productInputArea">
-					<input type="number" id="stock" th:field="*{stock}" min="0" required />
+					<input type="text" id="stock" th:field="*{stock}" inputmode="numeric" required />
 
 					<!-- 在庫数のエラーメッセージ -->
 					<p th:if="${#fields.hasErrors('stock')}" th:errors="*{stock}" class="fieldErrorMessage"></p>

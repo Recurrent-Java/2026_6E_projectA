@@ -77,15 +77,13 @@
 
 			<!-- カロリー -->
 			<div class="formRow">
-				<label for="calories" th:text="${productFormDto.category == 1
-						? 'カロリー（kcal/1杯）'
-						: 'カロリー（kcal/50g）'}">
+				<label for="calories" id="caloriesLabel">
 					カロリー（kcal）
 				</label>
 
 				<div class="productInputArea">
-					<input type="number" id="calories" th:field="*{calories}" th:readonly="${productFormDto.isDeleted}"
-						min="0" required />
+					<input type="text" id="calories" th:field="*{calories}" inputmode="numeric"
+						th:readonly="${productFormDto.isDeleted}" required />
 
 					<!-- カロリーのエラーメッセージ -->
 					<p th:if="${#fields.hasErrors('calories')}" th:errors="*{calories}" class="fieldErrorMessage"></p>
@@ -97,8 +95,8 @@
 				<label for="stock">在庫数</label>
 
 				<div class="productInputArea">
-					<input type="number" id="stock" th:field="*{stock}" th:readonly="${productFormDto.isDeleted}"
-						min="0" required />
+					<input type="text" id="stock" th:field="*{stock}" inputmode="numeric"
+						th:readonly="${productFormDto.isDeleted}" required />
 
 					<!-- 在庫数のエラーメッセージ -->
 					<p th:if="${#fields.hasErrors('stock')}" th:errors="*{stock}" class="fieldErrorMessage"></p>
