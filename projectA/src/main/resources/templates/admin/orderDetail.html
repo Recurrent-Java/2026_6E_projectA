@@ -300,12 +300,18 @@
 
 			</table>
 
+			<!-- 更新ボタンの補足メッセージ -->
+			<p id="deliveryStatusGuide" class="deliveryStatusGuide" th:if="${currentStatus == 1 or currentStatus == 2}">
+				配達ステータスを変更すると更新できます。
+			</p>
+
 			<div class="buttonArea">
 
 				<a th:href="@{/admin/orderList}" class="backButton">戻る</a>
 
-				<!-- 変更可能なステータスが選択された場合のみ更新可能 -->
-				<button type="submit" id="deliveryStatusUpdateButton" class="actionButton" disabled>
+				<!-- 現在と異なるステータスが選択された場合のみ更新可能 -->
+				<button type="submit" id="deliveryStatusUpdateButton" class="actionButton"
+					th:data-current-status="${currentStatus}" disabled>
 					更新
 				</button>
 
@@ -327,6 +333,13 @@
 		const updateButton =
 			document.getElementById("deliveryStatusUpdateButton");
 
+		// 補足メッセージを取得
+		const statusGuide =
+			document.getElementById("deliveryStatusGuide");
+
+		// 現在の配達ステータスIDを取得
+		const currentStatus = updateButton.dataset.currentStatus;
+
 		// 更新ボタンの有効・無効を切り替える
 		function updateButtonState() {
 
@@ -336,9 +349,18 @@
 					'input[type="radio"][name="deliveryStatusId"]:checked'
 				);
 
-			// 変更可能なステータスが選択されている場合のみ有効化
+			// 更新ボタンの非活性条件
 			updateButton.disabled =
-				selectedStatus === null || selectedStatus.disabled;
+				!currentStatus ||
+				selectedStatus === null ||
+				selectedStatus.disabled ||
+				selectedStatus.value === currentStatus;
+
+			// 更新ボタンが非活性の場合のみ補足メッセージを表示
+			if (statusGuide !== null) {
+				statusGuide.style.visibility =
+					updateButton.disabled ? "visible" : "hidden";
+			}
 		}
 
 		// 配達ステータス変更時

@@ -875,3 +875,23 @@ dialog p {
 	margin: 4px 0 0;
 	overflow-wrap: anywhere;
 }
+
+/* 注文詳細：更新ボタンの補足メッセージ */
+.orderPage .deliveryStatusGuide {
+	width: 100%;
+	text-align: center;
+	font-size: 14px;
+	color: #777777;
+	margin: 20px auto 10px;
+	line-height: 1.5;
+}
+
+/* 注文詳細：更新ボタンの非活性状態 */
+.orderPage #deliveryStatusUpdateButton:disabled {
+	background-color: #CCCCCC;
+	color: #888888;
+	border: 1px solid #CCCCCC;
+	cursor: not-allowed;
+	opacity: 1;
+	box-shadow: none;
+}

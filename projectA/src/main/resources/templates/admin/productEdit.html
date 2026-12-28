@@ -77,7 +77,9 @@
 
 			<!-- カロリー -->
 			<div class="formRow">
-				<label for="calories" id="caloriesLabel">
+				<label for="calories" id="caloriesLabel" th:text="${productFormDto.category == 1
+						? 'カロリー（kcal/1杯）'
+						: 'カロリー（kcal/50g）'}">
 					カロリー（kcal）
 				</label>
 
