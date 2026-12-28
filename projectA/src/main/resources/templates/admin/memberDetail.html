@@ -57,10 +57,11 @@
 				<tr>
 					<th>アレルギー情報</th>
 					<td th:text="${member.allergy == null
-                        ? '未設定'
-                        : (#lists.isEmpty(member.allergy)
-                        ? 'なし'
-                        : #strings.listJoin(member.allergy, '・'))}">
+				        || #lists.isEmpty(member.allergy)
+				        ? '未登録'
+				        : (#lists.contains(member.allergy, 'アレルギーなし')
+				        ? 'アレルギーなし'
+				        : #strings.listJoin(member.allergy, '・'))}">
 					</td>
 				</tr>
 
