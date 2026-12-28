@@ -62,7 +62,9 @@ public class AuthController {
 
         // パスワード確認
         if (userDto.getPassword() != null
+                && !userDto.getPassword().isBlank()
                 && userDto.getPasswordConfirmation() != null
+                && !userDto.getPasswordConfirmation().isBlank()
                 && !userDto.getPassword().equals(
                         userDto.getPasswordConfirmation())) {
 
