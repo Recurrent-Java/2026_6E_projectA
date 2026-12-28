@@ -497,27 +497,7 @@
 	<!-- 共通JavaScript -->
 	<div th:replace="~{fragment :: scripts}"></div>
 
-	<!-- パスワード一致確認 -->
-	<script>
-		document.getElementById("register-form")
-			.addEventListener("submit", function (event) {
 
-				const password =
-					document.getElementById("password").value;
-
-				const confirmPassword =
-					document.getElementById("passwordConfirmation").value;
-
-				if (password.trim() !== "" && confirmPassword.trim() !== "" && password !== confirmPassword) {
-
-					event.preventDefault();
-
-					alert("パスワードが一致していません。");
-
-					return;
-				}
-			});
-	</script>
 	<!-- 利用規約モーダルの開閉処理 -->
 	<script>
 		const policyModal =
